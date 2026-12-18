@@ -23,9 +23,9 @@ var Darstellung = function() {
     abzeichen: [ [ "rot", "Rot", "Wie bisher" ], [ "akzent", "Akzentfarbe", "" ], [ "orange", "Orange", "" ], [ "blau", "Blau", "" ], [ "neutral", "Neutral", "Schrift auf Schriftfarbe" ] ]
   };
   var STANDARD = {
-    design: "bisher",
+    design: "neu",
     thema: "smaragd",
-    modus: "dunkel",
+    modus: "system",
     helligkeit: "normal",
     akzent: "thema",
     flaeche: "normal",
