@@ -1,0 +1,59 @@
+
+
+
+
+html[data-design="neu"]:not(#_) body { zoom: 1; }
+html[data-design="neu"]:not(#_)[data-schrift="klein"] { --n-schrift-faktor: 0.94; }
+html[data-design="neu"]:not(#_)[data-schrift="gross"] { --n-schrift-faktor: 1.12; }
+html[data-design="neu"]:not(#_)[data-schrift="sehrgross"] { --n-schrift-faktor: 1.24; }
+
+
+
+html[data-design="neu"]:not(#_)[data-schriftart="standard"] body { font-family: var(--n-familie); }
+html[data-design="neu"]:not(#_)[data-schriftart="standard"] :is(.page-title, .n-titel-1) { font-family: var(--n-familie-titel); }
+html[data-design="neu"]:not(#_)[data-schriftart="klassisch"] body { font-family: var(--n-familie); }
+html[data-design="neu"]:not(#_)[data-schriftart="klassisch"] :is(h1, h2, h3, .page-title, .sheet-title, .big-total, .n-titel-1, .n-titel-2, .n-summe) {
+  font-family: var(--n-familie-serif); letter-spacing: 0;
+}
+
+
+html[data-design="neu"]:not(#_)[data-dichte="kompakt"] { --n-innen: 12px; --n-zeile: 8px; --n-luecke: 8px; --n-abschnitt: 16px; }
+html[data-design="neu"]:not(#_)[data-dichte="luftig"] { --n-innen: 20px; --n-zeile: 16px; --n-luecke: 16px; --n-abschnitt: 32px; }
+
+
+html[data-design="neu"]:not(#_)[data-ecken="eckig"] { --n-pille: var(--rund-klein, 4px); }
+
+
+
+html[data-design="neu"]:not(#_)[data-flaeche="klar"] {
+  --n-text-2: color-mix(in srgb, var(--text) 82%, var(--card));
+  --n-text-3: color-mix(in srgb, var(--text) 68%, var(--card));
+}
+html[data-design="neu"]:not(#_)[data-flaeche="flach"] {
+  --n-schatten-1: 0 0 0 1px var(--line);
+  --n-schatten-2: 0 0 0 1px var(--line-hell);
+}
+
+
+
+html[data-design="neu"]:not(#_)[data-bewegung="1"] { --n-dauer-druck: 0ms; --n-dauer: 0ms; --n-dauer-blatt: 0ms; --n-dauer-raus: 0ms; }
+
+html[data-design="neu"]:not(#_)[data-bewegung="3"] { --n-kurve-feder: cubic-bezier(0.34, 1.32, 0.64, 1); --n-dauer-blatt: 340ms; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-design="neu"]:not(#_)[data-bewegung="3"] :is(.laedt, .wl-skelett, .start-skelett) { animation: n-atmen 1.6s ease-in-out 3; }
+}
+@keyframes n-atmen { 50% { opacity: 0.55; } }
+
+
+
+html[data-design="neu"]:not(#_)[data-akzent="frei"] { --n-akzent-text: color-mix(in srgb, var(--green-strong) 60%, var(--text)); }
+
+
+
+html[data-design="neu"]:not(#_)[data-abzeichen="akzent"] { --n-abzeichen-grund: var(--n-akzent-fuell); --n-abzeichen-schrift: var(--n-auf-akzent); }
+
+
+html[data-design="neu"]:not(#_)[data-modus="hell"] :is(input, select, textarea) { color-scheme: light; }
+html[data-design="neu"]:not(#_)[data-modus="dunkel"] :is(input, select, textarea) { color-scheme: dark; }
+
+

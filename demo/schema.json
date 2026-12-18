@@ -1,0 +1,2139 @@
+{
+ "commons_profiles": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "name": {
+   "type": "text"
+  },
+  "handle": {
+   "type": "text",
+   "unique": true
+  },
+  "code_hash": {
+   "type": "text"
+  },
+  "is_admin": {
+   "type": "boolean",
+   "value": false
+  },
+  "created_at": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "verified": {
+   "type": "boolean",
+   "value": false
+  },
+  "confirmed": {
+   "type": "boolean",
+   "value": false
+  },
+  "bild": {
+   "type": "text"
+  },
+  "bild_typ": {
+   "type": "text"
+  },
+  "bild_stand": {
+   "type": "timestamptz"
+  },
+  "wallet_frei": {
+   "type": "boolean",
+   "value": false
+  },
+  "entwickler": {
+   "type": "boolean",
+   "value": false
+  },
+  "key_limit": {
+   "type": "integer",
+   "value": 0
+  },
+  "wallet_frei_am": {
+   "type": "timestamptz"
+  },
+  "entwickler_am": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_device_tokens": {
+  "token_hash": {
+   "type": "text",
+   "unique": true
+  },
+  "user_id": {
+   "type": "uuid"
+  },
+  "created_at": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "last_seen": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "id": {
+   "type": "uuid",
+   "kind": "uuid"
+  },
+  "stufe": {
+   "type": "smallint",
+   "value": 1
+  },
+  "faktor_am": {
+   "type": "timestamptz"
+  },
+  "laeuft_ab_am": {
+   "type": "timestamptz"
+  },
+  "name": {
+   "type": "text"
+  },
+  "ua": {
+   "type": "text"
+  },
+  "ip_kurz": {
+   "type": "text"
+  },
+  "geraet": {
+   "type": "text"
+  },
+  "haupt": {
+   "type": "boolean",
+   "value": false
+  },
+  "haupt_seit": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_mails": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "from_user": {
+   "type": "uuid"
+  },
+  "to_user": {
+   "type": "uuid"
+  },
+  "to_addr": {
+   "type": "text"
+  },
+  "subject": {
+   "type": "text",
+   "value": ""
+  },
+  "body": {
+   "type": "text",
+   "value": ""
+  },
+  "is_draft": {
+   "type": "boolean",
+   "value": false
+  },
+  "created_at": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "read_at": {
+   "type": "timestamptz"
+  },
+  "del_sender": {
+   "type": "boolean",
+   "value": false
+  },
+  "del_recipient": {
+   "type": "boolean",
+   "value": false
+  }
+ },
+ "commons_chat_messages": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "from_user": {
+   "type": "uuid"
+  },
+  "to_user": {
+   "type": "uuid"
+  },
+  "body": {
+   "type": "text"
+  },
+  "created_at": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "read_at": {
+   "type": "timestamptz"
+  },
+  "art": {
+   "type": "text",
+   "value": "text"
+  },
+  "anhang": {
+   "type": "text"
+  },
+  "anhang_typ": {
+   "type": "text"
+  },
+  "anhang_groesse": {
+   "type": "integer"
+  },
+  "anhang_dauer": {
+   "type": "integer"
+  },
+  "delivered_at": {
+   "type": "timestamptz"
+  },
+  "antwort_auf": {
+   "type": "uuid"
+  },
+  "weitergeleitet": {
+   "type": "boolean",
+   "value": false
+  },
+  "angepinnt_at": {
+   "type": "timestamptz"
+  },
+  "angepinnt_von": {
+   "type": "uuid"
+  },
+  "del_sender": {
+   "type": "boolean",
+   "value": false
+  },
+  "del_recipient": {
+   "type": "boolean",
+   "value": false
+  },
+  "geloescht_at": {
+   "type": "timestamptz"
+  },
+  "geloescht_von": {
+   "type": "uuid"
+  }
+ },
+ "commons_calls": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "from_user": {
+   "type": "uuid"
+  },
+  "to_user": {
+   "type": "uuid"
+  },
+  "status": {
+   "type": "text",
+   "value": "ringing"
+  },
+  "secret": {
+   "type": "text",
+   "value": ""
+  },
+  "created_at": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "answered_at": {
+   "type": "timestamptz"
+  },
+  "ended_at": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_push_subs": {
+  "endpoint": {
+   "type": "text",
+   "unique": true
+  },
+  "user_id": {
+   "type": "uuid"
+  },
+  "sub": {
+   "type": "jsonb"
+  },
+  "created_at": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "token_hash": {
+   "type": "text"
+  }
+ },
+ "commons_secrets": {
+  "key": {
+   "type": "text",
+   "unique": true
+  },
+  "value": {
+   "type": "jsonb"
+  }
+ },
+ "commons_programs": {
+  "id": {
+   "type": "text",
+   "unique": true
+  },
+  "name": {
+   "type": "text"
+  },
+  "url": {
+   "type": "text",
+   "value": ""
+  },
+  "koppelbar": {
+   "type": "boolean",
+   "value": true
+  },
+  "eingebaut": {
+   "type": "boolean",
+   "value": false
+  },
+  "kurz": {
+   "type": "text"
+  },
+  "farbe": {
+   "type": "text"
+  },
+  "einheit": {
+   "type": "text"
+  },
+  "art": {
+   "type": "text",
+   "value": "allgemein"
+  },
+  "daten_url": {
+   "type": "text"
+  },
+  "besitzer": {
+   "type": "uuid"
+  },
+  "freigegeben": {
+   "type": "boolean",
+   "value": true
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "aus_client": {
+   "type": "text"
+  },
+  "katalog": {
+   "type": "jsonb"
+  },
+  "katalog_am": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_links": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "user_id": {
+   "type": "uuid"
+  },
+  "program": {
+   "type": "text"
+  },
+  "code_hash": {
+   "type": "text"
+  },
+  "created_at": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "expires_at": {
+   "type": "timestamptz"
+  },
+  "used_at": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_tickets": {
+  "jti": {
+   "type": "text",
+   "unique": true
+  },
+  "program": {
+   "type": "text"
+  },
+  "user_id": {
+   "type": "uuid"
+  },
+  "used_at": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_zugang": {
+  "commons_user": {
+   "type": "uuid"
+  },
+  "program": {
+   "type": "text"
+  },
+  "freigegeben_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "freigegeben_von": {
+   "type": "uuid"
+  }
+ },
+ "commons_bremse": {
+  "schluessel": {
+   "type": "text"
+  },
+  "fenster": {
+   "type": "timestamptz"
+  },
+  "zaehler": {
+   "type": "integer",
+   "value": 0
+  }
+ },
+ "commons_clients": {
+  "id": {
+   "type": "text",
+   "unique": true
+  },
+  "name": {
+   "type": "text"
+  },
+  "besitzer": {
+   "type": "uuid"
+  },
+  "geheim_hash": {
+   "type": "text"
+  },
+  "redirect": {
+   "type": "text"
+  },
+  "freigegeben": {
+   "type": "boolean",
+   "value": false
+  },
+  "programm": {
+   "type": "text"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "zuletzt_genutzt": {
+   "type": "timestamptz"
+  },
+  "art": {
+   "type": "text",
+   "value": "login"
+  },
+  "daten_url": {
+   "type": "text"
+  },
+  "programm_kennung": {
+   "type": "text"
+  }
+ },
+ "commons_client_codes": {
+  "code_hash": {
+   "type": "text",
+   "unique": true
+  },
+  "client_id": {
+   "type": "text"
+  },
+  "commons_user": {
+   "type": "uuid"
+  },
+  "redirect": {
+   "type": "text"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "laeuft_ab_am": {
+   "type": "timestamptz"
+  },
+  "benutzt_am": {
+   "type": "timestamptz"
+  },
+  "code_challenge": {
+   "type": "text"
+  },
+  "code_challenge_art": {
+   "type": "text"
+  }
+ },
+ "commons_kopplung": {
+  "commons_user": {
+   "type": "uuid"
+  },
+  "program": {
+   "type": "text"
+  },
+  "erstmals_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "zuletzt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "quelle": {
+   "type": "text",
+   "value": "ticket"
+  }
+ },
+ "commons_termine": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "commons_user": {
+   "type": "uuid"
+  },
+  "tag": {
+   "type": "date"
+  },
+  "zeit": {
+   "type": "time"
+  },
+  "titel": {
+   "type": "text"
+  },
+  "notiz": {
+   "type": "text"
+  },
+  "erledigt": {
+   "type": "boolean",
+   "value": false
+  },
+  "erledigt_am": {
+   "type": "timestamptz"
+  },
+  "art": {
+   "type": "text",
+   "value": "todo"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "sichtbar": {
+   "type": "text",
+   "value": "privat"
+  },
+  "erstellt_von": {
+   "type": "uuid"
+  },
+  "wdh": {
+   "type": "text",
+   "value": "nie"
+  },
+  "wdh_bis": {
+   "type": "date"
+  }
+ },
+ "commons_wallet_tresor": {
+  "commons_user": {
+   "type": "uuid",
+   "unique": true
+  },
+  "tresor": {
+   "type": "text"
+  },
+  "kdf": {
+   "type": "text"
+  },
+  "kdf_parameter": {
+   "type": "jsonb"
+  },
+  "geholt": {
+   "type": "integer",
+   "value": 0
+  },
+  "zuletzt_geholt": {
+   "type": "timestamptz"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_chat_reaktionen": {
+  "nachricht": {
+   "type": "uuid"
+  },
+  "wer": {
+   "type": "uuid"
+  },
+  "zeichen": {
+   "type": "text"
+  },
+  "created_at": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_mail_anhaenge": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "mail": {
+   "type": "uuid"
+  },
+  "art": {
+   "type": "text"
+  },
+  "name": {
+   "type": "text",
+   "value": ""
+  },
+  "typ": {
+   "type": "text"
+  },
+  "groesse": {
+   "type": "integer",
+   "value": 0
+  },
+  "dauer": {
+   "type": "integer"
+  },
+  "daten": {
+   "type": "text"
+  },
+  "created_at": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_sticker": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "besitzer": {
+   "type": "uuid"
+  },
+  "name": {
+   "type": "text",
+   "value": ""
+  },
+  "typ": {
+   "type": "text"
+  },
+  "groesse": {
+   "type": "integer",
+   "value": 0
+  },
+  "daten": {
+   "type": "text"
+  },
+  "created_at": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_chat_sterne": {
+  "nachricht": {
+   "type": "uuid"
+  },
+  "wer": {
+   "type": "uuid"
+  },
+  "created_at": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_gas_tanken": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "commons_user": {
+   "type": "uuid"
+  },
+  "kette": {
+   "type": "text"
+  },
+  "echt": {
+   "type": "boolean",
+   "value": false
+  },
+  "zettel_nonce": {
+   "type": "text"
+  },
+  "gas_wei": {
+   "type": "text"
+  },
+  "gebuehr_usdc": {
+   "type": "text"
+  },
+  "tx_gebuehr": {
+   "type": "text"
+  },
+  "tx_gas": {
+   "type": "text"
+  },
+  "stand": {
+   "type": "text",
+   "value": "offen"
+  },
+  "fehler": {
+   "type": "text"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "fertig_am": {
+   "type": "timestamptz"
+  },
+  "kosten_wei": {
+   "type": "text"
+  },
+  "gas_am": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_kalender_teilen": {
+  "a": {
+   "type": "uuid"
+  },
+  "b": {
+   "type": "uuid"
+  },
+  "angefragt_von": {
+   "type": "uuid"
+  },
+  "stand": {
+   "type": "text",
+   "value": "angefragt"
+  },
+  "angefragt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "beantwortet_am": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_termin_ausnahme": {
+  "termin": {
+   "type": "uuid"
+  },
+  "tag": {
+   "type": "date"
+  },
+  "erledigt": {
+   "type": "boolean",
+   "value": false
+  },
+  "abgesagt": {
+   "type": "boolean",
+   "value": false
+  },
+  "gesetzt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_wallet_adresse": {
+  "commons_user": {
+   "type": "uuid",
+   "unique": true
+  },
+  "evm": {
+   "type": "text"
+  },
+  "btc": {
+   "type": "text"
+  },
+  "gesetzt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "nachweis": {
+   "type": "text"
+  },
+  "nachweis_zeit": {
+   "type": "bigint"
+  }
+ },
+ "commons_gas_angebot": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "commons_user": {
+   "type": "uuid"
+  },
+  "kette": {
+   "type": "text"
+  },
+  "zettel_nonce": {
+   "type": "text"
+  },
+  "gas_wei": {
+   "type": "text"
+  },
+  "gebuehr_usdc": {
+   "type": "text"
+  },
+  "frei": {
+   "type": "boolean",
+   "value": false
+  },
+  "ziel_hash": {
+   "type": "text"
+  },
+  "gueltig_bis": {
+   "type": "timestamptz"
+  },
+  "verbraucht_am": {
+   "type": "timestamptz"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_relayer_sperre": {
+  "kette": {
+   "type": "text",
+   "unique": true
+  },
+  "inhaber": {
+   "type": "uuid"
+  },
+  "bis": {
+   "type": "timestamptz",
+   "value": "epoch"
+  },
+  "naechste": {
+   "type": "bigint"
+  },
+  "aus": {
+   "type": "boolean",
+   "value": false
+  }
+ },
+ "commons_zweitfaktor": {
+  "commons_user": {
+   "type": "uuid",
+   "unique": true
+  },
+  "geheim_enc": {
+   "type": "text"
+  },
+  "geheim_neu_enc": {
+   "type": "text"
+  },
+  "neu_am": {
+   "type": "timestamptz"
+  },
+  "aktiv": {
+   "type": "boolean",
+   "value": false
+  },
+  "letzter_schritt": {
+   "type": "bigint"
+  },
+  "eingerichtet_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "bestaetigt_am": {
+   "type": "timestamptz"
+  },
+  "zuletzt_am": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_zweitfaktor_reserve": {
+  "commons_user": {
+   "type": "uuid"
+  },
+  "code_hash": {
+   "type": "text"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "benutzt_am": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_anmeldung_offen": {
+  "vorgang_hash": {
+   "type": "text",
+   "unique": true
+  },
+  "commons_user": {
+   "type": "uuid"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "laeuft_ab_am": {
+   "type": "timestamptz"
+  },
+  "versuche": {
+   "type": "integer",
+   "value": 0
+  },
+  "ip_kurz": {
+   "type": "text"
+  },
+  "ua": {
+   "type": "text"
+  },
+  "freigabe_id": {
+   "type": "uuid"
+  },
+  "zahl": {
+   "type": "smallint"
+  },
+  "status": {
+   "type": "text",
+   "value": "offen"
+  },
+  "entschieden_am": {
+   "type": "timestamptz"
+  },
+  "zweck": {
+   "type": "text",
+   "value": "anmeldung"
+  },
+  "sitzung_id": {
+   "type": "uuid"
+  }
+ },
+ "commons_protokoll": {
+  "id": {
+   "type": "bigserial",
+   "unique": true
+  },
+  "zeit": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "commons_user": {
+   "type": "uuid"
+  },
+  "aktion": {
+   "type": "text"
+  },
+  "ergebnis": {
+   "type": "text"
+  },
+  "ip_kurz": {
+   "type": "text"
+  },
+  "ua_kurz": {
+   "type": "text"
+  },
+  "details": {
+   "type": "jsonb"
+  }
+ },
+ "commons_projekte": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "name": {
+   "type": "text"
+  },
+  "beschreibung": {
+   "type": "text",
+   "value": ""
+  },
+  "inhaber": {
+   "type": "uuid"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "geloescht_am": {
+   "type": "timestamptz"
+  },
+  "archiviert_am": {
+   "type": "timestamptz"
+  },
+  "nachfolge_am": {
+   "type": "timestamptz"
+  },
+  "nachfolge_gemeldet_am": {
+   "type": "timestamptz"
+  },
+  "programm": {
+   "type": "text"
+  }
+ },
+ "commons_projekt_mitglieder": {
+  "projekt": {
+   "type": "uuid"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "rolle": {
+   "type": "text"
+  },
+  "stand": {
+   "type": "text"
+  },
+  "eingeladen_von": {
+   "type": "uuid"
+  },
+  "eingeladen_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "antwort_am": {
+   "type": "timestamptz"
+  },
+  "programm": {
+   "type": "text"
+  }
+ },
+ "commons_aufgaben": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "projekt": {
+   "type": "uuid"
+  },
+  "von": {
+   "type": "uuid"
+  },
+  "titel": {
+   "type": "text"
+  },
+  "beschreibung": {
+   "type": "text",
+   "value": ""
+  },
+  "frist": {
+   "type": "timestamptz"
+  },
+  "buendel": {
+   "type": "uuid"
+  },
+  "buendel_name": {
+   "type": "text"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "geloescht_am": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_aufgaben_punkte": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "aufgabe": {
+   "type": "uuid"
+  },
+  "text": {
+   "type": "text"
+  },
+  "reihe": {
+   "type": "smallint",
+   "value": 0
+  }
+ },
+ "commons_aufgaben_zuteilung": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "aufgabe": {
+   "type": "uuid"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "frist": {
+   "type": "timestamptz"
+  },
+  "stand": {
+   "type": "text",
+   "value": "offen"
+  },
+  "erledigt_am": {
+   "type": "timestamptz"
+  },
+  "notiz": {
+   "type": "text",
+   "value": ""
+  },
+  "verschoben_anzahl": {
+   "type": "integer",
+   "value": 0
+  },
+  "erinnert_am": {
+   "type": "timestamptz"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_aufgaben_anhaenge": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "aufgabe": {
+   "type": "uuid"
+  },
+  "art": {
+   "type": "text"
+  },
+  "typ": {
+   "type": "text"
+  },
+  "daten": {
+   "type": "text"
+  },
+  "dauer": {
+   "type": "integer"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_freigabe_geraet": {
+  "commons_user": {
+   "type": "uuid",
+   "unique": true
+  },
+  "x": {
+   "type": "text"
+  },
+  "y": {
+   "type": "text"
+  },
+  "name": {
+   "type": "text"
+  },
+  "seit": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "zuletzt_am": {
+   "type": "timestamptz"
+  },
+  "letzte_zeit": {
+   "type": "bigint",
+   "value": 0
+  }
+ },
+ "commons_passkey": {
+  "credential_id": {
+   "type": "text",
+   "unique": true
+  },
+  "commons_user": {
+   "type": "uuid"
+  },
+  "alg": {
+   "type": "integer"
+  },
+  "schluessel": {
+   "type": "jsonb"
+  },
+  "sign_count": {
+   "type": "bigint",
+   "value": 0
+  },
+  "name": {
+   "type": "text"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "zuletzt_am": {
+   "type": "timestamptz"
+  },
+  "letzte_zeit": {
+   "type": "bigint",
+   "value": 0
+  }
+ },
+ "commons_zweitfaktor_wahl": {
+  "commons_user": {
+   "type": "uuid",
+   "unique": true
+  },
+  "reserve": {
+   "type": "boolean",
+   "value": false
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_admin_hilfe": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "ziel": {
+   "type": "uuid"
+  },
+  "admin": {
+   "type": "uuid"
+  },
+  "art": {
+   "type": "text"
+  },
+  "code_hash": {
+   "type": "text"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "wirksam_ab": {
+   "type": "timestamptz"
+  },
+  "status": {
+   "type": "text",
+   "value": "wartet"
+  },
+  "entschieden_am": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_oeffentlich": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "besitzer": {
+   "type": "uuid"
+  },
+  "program": {
+   "type": "text"
+  },
+  "schluessel": {
+   "type": "text"
+  },
+  "name": {
+   "type": "text",
+   "value": ""
+  },
+  "teile": {
+   "type": "jsonb",
+   "value": {}
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "geloescht_am": {
+   "type": "timestamptz"
+  },
+  "aufrufe": {
+   "type": "bigint",
+   "value": 0
+  },
+  "zuletzt_am": {
+   "type": "timestamptz"
+  },
+  "laeuft_ab_am": {
+   "type": "timestamptz"
+  },
+  "anordnung": {
+   "type": "jsonb"
+  }
+ },
+ "commons_schnelllisten": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "projekt": {
+   "type": "uuid"
+  },
+  "von": {
+   "type": "uuid"
+  },
+  "name": {
+   "type": "text"
+  },
+  "fuer": {
+   "type": "text"
+  },
+  "push_am": {
+   "type": "timestamptz"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "ich_mit": {
+   "type": "boolean",
+   "value": true
+  }
+ },
+ "commons_schnellliste_leute": {
+  "liste": {
+   "type": "uuid"
+  },
+  "person": {
+   "type": "uuid"
+  }
+ },
+ "commons_schnell_punkte": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "liste": {
+   "type": "uuid"
+  },
+  "von": {
+   "type": "uuid"
+  },
+  "text": {
+   "type": "text"
+  },
+  "faellig": {
+   "type": "timestamptz"
+  },
+  "mit_uhrzeit": {
+   "type": "boolean",
+   "value": false
+  },
+  "vorlauf_min": {
+   "type": "integer"
+  },
+  "erinnern_ab": {
+   "type": "timestamptz"
+  },
+  "erinnert_am": {
+   "type": "timestamptz"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "wiederholung": {
+   "type": "smallint"
+  }
+ },
+ "commons_schnell_erledigt": {
+  "punkt": {
+   "type": "uuid"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_profilbild_abgleich": {
+  "commons_user": {
+   "type": "uuid"
+  },
+  "program": {
+   "type": "text"
+  },
+  "an": {
+   "type": "boolean",
+   "value": false
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "abgeholt_am": {
+   "type": "timestamptz"
+  },
+  "abgeholt_stand": {
+   "type": "text"
+  }
+ },
+ "commons_einstellungen": {
+  "commons_user": {
+   "type": "uuid",
+   "unique": true
+  },
+  "daten": {
+   "type": "jsonb",
+   "value": {}
+  },
+  "staende": {
+   "type": "jsonb",
+   "value": {}
+  },
+  "stand": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_kassen": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "name": {
+   "type": "text"
+  },
+  "beschreibung": {
+   "type": "text",
+   "value": ""
+  },
+  "waehrung": {
+   "type": "text",
+   "value": "EUR"
+  },
+  "vorlage": {
+   "type": "jsonb",
+   "value": []
+  },
+  "erstellt_von": {
+   "type": "uuid"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "archiviert_am": {
+   "type": "timestamptz"
+  },
+  "programm": {
+   "type": "text"
+  },
+  "verlust_vortragen": {
+   "type": "boolean",
+   "value": false
+  },
+  "zeitraum_ab": {
+   "type": "date"
+  },
+  "raum_stand": {
+   "type": "jsonb"
+  },
+  "raum_stand_am": {
+   "type": "timestamptz"
+  },
+  "raum_stand_von": {
+   "type": "uuid"
+  },
+  "regel": {
+   "type": "jsonb"
+  }
+ },
+ "commons_kassa_mitglieder": {
+  "kassa": {
+   "type": "uuid"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "rolle": {
+   "type": "text"
+  },
+  "stand": {
+   "type": "text"
+  },
+  "eingeladen_von": {
+   "type": "uuid"
+  },
+  "eingeladen_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "antwort_am": {
+   "type": "timestamptz"
+  },
+  "dabei_seit": {
+   "type": "timestamptz"
+  },
+  "programm": {
+   "type": "text"
+  },
+  "ohne_anteil": {
+   "type": "boolean",
+   "value": false
+  }
+ },
+ "commons_kassa_abrechnungen": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "kassa": {
+   "type": "uuid"
+  },
+  "monat": {
+   "type": "text"
+  },
+  "titel": {
+   "type": "text",
+   "value": ""
+  },
+  "status": {
+   "type": "text",
+   "value": "entwurf"
+  },
+  "fassung": {
+   "type": "integer",
+   "value": 0
+  },
+  "erstellt_von": {
+   "type": "uuid"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "abgeschlossen_am": {
+   "type": "timestamptz"
+  },
+  "stichtag": {
+   "type": "date"
+  },
+  "raum": {
+   "type": "jsonb"
+  },
+  "zeitraum_von": {
+   "type": "date"
+  },
+  "zeitraum_bis": {
+   "type": "date"
+  },
+  "regel_monat": {
+   "type": "text"
+  }
+ },
+ "commons_kassa_fassungen": {
+  "abrechnung": {
+   "type": "uuid"
+  },
+  "nr": {
+   "type": "integer"
+  },
+  "inhalt": {
+   "type": "jsonb"
+  },
+  "pruefsumme": {
+   "type": "text"
+  },
+  "einnahmen_cent": {
+   "type": "bigint"
+  },
+  "offen_cent": {
+   "type": "bigint"
+  },
+  "von": {
+   "type": "uuid"
+  },
+  "grund": {
+   "type": "text",
+   "value": ""
+  },
+  "am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_kassa_unterschriften": {
+  "abrechnung": {
+   "type": "uuid"
+  },
+  "fassung": {
+   "type": "integer"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "pruefsumme": {
+   "type": "text"
+  },
+  "erklaerung": {
+   "type": "text"
+  },
+  "sitzung": {
+   "type": "uuid"
+  },
+  "am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_kassa_verlauf": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "kassa": {
+   "type": "uuid"
+  },
+  "abrechnung": {
+   "type": "uuid"
+  },
+  "art": {
+   "type": "text"
+  },
+  "von": {
+   "type": "uuid"
+  },
+  "ziel": {
+   "type": "uuid"
+  },
+  "details": {
+   "type": "jsonb"
+  },
+  "am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "gemeldet_am": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_kassa_erinnerung": {
+  "abrechnung": {
+   "type": "uuid"
+  },
+  "fassung": {
+   "type": "integer"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "anzahl": {
+   "type": "smallint",
+   "value": 0
+  },
+  "zuletzt_am": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_kassen_ordner": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "name": {
+   "type": "text"
+  },
+  "geteilt": {
+   "type": "boolean",
+   "value": false
+  },
+  "erstellt_von": {
+   "type": "uuid"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_kassen_ordner_mitglieder": {
+  "ordner": {
+   "type": "uuid"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "seit": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_kassen_ordner_kassen": {
+  "ordner": {
+   "type": "uuid"
+  },
+  "kassa": {
+   "type": "uuid"
+  },
+  "seit": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_kassa_gesamt_zuschauer": {
+  "eigentuemer": {
+   "type": "uuid"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "stand": {
+   "type": "text",
+   "value": "eingeladen"
+  },
+  "eingeladen_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "antwort_am": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_mail_sterne": {
+  "mail": {
+   "type": "uuid"
+  },
+  "wer": {
+   "type": "uuid"
+  },
+  "created_at": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_kassa_erhalten": {
+  "abrechnung": {
+   "type": "uuid"
+  },
+  "fassung": {
+   "type": "integer"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "pruefsumme": {
+   "type": "text"
+  },
+  "cent": {
+   "type": "bigint"
+  },
+  "sitzung": {
+   "type": "uuid"
+  },
+  "am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_stempel": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "projekt": {
+   "type": "uuid"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "ein_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "aus_am": {
+   "type": "timestamptz"
+  },
+  "pause_min": {
+   "type": "integer",
+   "value": 0
+  },
+  "notiz": {
+   "type": "text",
+   "value": ""
+  },
+  "geaendert_von": {
+   "type": "uuid"
+  },
+  "geaendert_am": {
+   "type": "timestamptz"
+  }
+ },
+ "commons_stempel_berichte": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "projekt": {
+   "type": "uuid"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "tag": {
+   "type": "date"
+  },
+  "text": {
+   "type": "text",
+   "value": ""
+  },
+  "transkript": {
+   "type": "text",
+   "value": ""
+  },
+  "audio_typ": {
+   "type": "text"
+  },
+  "audio": {
+   "type": "text"
+  },
+  "audio_dauer": {
+   "type": "integer"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "art": {
+   "type": "text",
+   "value": "tag"
+  },
+  "anhang": {
+   "type": "text"
+  },
+  "anhang_typ": {
+   "type": "text"
+  },
+  "anhang_name": {
+   "type": "text"
+  }
+ },
+ "commons_stempel_regeln": {
+  "projekt": {
+   "type": "uuid",
+   "unique": true
+  },
+  "frueh": {
+   "type": "boolean",
+   "value": false
+  },
+  "abend": {
+   "type": "boolean",
+   "value": false
+  },
+  "woche": {
+   "type": "boolean",
+   "value": false
+  },
+  "frueh_um": {
+   "type": "smallint",
+   "value": 8
+  },
+  "abend_um": {
+   "type": "smallint",
+   "value": 18
+  },
+  "woche_tag": {
+   "type": "smallint",
+   "value": 5
+  },
+  "geaendert_von": {
+   "type": "uuid"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_stempel_erinnert": {
+  "projekt": {
+   "type": "uuid"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "art": {
+   "type": "text"
+  },
+  "tag": {
+   "type": "date"
+  },
+  "am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_kn_anteile": {
+  "kassa": {
+   "type": "uuid"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "bp": {
+   "type": "integer"
+  }
+ },
+ "commons_kn_posten": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "kassa": {
+   "type": "uuid"
+  },
+  "reihe": {
+   "type": "smallint",
+   "value": 0
+  },
+  "name": {
+   "type": "text"
+  },
+  "art": {
+   "type": "text"
+  },
+  "modus": {
+   "type": "text"
+  },
+  "bp": {
+   "type": "integer"
+  },
+  "cent": {
+   "type": "bigint"
+  },
+  "wann": {
+   "type": "text",
+   "value": "vor"
+  },
+  "person": {
+   "type": "uuid"
+  }
+ },
+ "commons_kn_buchungen": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "kassa": {
+   "type": "uuid"
+  },
+  "tag": {
+   "type": "date"
+  },
+  "cent": {
+   "type": "bigint"
+  },
+  "text": {
+   "type": "text",
+   "value": ""
+  },
+  "von": {
+   "type": "uuid"
+  },
+  "am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "abrechnung": {
+   "type": "uuid"
+  }
+ },
+ "commons_kn_abrechnungen": {
+  "id": {
+   "type": "uuid",
+   "unique": true,
+   "kind": "uuid"
+  },
+  "kassa": {
+   "type": "uuid"
+  },
+  "von": {
+   "type": "date"
+  },
+  "bis": {
+   "type": "date"
+  },
+  "raum": {
+   "type": "jsonb"
+  },
+  "programm_cent": {
+   "type": "bigint",
+   "value": 0
+  },
+  "hand_cent": {
+   "type": "bigint",
+   "value": 0
+  },
+  "basis_cent": {
+   "type": "bigint"
+  },
+  "ergebnis": {
+   "type": "jsonb"
+  },
+  "auto": {
+   "type": "boolean",
+   "value": false
+  },
+  "status": {
+   "type": "text",
+   "value": "gilt"
+  },
+  "erstellt_von": {
+   "type": "uuid"
+  },
+  "erstellt_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  },
+  "verworfen_am": {
+   "type": "timestamptz"
+  },
+  "art": {
+   "type": "text",
+   "value": "zeitraum"
+  }
+ },
+ "commons_kn_auto": {
+  "kassa": {
+   "type": "uuid",
+   "unique": true
+  },
+  "aktiv": {
+   "type": "boolean",
+   "value": false
+  },
+  "geaendert_von": {
+   "type": "uuid"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_stempel_plan": {
+  "projekt": {
+   "type": "uuid"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "an": {
+   "type": "boolean",
+   "value": true
+  },
+  "tage": {
+   "type": "jsonb",
+   "value": {}
+  },
+  "erinnert_ein": {
+   "type": "date"
+  },
+  "erinnert_aus": {
+   "type": "date"
+  },
+  "geaendert_am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_kn_programme": {
+  "kassa": {
+   "type": "uuid"
+  },
+  "programm": {
+   "type": "text"
+  },
+  "ab": {
+   "type": "date"
+  },
+  "person": {
+   "type": "uuid"
+  },
+  "am": {
+   "type": "timestamptz",
+   "kind": "now"
+  }
+ },
+ "commons_kn_unterschriften": {}
+}

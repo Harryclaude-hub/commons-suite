@@ -1,0 +1,50 @@
+
+#laden { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; overflow: hidden; background: var(--bg); color: var(--text);
+  --laden-licht: var(--green, #3ddc97); }
+#laden.weg { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s ease .1s, visibility 0s linear .45s; }
+#laden.fliegt { background: transparent; transition: background-color .3s ease; }
+#laden.fliegt .laden-kegel, #laden.fliegt .laden-wort, #laden.fliegt .laden-band { opacity: 0 !important; transition: opacity .25s ease; animation: none; }
+
+.laden-kegel { position: absolute; top: -10vh; left: 50%; width: min(150vw, 760px); height: 85vh; transform-origin: 50% 0; transform: translateX(-50%) scaleY(0); opacity: 0;
+  background: radial-gradient(ellipse 34% 100% at 50% 0%, color-mix(in srgb, var(--laden-licht) 30%, transparent), color-mix(in srgb, var(--laden-licht) 10%, transparent) 45%, transparent 72%);
+  animation: laden-kegel 1.1s cubic-bezier(.2, .8, .2, 1) forwards; pointer-events: none; }
+.laden-mitte { position: relative; display: grid; justify-items: center; gap: 22px; }
+
+.laden-logo { position: relative; width: 92px; height: 92px; border-radius: 24px; overflow: hidden; opacity: 0; transform: translateY(18px) scale(.86);
+  box-shadow: 0 18px 50px -18px color-mix(in srgb, var(--laden-licht) 55%, transparent);
+  animation: laden-heben .9s cubic-bezier(.2, .9, .25, 1) .15s forwards; }
+@supports (corner-shape: superellipse(1.5)) { .laden-logo { corner-shape: superellipse(1.5); border-radius: 32px; } }
+.laden-logo .laden-zeichen { display: block; width: 100%; height: 100%; }
+
+.laden-logo::after { content: ""; position: absolute; inset: -20% -60%; transform: translateX(-70%); pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .38) 50%, transparent 62%);
+  animation: laden-glanz 2.2s cubic-bezier(.45, 0, .2, 1) 1.1s infinite; }
+
+.laden-wort { display: flex; height: 26px; color: var(--text); }
+.laden-wort svg { height: 26px; width: auto; overflow: visible; opacity: 0; transform: translateY(10px); animation: laden-buchstabe .55s cubic-bezier(.2, .9, .25, 1) forwards; }
+.laden-wort svg:nth-child(1) { animation-delay: .45s; } .laden-wort svg:nth-child(2) { animation-delay: .52s; } .laden-wort svg:nth-child(3) { animation-delay: .59s; }
+.laden-wort svg:nth-child(4) { animation-delay: .66s; } .laden-wort svg:nth-child(5) { animation-delay: .73s; } .laden-wort svg:nth-child(6) { animation-delay: .80s; }
+
+.laden-band { position: relative; width: 120px; height: 2px; border-radius: 1px; overflow: hidden; opacity: 0; background: color-mix(in srgb, var(--text) 12%, transparent);
+  animation: laden-an .4s ease 1s forwards; }
+.laden-band::after { content: ""; position: absolute; inset: 0; width: 40%; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--laden-licht), transparent); animation: laden-band 1.5s cubic-bezier(.45, 0, .2, 1) 1.1s infinite; }
+
+@keyframes laden-kegel { 0% { transform: translateX(-50%) scaleY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(-50%) scaleY(1); opacity: 1; } }
+@keyframes laden-heben { to { opacity: 1; transform: none; } }
+@keyframes laden-buchstabe { to { opacity: 1; transform: none; } }
+@keyframes laden-an { to { opacity: 1; } }
+@keyframes laden-glanz { 0% { transform: translateX(-70%); } 55%, 100% { transform: translateX(70%); } }
+@keyframes laden-band { to { transform: translateX(250%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  #laden *, #laden *::after { animation: none !important; }
+  .laden-kegel { transform: translateX(-50%) scaleY(1); opacity: 1; }
+  .laden-logo, .laden-wort svg { opacity: 1; transform: none; }
+  .laden-band { opacity: 1; }
+  .laden-logo::after, .laden-band::after { display: none; }
+}
+html[data-bewegung="1"] .laden-kegel { transform: translateX(-50%) scaleY(1); opacity: 1; }
+html[data-bewegung="1"] .laden-logo, html[data-bewegung="1"] .laden-wort svg { opacity: 1; transform: none; }
+html[data-bewegung="1"] .laden-band { opacity: 1; }
+html[data-bewegung="1"] .laden-logo::after, html[data-bewegung="1"] .laden-band::after { display: none; }

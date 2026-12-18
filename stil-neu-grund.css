@@ -1,0 +1,225 @@
+
+
+
+:root { --design-schicht: 1; }
+
+
+#sheet-root .sheet-card[tabindex="-1"]:focus { outline: none; }
+
+html[data-design="neu"]:not(#_) {
+  
+  --n-grund: var(--bg);                                              
+  --n-flaeche-1: var(--card);                                        
+  --n-flaeche-2: var(--card2);                                       
+  --n-flaeche-3: color-mix(in srgb, var(--text) 10%, var(--card));   
+  --n-hof: var(--hof);                                               
+  --n-material: color-mix(in srgb, var(--bg) 88%, transparent);      
+  --n-schleier: color-mix(in srgb, #000 56%, transparent);           
+
+  
+  --n-text-1: var(--text);
+  --n-text-2: var(--text-zweit, color-mix(in srgb, var(--text) 82%, var(--card))); 
+  --n-text-3: color-mix(in srgb, var(--muted) 85%, var(--text));
+  --n-text-aus: color-mix(in srgb, var(--text) 40%, var(--card));    
+
+  
+  --n-linie: var(--line);                                            
+  --n-linie-stark: var(--line-hell);
+  --n-linie-bedien: color-mix(in srgb, var(--text) 50%, var(--card)); 
+
+  
+  --n-akzent: var(--green);
+  --n-akzent-fuell: var(--akzent-fuell, var(--green));               
+  --n-auf-akzent: var(--akzent-text, #04160e);                       
+  --n-akzent-text: color-mix(in srgb, var(--green-strong) 80%, var(--text)); 
+  --n-akzent-flaeche: color-mix(in srgb, var(--green) 16%, var(--card)); 
+  --n-schalter-an: var(--n-akzent-text);
+  --n-schalter-aus: color-mix(in srgb, var(--text) 24%, var(--card));
+  --n-schalter-knopf: #fff;                                          
+  --n-schalter-knopf-rand-an: color-mix(in srgb, #000 50%, var(--n-schalter-an));   
+  --n-schalter-knopf-rand-aus: color-mix(in srgb, #000 50%, var(--n-schalter-aus));
+  --n-fokus: var(--n-akzent-text);
+  --n-fokus-breite: 2px;
+  --n-fokus-abstand: 2px;
+
+  
+  --n-ok: var(--ok);
+  --n-ok-text: color-mix(in srgb, var(--ok-text) 85%, var(--text));
+  --n-ok-flaeche: color-mix(in srgb, var(--ok) 14%, var(--card));
+  --n-warn: var(--amber);
+  --n-warn-text: color-mix(in srgb, var(--amber) 85%, var(--text));
+  --n-warn-flaeche: color-mix(in srgb, var(--amber) 12%, var(--card));
+  --n-gefahr: var(--red);
+  --n-gefahr-text: color-mix(in srgb, var(--red) 85%, var(--text));
+  --n-gefahr-flaeche: color-mix(in srgb, var(--red) 12%, var(--card));
+  --n-gefahr-fuell: var(--red);
+  --n-auf-gefahr: color-mix(in srgb, var(--red) 10%, #000);
+  --n-info: var(--blau);
+  --n-info-text: color-mix(in srgb, var(--blau) 85%, var(--text));
+  --n-info-flaeche: color-mix(in srgb, var(--blau) 14%, var(--card));
+
+  
+  --n-avatar-grund: color-mix(in srgb, var(--text) 18%, var(--card));
+  --n-avatar-schrift: var(--text);
+  --n-abzeichen-grund: var(--abzeichen, var(--red));
+  --n-abzeichen-schrift: var(--abzeichen-text, var(--n-auf-gefahr));
+  --n-griff: var(--n-linie-bedien);
+
+  
+  --n-reihe-1: var(--blau);
+  --n-reihe-2: var(--amber);
+  --n-reihe-3: var(--teal);
+  --n-reihe-4: color-mix(in srgb, var(--blau) 55%, var(--red));
+  --n-reihe-5: color-mix(in srgb, var(--amber) 55%, var(--red));
+  --n-reihe-6: color-mix(in srgb, var(--neutral) 55%, var(--text));
+  --n-diagramm-achse: var(--n-text-3);
+  --n-diagramm-gitter: var(--line-hell);
+  --n-diagramm-null: var(--n-linie-bedien);
+  --n-diagramm-ablese: var(--text);
+  --n-diagramm-schrift: var(--n-s-fuss);
+
+  
+  --n-familie: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --n-familie-titel: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --n-familie-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --n-familie-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  
+  --n-wurzel: 106.25%;               
+  --n-schrift-faktor: 1;             
+  --n-s-zahl: calc(2.5rem * var(--n-schrift-faktor));            
+  --n-s-titel-1: calc(2rem * var(--n-schrift-faktor));           
+  --n-s-titel-2: calc(1.294rem * var(--n-schrift-faktor));       
+  --n-s-text: calc(1rem * var(--n-schrift-faktor));              
+  --n-s-neben: calc(0.882rem * var(--n-schrift-faktor));         
+  --n-s-fuss: max(12px, calc(0.765rem * var(--n-schrift-faktor))); 
+  --n-z-zahl: 1.05;
+  --n-z-titel: 1.2;
+  --n-z-text: 1.47;
+  --n-z-neben: 1.33;
+  --n-g-normal: 400;
+  --n-g-kraeftig: 600;
+  --n-g-fett: 700;
+
+  
+  --n-1: 4px; --n-2: 8px; --n-3: 12px; --n-4: 16px; --n-5: 20px; --n-6: 24px; --n-8: 32px; --n-10: 40px; --n-12: 48px;
+  --n-innen: 16px;                   
+  --n-zeile: 12px;                   
+  --n-luecke: 12px;                  
+  --n-abschnitt: 24px;               
+  --n-rand: 16px;                    
+  --n-spalte-schmal: 28rem;          
+  --n-spalte-lesen: 44rem;           
+  --n-spalte-breit: 75rem;           
+  --n-seitenleiste: 232px;           
+  --n-seitenleiste-schmal: 72px;
+  --n-leiste-h: 56px;                
+
+  
+  --n-tipp: 44px;                    
+  --n-kontrolle: 44px;               
+  --n-kontrolle-klein: 36px;         
+  --n-kontrolle-gross: 50px;         
+  --n-tipp-plus: calc((var(--n-tipp) - var(--n-kontrolle-klein)) / 2);
+  --n-icon: 24px;
+  --n-icon-klein: 20px;
+  --n-icon-strich: 1.75;
+
+  
+  --n-rund: var(--rund-klein, 14px);                       
+  --n-rund-innen: calc(var(--rund-klein, 14px) * 0.57);   
+  --n-rund-aussen: var(--rund-gross, 26px);                
+  --n-pille: 999px;                                        
+
+  
+  --n-schatten-1: 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent), 0 2px 6px rgb(0 0 0 / 0.45);
+  --n-schatten-2: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 18px 48px rgb(0 0 0 / 0.6);
+
+  
+  --n-dauer-druck: 100ms;
+  --n-dauer: 200ms;
+  --n-dauer-blatt: 280ms;
+  --n-dauer-raus: 180ms;
+  --n-kurve: cubic-bezier(0.23, 1, 0.32, 1);
+  --n-kurve-feder: cubic-bezier(0.23, 1, 0.32, 1);
+
+  
+  --n-z-kopf: 30;
+  --n-z-leiste: 40;
+  --n-z-blatt: 60;
+  --n-z-frage: 70;                   
+  --n-z-info: 90;
+  --n-z-anruf: 95;
+  --n-z-meldung: 120;
+
+  
+  --n-sym-ok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12.4 2.8 2.8 5.2-5.6'/%3E%3C/svg%3E");
+  --n-sym-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.8 2.6 20h18.8Z'/%3E%3Cpath d='M12 10v4.4M12 17.3v.2'/%3E%3C/svg%3E");
+  --n-sym-gefahr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.4 3h7.2L21 8.4v7.2L15.6 21H8.4L3 15.6V8.4Z'/%3E%3Cpath d='M12 7.6v5.2M12 16.3v.2'/%3E%3C/svg%3E");
+  --n-sym-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5.4M12 7.7v.2'/%3E%3C/svg%3E");
+  --n-sym-weiter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5.5 6.5 6.5L9 18.5'/%3E%3C/svg%3E");
+  --n-sym-haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4.2 4.2L18.5 7.5'/%3E%3C/svg%3E");
+  --n-sym-zu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E");
+  --n-sym-griff: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 8h14M5 12h14M5 16h14'/%3E%3C/svg%3E");
+  --n-sym-hoch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E");
+  --n-sym-runter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E");
+  --n-sym-archiv: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='5' rx='1'/%3E%3Cpath d='M5 9v10h14V9M10 13h4'/%3E%3C/svg%3E");
+
+  
+  --n-summenstrich: var(--n-text-1);
+  --n-summenstrich-dicke: 3px;       
+  --n-summenstrich-abstand: var(--n-1);
+
+  color-scheme: dark;
+  font-size: var(--n-wurzel);
+}
+
+
+html[data-design="neu"]:not(#_)[data-modus="hell"] {
+  --n-linie-bedien: color-mix(in srgb, var(--text) 55%, var(--card));
+  --n-akzent-flaeche: color-mix(in srgb, var(--green) 12%, var(--card));
+  --n-schalter-aus: color-mix(in srgb, var(--text) 16%, var(--card));
+  --n-ok-flaeche: color-mix(in srgb, var(--ok) 12%, var(--card));
+  --n-gefahr-flaeche: color-mix(in srgb, var(--red) 10%, var(--card));
+  --n-auf-gefahr: #fff;
+  --n-info-flaeche: color-mix(in srgb, var(--blau) 10%, var(--card));
+  --n-avatar-grund: color-mix(in srgb, var(--text) 14%, var(--card));
+  --n-schleier: color-mix(in srgb, #000 32%, transparent);
+  --n-schatten-1: 0 1px 2px color-mix(in srgb, var(--text) 10%, transparent), 0 2px 8px color-mix(in srgb, var(--text) 6%, transparent);
+  --n-schatten-2: 0 2px 6px color-mix(in srgb, var(--text) 8%, transparent), 0 14px 40px color-mix(in srgb, var(--text) 16%, transparent);
+  color-scheme: light;
+}
+
+
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  html[data-design="neu"]:not(#_) {
+    --n-wurzel: 93.75%;
+    --n-s-zahl: calc(3rem * var(--n-schrift-faktor));
+    --n-tipp: 28px;
+    --n-kontrolle: 36px;
+    --n-kontrolle-klein: 28px;
+    --n-kontrolle-gross: 44px;
+    --n-rand: 24px;
+  }
+}
+@media (min-width: 1080px) {
+  html[data-design="neu"]:not(#_) { --n-rand: 32px; }
+}
+
+
+@media (prefers-contrast: more) {
+  html[data-design="neu"]:not(#_) {
+    --n-text-2: var(--text);
+    --n-text-3: var(--text-zweit);
+    --n-linie: var(--line-klar);
+    --n-linie-stark: var(--line-klar);
+    --n-linie-bedien: color-mix(in srgb, var(--text) 75%, var(--card));
+    --n-material: var(--bg);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-design="neu"]:not(#_) { --n-material: var(--bg); }
+}
+
+
+html[data-design="neu"]:not(#_) [hidden] { display: none !important; }

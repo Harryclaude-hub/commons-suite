@@ -1,0 +1,16 @@
+
+
+html:not([data-design="neu"]) :is(button:not(.info-punkt), input, select, textarea) { font-family: inherit; }
+
+html[data-modus="hell"]:not([data-design="neu"]) :is(.stp-start-lauf, .zen-start-zahl.an, .zen-start-zahl-wort) {
+  color: color-mix(in srgb, var(--green) 62%, #000);
+}
+
+html[data-design="neu"]:not(#_):not(#__) .stp-seite > .kicker + .page-head-row { margin-top: -24px; }
+html:not([data-design="neu"]):not(#_) .stp-seite > .kicker + .page-head-row { margin-top: -14px; }
+
+html[data-design="neu"]:not(#_):not(#__) .kas-held { margin-bottom: 8px; }
+
+html:not([data-design="neu"]):not(#_) .page-head-row .start-panel-knopf { border-radius: 999px; }
+
+html[data-design="neu"]:not(#_):not(#__) .tab-haupt:not(.active)::before { background: transparent; }

@@ -1,0 +1,106 @@
+
+
+.logo-wahl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+  margin: 10px 0 8px;
+}
+
+.logo-wahl-knopf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 4px 8px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.logo-wahl-knopf:hover { background: var(--card2); }
+
+.logo-wahl-knopf:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.logo-wahl-knopf[aria-pressed="true"] {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green) inset;
+  background: var(--card2);
+  color: var(--text);
+}
+
+.logo-wahl-bild {
+  width: 48px;
+  height: 48px;
+  display: block;
+}
+
+.logo-wahl-name {
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.logo-wahl-marke {
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: var(--green-tief);
+  color: var(--green-strong);
+}
+
+.logo-original-reihe { margin: 0 0 10px; }
+.logo-original-knopf { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.logo-original-bild { display: block; width: 24px; height: 24px; border-radius: 6px; flex: none; }
+
+.logo-probe {
+  margin: 4px 0 10px;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card2);
+}
+.logo-probe-titel { font-size: 13px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.logo-probe-reihe { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end; }
+.logo-probe-teil { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.logo-probe-teil figcaption { font-size: 11.5px; color: var(--text-zweit, var(--muted)); }
+.logo-probe-kopf, .logo-probe-tab {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--line-hell); color: var(--text);
+}
+.logo-probe-kopf b { font-size: 13px; letter-spacing: 0.12em; color: var(--green-strong); }
+.logo-probe-tab { border-radius: 8px 8px 0 0; border-bottom-color: transparent; padding: 5px 12px 6px 8px; }
+.logo-probe-tab b { font-size: 12px; font-weight: 600; }
+.logo-probe-kopf img { border-radius: 7px; }
+.logo-probe-app img { display: block; width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+
+.logo-speichern-reihe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.logo-speichern-reihe .logo-stand { flex: 1 1 100%; margin: 0; }
+.logo-speichern-reihe .btn, .logo-speichern-reihe .btn-ghost { min-height: 44px; }
+.logo-speichern-reihe button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+
+.logo-wahl-hinweis { line-height: 1.5; }
+
+.logo-anleitung {
+  margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+  background: var(--card2, var(--card)); border: 1px solid var(--line-hell); color: var(--text);
+}
+.logo-anleitung-titel { font-weight: 700; margin-bottom: 6px; }
+.logo-anleitung ol { margin: 0; padding-left: 20px; line-height: 1.5; }
+.logo-anleitung li + li { margin-top: 6px; }
+.logo-anleitung.frisch { border-color: var(--green-strong); box-shadow: 0 0 0 1px var(--green-strong); }
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-wahl-knopf { transition: none; }
+}

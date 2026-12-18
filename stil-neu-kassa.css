@@ -1,0 +1,533 @@
+
+
+
+html[data-design="neu"]:not(#_) {
+  
+  --kas-sym-beleg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3z'/%3E%3Cpath d='M9 8h6M9 11.5h6M9 15h3.5'/%3E%3C/svg%3E");
+  
+  --kas-sym-posten: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.4 1.4 0 0 1 0 2l-7 7a1.4 1.4 0 0 1-2 0z'/%3E%3Ccircle cx='8.2' cy='8.2' r='1.4'/%3E%3C/svg%3E");
+}
+
+
+
+html[data-design="neu"]:not(#_) .kas-seite {
+  max-width: var(--n-spalte-lesen); margin-inline: 0;
+}
+html[data-design="neu"]:not(#_) .kas-seite .page-head-row { align-items: center; gap: var(--n-3); margin-bottom: var(--n-2); }
+
+html[data-design="neu"]:not(#_) .kas-seite .page-head-row > .page-title { flex: 0 1 auto; min-width: 0; overflow-wrap: break-word; hyphens: auto; margin-right: auto; }
+html[data-design="neu"]:not(#_) .kas-seite .page-head-row > :is(.btn, .btn-ghost) { flex: none; }
+html[data-design="neu"]:not(#_) .kas-seite .page-head-row > .kas-stand { flex: none; }
+html[data-design="neu"]:not(#_) .kas-seite > .kicker { margin: var(--n-1) 0 var(--n-1); }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-zurueck-zeile { margin: 0 0 var(--n-1); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-zurueck {
+  margin-left: calc(-1 * var(--n-2)); padding: 0 var(--n-2); font-size: var(--n-s-neben); font-weight: var(--n-g-kraeftig);
+  border-color: transparent;
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-einleitung,
+html[data-design="neu"]:not(#_) .kas-seite .kas-beschreibung { margin: 0 0 var(--n-abschnitt); max-width: 40rem; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-marken { display: flex; flex-wrap: wrap; gap: var(--n-2); margin: 0 0 var(--n-3); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-meldung { margin-bottom: var(--n-abschnitt); }
+
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-gruppe-kopf {
+  margin: var(--n-abschnitt) var(--n-innen) var(--n-2);
+}
+html[data-design="neu"]:not(#_) .kas-seite :is(.kas-einleitung, .kas-beschreibung, .kas-marken) + .kas-gruppe-kopf { margin-top: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-gruppe-satz { margin: calc(-1 * var(--n-1)) var(--n-innen) var(--n-2); font-size: var(--n-s-fuss); color: var(--n-text-3); }
+html[data-design="neu"]:not(#_) .kas-seite details > summary.kas-gruppe-kopf,
+html[data-design="neu"]:not(#_) .kas-seite details > summary.sub {
+  display: flex; align-items: center; gap: var(--n-2); min-height: var(--n-tipp); margin-bottom: 0;
+  list-style: none; cursor: pointer; border-radius: var(--n-rund-innen);
+}
+html[data-design="neu"]:not(#_) .kas-seite details > :is(summary.kas-gruppe-kopf, summary.sub)::-webkit-details-marker { display: none; }
+html[data-design="neu"]:not(#_) .kas-seite details > :is(summary.kas-gruppe-kopf, summary.sub)::before {
+  content: ""; width: 14px; height: 14px; flex: none; background: currentColor;
+  -webkit-mask: var(--n-sym-weiter) center / contain no-repeat; mask: var(--n-sym-weiter) center / contain no-repeat;
+  transition: transform var(--n-dauer) var(--n-kurve);
+}
+html[data-design="neu"]:not(#_) .kas-seite details[open] > :is(summary.kas-gruppe-kopf, summary.sub)::before { transform: rotate(90deg); }
+html[data-design="neu"]:not(#_) .kas-seite details[open] > summary.kas-gruppe-kopf { margin-bottom: var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite details.kas-archiv,
+html[data-design="neu"]:not(#_) .kas-seite details.kas-verlauf,
+html[data-design="neu"]:not(#_) .kas-seite details.kas-fassungen { margin-top: var(--n-abschnitt); }
+html[data-design="neu"]:not(#_) .kas-seite details :is(.kas-archiv-kopf, .kas-gruppe-kopf) { margin-top: 0; }
+
+
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-gruppe { margin-bottom: 0; }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-gruppe > .kas-zeile { align-items: center; justify-content: flex-start; }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-zeile-text { flex: 1 1 auto; min-width: 0; }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-zeile .row-title { overflow-wrap: break-word; }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-zeile .row-sub { margin-top: 2px; }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-zeile-rechts {
+  flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--n-1);
+  font-size: var(--n-s-neben); font-weight: var(--n-g-normal); color: var(--n-text-2); text-align: right; max-width: 55%;
+}
+
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) :is(.kas-betrag, .kas-prozent, .kas-posten-rechnung, .kas-live-text, .kas-summe) {
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-betrag { font-size: var(--n-s-text); font-weight: var(--n-g-kraeftig); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-prozent { font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-du,
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-zusatz { font-weight: var(--n-g-normal); color: var(--n-text-2); }
+
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-zeile > .avatar,
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-posten-wer > .avatar {
+  width: 32px; height: 32px; min-width: 32px; font-size: var(--n-s-neben);
+}
+
+html[data-design="neu"]:not(#_) .kas-seite :is(.kas-zeichen, .kas-posten-zeichen) {
+  position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--n-flaeche-3);
+}
+html[data-design="neu"]:not(#_) .kas-seite :is(.kas-zeichen, .kas-posten-zeichen)::after {
+  content: ""; position: absolute; inset: 7px; background: var(--n-text-1);
+  -webkit-mask: var(--kas-sym-beleg) center / contain no-repeat; mask: var(--kas-sym-beleg) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-posten-zeichen::after { -webkit-mask-image: var(--kas-sym-posten); mask-image: var(--kas-sym-posten); }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-zeile[role="link"],
+html[data-design="neu"]:not(#_) .kas-seite .kas-zeile[role="button"] { cursor: pointer; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-zeile.n-weiter::after { margin-left: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-verworfen .row-title { color: var(--n-text-2); font-weight: var(--n-g-normal); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-ich { background-color: color-mix(in srgb, var(--n-text-1) 4%, transparent); }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-titel-laedt { width: 6em; height: 0.9em; vertical-align: middle; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-laedt .laedt { width: 9em; height: 1em; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-laedt .row-sub .laedt { width: 13em; height: 0.8em; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-laedt-gruppe + .kas-laedt-gruppe { margin-top: var(--n-abschnitt); }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-leer { margin: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-leer .kas-leer-satz { padding: 0; margin: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-leer .btn-row { margin-top: var(--n-3); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-leer .btn-row > .btn-ghost { flex: none; }
+
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-zustand { margin: 0 0 var(--n-abschnitt); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-zustand .btn-row { margin-top: var(--n-2); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-zustand .btn-row > .btn-ghost { flex: none; }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-zustand .n-zustand-titel { margin: 0; }
+
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-hinweis { margin: 0 0 var(--n-luecke); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-hinweis > p { margin: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-hinweis .btn-row { margin-top: var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-hinweis .btn-row > .mini-btn { flex: none; }
+
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-einladung { flex-wrap: wrap; row-gap: var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-einladung .kas-zeile-text { flex: 1 1 14rem; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-einladung-knoepfe { flex: 0 0 auto; margin: 0 0 0 auto; gap: var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-einladung-knoepfe > .mini-btn { flex: none; }
+
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-unter-gruppe { margin-top: var(--n-3); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-unter-gruppe > .btn-ghost { flex: none; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-verlauf-zeile .row-title { font-size: var(--n-s-neben); font-weight: var(--n-g-normal); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-verlauf-zeile .row-sub { font-size: var(--n-s-fuss); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-selbst { margin: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-austreten-satz { margin: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-selbst-knoepfe { margin-top: var(--n-3); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-selbst-knoepfe > :is(.btn, .btn-ghost) { flex: 1 1 auto; }
+
+
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-fassung-zeile { margin: 0 0 var(--n-2); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-pruefnummer {
+  font-family: var(--n-familie-mono); letter-spacing: 0.04em; color: var(--n-text-1); white-space: nowrap;
+}
+html[data-design="neu"]:not(#_) .kas-seite :is(.kas-grund, .kas-nurlesen, .kas-vorlage-satz, .kas-unterschriften-leer) { margin: 0 0 var(--n-3); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-einwaende { margin: var(--n-2) 0 var(--n-luecke); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-einwaende > p { margin: 0 0 var(--n-1); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-einwand-liste { margin: 0; padding-left: 1.1em; display: grid; gap: var(--n-1); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-summe-zeile .row-title { font-weight: var(--n-g-kraeftig); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-offen-zeile .row-title { color: var(--n-text-2); }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-live {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--n-1) var(--n-2);
+  margin: var(--n-3) var(--n-innen) 0;
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-live-stand { flex: none; display: inline-flex; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-live-text { white-space: normal; font-size: var(--n-s-neben); color: var(--n-text-2); }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-kopfzahl { margin: var(--n-abschnitt) var(--n-innen) 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-kopfzahl-titel {
+  margin: 0; font-size: var(--n-s-neben); font-weight: var(--n-g-kraeftig); color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-summe { margin: var(--n-1) 0 var(--n-1); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-kopfzahl-fuss { margin: 0; font-size: var(--n-s-fuss); color: var(--n-text-3); }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-summe.n-entwurf { color: var(--n-text-2); }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-unterschrift-zeile .row-sub { font-size: var(--n-s-fuss); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-alte-unterschriften { margin: var(--n-2) 0 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-alte-unterschriften > summary { padding: 0 var(--n-innen); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-alt-liste { margin: 0 0 0 var(--n-innen); padding-left: 1.1em; display: grid; gap: var(--n-1); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-alt-liste > li { margin: 0; }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-weitere { margin-top: var(--n-abschnitt); gap: var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-weitere > :is(.btn, .btn-ghost) { flex: 1 1 auto; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-fassungen-liste .kas-zeile-rechts { flex-direction: column; }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-gefahr-reihe { margin-top: var(--n-abschnitt); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-zeile .row-sub:has(> .kas-zeilen-marke) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--n-1) var(--n-2);
+}
+
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-handlung {
+  position: sticky; bottom: calc(var(--n-leiste-h) + env(safe-area-inset-bottom) + var(--n-2)); z-index: 5;
+  display: flex; flex-wrap: wrap; gap: var(--n-2); margin: var(--n-abschnitt) calc(-1 * var(--n-2)) 0;
+  padding: var(--n-2); border: 1px solid var(--n-linie); border-radius: var(--n-rund);
+  background: var(--n-material); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: var(--n-schatten-1);
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-handlung > :is(.btn, .btn-ghost) { flex: 1 1 0; min-width: fit-content; min-height: var(--n-kontrolle-gross); }
+@media (min-width: 1080px) {
+  html[data-design="neu"]:not(#_) .kas-seite .kas-handlung { bottom: var(--n-4); }
+}
+
+html[data-design="neu"]:not(#_) body.no-tabs .kas-seite .kas-handlung { bottom: calc(env(safe-area-inset-bottom) + var(--n-2)); }
+
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-kopf-karte { margin: var(--n-2) 0 0; }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-label:first-child { margin-top: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-kopf-karte .kas-modus { margin-top: var(--n-1); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-modus { max-width: 22rem; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-modus > .seg { flex: 1 1 0; }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-hilfe { margin-top: var(--n-1); }
+
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-feld-endung { min-height: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-feld-endung > input {
+  text-align: right; font-variant-numeric: tabular-nums; margin-bottom: 0;
+}
+
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-feld-endung > input { min-height: max(var(--n-tipp), calc(var(--n-kontrolle) - 2px)); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-kopf-karte .kas-feld-endung { max-width: 22rem; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-kopf-karte .kas-feld-endung > input { font-size: var(--n-s-titel-2); font-weight: var(--n-g-kraeftig); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-kopf-karte .kas-feld-endung > .n-endung { font-size: var(--n-s-titel-2); }
+
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-editor-liste > .kas-posten,
+html[data-design="neu"]:not(#_) .kas-seite .kas-vorab-gruppe > .kas-posten {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--n-2) var(--n-3);
+}
+@media (min-width: 600px) {
+  html[data-design="neu"]:not(#_) .kas-seite .kas-editor-liste > .kas-posten,
+  html[data-design="neu"]:not(#_) .kas-seite .kas-vorab-gruppe > .kas-posten {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+  }
+  html[data-design="neu"]:not(#_) .kas-seite .kas-posten > :is(.kas-feld-fehler, .err-text, .kas-posten-notiz) { grid-column: 1 / -1; }
+  html[data-design="neu"]:not(#_) .kas-seite .kas-posten-ohne > .kas-posten-wer { align-self: start; }
+  html[data-design="neu"]:not(#_) .kas-seite .kas-posten-ohne > .kas-posten-eingabe { align-self: end; }
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-posten-wer { display: flex; align-items: center; gap: var(--n-3); min-width: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-posten-name {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: var(--n-s-text); font-weight: var(--n-g-kraeftig); color: var(--n-text-1);
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-posten-bez-feld { display: block; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-posten-bez-feld > input { margin-bottom: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-mini-label { margin: 0 0 var(--n-1); font-size: var(--n-s-fuss); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-posten-eingabe {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--n-2); min-width: 0;
+}
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-posten-eingabe > * { margin-bottom: 0; }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-wert-huelle { flex: 1 3 7.5rem; min-width: 5.5rem; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-posten-rechnung {
+  flex: 1 0 auto; min-width: 0; text-align: right; font-size: var(--n-s-neben); color: var(--n-text-2);
+}
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-weg {
+  flex: none; width: var(--n-kontrolle-klein); min-width: 0; padding: 0; border-radius: 50%;
+  font-size: var(--n-s-text); line-height: 1; color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-weg::after { inset: calc(-1 * var(--n-tipp-plus)); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-weg:hover { color: var(--n-gefahr-text); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-posten-notiz > input { margin-bottom: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-posten > .kas-feld-fehler { margin: 0; }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-dazu-zeile { display: block; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-dazu-reihe { flex-wrap: wrap; overflow: visible; gap: var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-dazu { flex: none; padding: 0 var(--n-3); border-color: var(--n-linie); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-dazu-zeile > .kas-hilfe { margin: var(--n-2) 0 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-grund-karte { margin: var(--n-abschnitt) 0 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-grund-karte textarea { min-height: 4.5em; margin-bottom: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-editor-meldung:not(:empty) { margin-top: var(--n-abschnitt); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-editor-meldung .kas-zustand { margin: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-bearbeiten .kas-hinweis + .kas-hinweis { margin-top: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-weitere + .kas-hilfe { margin: var(--n-2) var(--n-innen) 0; }
+
+
+
+html[data-design="neu"]:not(#_) .kas-blatt .kas-gruppe { background: var(--n-flaeche-2); border-color: transparent; margin: var(--n-2) 0 var(--n-3); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-gruppe > .n-zeile + .n-zeile { background-image: linear-gradient(var(--n-linie-stark), var(--n-linie-stark)); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-ich { background-color: transparent; }
+
+html[data-design="neu"]:not(#_) .kas-blatt .kas-erklaerung {
+  margin: var(--n-3) 0; font-size: var(--n-s-text); line-height: var(--n-z-text); font-weight: var(--n-g-kraeftig);
+}
+html[data-design="neu"]:not(#_) .kas-blatt .kas-erklaerung > p { margin: 0; }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-blatt-meldung:not(:empty) { margin-top: var(--n-3); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-blatt-meldung .kas-zustand { margin: 0; background: var(--n-flaeche-2); border-color: transparent; }
+
+html[data-design="neu"]:not(#_) .kas-blatt .kas-blatt-knoepfe { display: grid; gap: var(--n-2); margin-top: var(--n-4); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-blatt-knoepfe > :is(.btn, .btn-ghost) { width: 100%; }
+
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl { margin: var(--n-3) 0 0; padding: 0; border: 0; min-width: 0; }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl > legend { padding: 0; }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl-zeile {
+  display: flex; align-items: center; gap: var(--n-3); min-height: var(--n-tipp); padding: var(--n-1) var(--n-2);
+  border-radius: var(--n-rund-innen); cursor: pointer;
+}
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl-zeile:hover { background: var(--n-flaeche-2); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-rolle-wahl { max-width: 22rem; }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-rolle-wahl > .seg { flex: 1 1 0; }
+
+
+@media (forced-colors: active) {
+  html[data-design="neu"]:not(#_) .kas-seite :is(.kas-zeichen, .kas-posten-zeichen)::after,
+  html[data-design="neu"]:not(#_) .kas-seite details > :is(summary.kas-gruppe-kopf, summary.sub)::before,
+  html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-zustand .n-zustand-details > summary::before {
+    forced-color-adjust: none; background: CanvasText;
+  }
+  html[data-design="neu"]:not(#_) .kas-seite .kas-handlung { border: 1px solid CanvasText; }
+}
+
+
+
+html[data-design="neu"]:not(#_) .kas-seite .prog-raeume { margin: 0 0 var(--n-abschnitt); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-raum-marke { background: var(--n-flaeche-2); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-anfragen-satz { margin: calc(-1 * var(--n-2)) var(--n-innen) var(--n-abschnitt); font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-raum-satz { margin: 0 0 var(--n-2); }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-einladung-knoepfe .mini-btn { min-height: var(--n-tipp); }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-anfrage { flex-wrap: wrap; row-gap: var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-anfrage > .row-main { flex: 1 1 12rem; min-width: 0; }
+
+
+
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-raum-karte { margin: 0 0 var(--n-abschnitt); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-raum-titel { margin: 0 0 var(--n-1); font-size: var(--n-s-text); font-weight: var(--n-g-kraeftig); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-raum-zeitraum { margin: 0 0 var(--n-2); color: var(--n-text-2); font-size: var(--n-s-neben); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-raum-liste { border-top: 1px solid var(--n-linie); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-raum-zeile { min-height: var(--n-tipp); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-raum-zeile.kas-summe-zeile .row-title,
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-raum-zeile.kas-summe-zeile .kas-betrag { font-weight: var(--n-g-kraeftig); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-raum-verteilen { box-shadow: inset 0 1px 0 var(--n-linie); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-raum-zeile.kas-neg .kas-betrag { color: var(--n-gefahr-text); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) :is(.kas-raum-offen, .kas-raum-unklar, .kas-raum-nurdu, .kas-raum-wartet, .kas-raum-pruef, .kas-raum-letzte, .kas-raum-verteilung, .kas-raum-verteilung-titel) {
+  margin: var(--n-2) 0 0; font-size: var(--n-s-neben); color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-raum-knoepfe { margin-top: var(--n-luecke); flex-wrap: wrap; }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-raum-knoepfe > :is(.btn, .btn-ghost) { min-height: var(--n-tipp); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-raum-details { margin-top: var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-raum-summary { min-height: var(--n-tipp); display: flex; align-items: center; cursor: pointer; font-size: var(--n-s-neben); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-betrag-fest { margin: var(--n-1) 0; font-size: var(--n-s-titel-2); font-weight: var(--n-g-kraeftig); font-variant-numeric: tabular-nums; color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-datum { min-height: var(--n-tipp); max-width: 16rem; }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-schalter { display: flex; align-items: center; gap: var(--n-2); min-height: var(--n-tipp); margin-top: var(--n-luecke); cursor: pointer; font-size: var(--n-s-text); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-schalter > input { width: 22px; height: 22px; flex: 0 0 auto; accent-color: var(--n-akzent, var(--green)); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-raum-vorschau { margin-top: var(--n-luecke); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-raum-vorschau-titel { margin: 0 0 var(--n-1); font-size: var(--n-s-neben); font-weight: var(--n-g-kraeftig); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-raum-schritte { margin: var(--n-luecke) 0 0; padding-left: 1.3em; font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-raum-vortrag .seg { min-height: var(--n-tipp); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-raum-warn { color: var(--n-gefahr-text); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-raum-zustand { margin: 0 0 var(--n-abschnitt); }
+
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-anteile { margin: 0 0 var(--n-abschnitt); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-anteile-zahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--n-2); margin: 0 0 var(--n-2); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-anteile-zahl { display: flex; flex-direction: column; gap: var(--n-1); min-width: 0; }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-anteile-wert {
+  font-size: clamp(var(--n-s-text), 4vw, var(--n-s-titel-2)); font-weight: var(--n-g-kraeftig); color: var(--n-text-1); font-variant-numeric: tabular-nums; line-height: 1.2; overflow-wrap: anywhere;
+}
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-anteile-was { font-size: var(--n-s-fuss); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) :is(.kas-anteile-fuss, .kas-anteile-aus, .kas-anteile-erkl) { margin: var(--n-2) 0 0; font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-anteile-knoepfe { margin-top: var(--n-luecke); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) :is(.kas-anteile-knoepfe > .btn-ghost, .kas-anteile-link) { min-height: var(--n-tipp); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-anteile-monat { margin: var(--n-abschnitt) 0 var(--n-2); display: flex; justify-content: space-between; align-items: baseline; gap: var(--n-2); flex-wrap: wrap; }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-anteile-monat-summe { font-variant-numeric: tabular-nums; color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-anteil-zeile .kas-zeile-rechts { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--n-1) var(--n-2); }
+
+
+@media (min-width: 1100px) {
+  html[data-design="neu"]:not(#_) .kas-seite.kas-breit { max-width: calc(var(--n-spalte-lesen) + 26rem); }
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-raum-standvon { font-weight: var(--n-g-kraeftig); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-ohne-anteil { color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-blatt .prog-schalter-stand { font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-blatt .prog-schalter-logo { border-radius: var(--n-rund-innen); }
+
+
+html[data-design="neu"]:not(#_) {
+  --kas-sym-ordner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4.2l2 2.2H19a1.5 1.5 0 0 1 1.5 1.5v8.3A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z'/%3E%3C/svg%3E");
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-zeichen {
+  position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--n-flaeche-3);
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-zeichen::after {
+  content: ""; position: absolute; inset: 7px; background: var(--n-text-1);
+  -webkit-mask: var(--kas-sym-ordner) center / contain no-repeat; mask: var(--kas-sym-ordner) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-kopf { margin-top: var(--n-abschnitt); gap: var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-kopf > .kas-gruppe-kopf { margin-top: 0; margin-bottom: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-bereich > :is(.card, .karte-liste) { margin-top: var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-neu { min-height: var(--n-tipp); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-monat { font-size: var(--n-s-fuss); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-satz { margin: 0 0 var(--n-luecke); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl-liste { gap: var(--n-1); margin: var(--n-1) 0 var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl {
+  min-height: var(--n-tipp); padding: var(--n-2) var(--n-luecke); border-color: var(--n-linie); border-radius: var(--n-rund-innen);
+  background: var(--n-flaeche-2, transparent); color: var(--n-text-1);
+}
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl:focus-visible { outline: 2px solid var(--n-fokus); outline-offset: 2px; }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl-kasten { border-color: var(--n-linie-bedien); border-radius: calc(var(--n-rund-innen) * 0.6); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl-an { border-color: var(--n-akzent); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl-an .kas-wahl-kasten { background: var(--n-akzent); border-color: var(--n-akzent); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl-an .kas-wahl-kasten::after { border-color: var(--n-auf-akzent); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl-titel { font-weight: var(--n-g-kraeftig); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl-sub { font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-wahl[aria-disabled="true"] .kas-wahl-titel { color: var(--n-text-2); }
+
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-kopf-knoepfe { gap: var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-kopf-knoepfe > :is(.btn, .btn-ghost) { min-height: var(--n-tipp); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-zeitraum { margin: 0 0 var(--n-luecke); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-zeitraum-art { margin: var(--n-1) 0 var(--n-luecke); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-zeitraum-art > .seg { min-height: var(--n-tipp); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-zeitraum-felder { gap: var(--n-luecke); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-zeitraum-satz { margin: var(--n-2) 0 0; font-weight: var(--n-g-kraeftig); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-zeitraum-luecke > .kas-luecke { margin: var(--n-2) 0 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-reihe { gap: var(--n-1); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-reihe + .kas-ordner-reihe { border-top: 1px solid var(--n-linie); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-bearb { min-height: var(--n-tipp); margin-right: var(--n-luecke); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-monat-satz { margin: var(--n-1) 0 0; font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-reihe > .kas-ordner-bearb { margin: 0 var(--n-luecke) var(--n-2) auto; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-ordner-monat-satz { padding: 0 var(--n-luecke); }
+
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-abr-warum { margin: 0 0 var(--n-luecke); font-size: var(--n-s-neben); color: var(--n-text-2); max-width: 62ch; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-monatlich { display: flex; flex-wrap: wrap; align-items: center; gap: var(--n-1) var(--n-2); margin: 0 0 var(--n-luecke); font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-monatlich b { color: var(--n-text-1); font-weight: var(--n-g-kraeftig); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-monatlich-knopf { min-height: var(--n-tipp); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritt { margin: 0 0 var(--n-luecke); font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritt-nr { display: inline-block; margin-right: var(--n-1); padding: 0 var(--n-2); border-radius: var(--n-pille); background: var(--n-flaeche-2, var(--n-linie)); color: var(--n-text-1); font-weight: var(--n-g-kraeftig); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-regel-liste { display: grid; gap: var(--n-2); margin: var(--n-luecke) 0 0; }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-regel-zeile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(7.5rem, 9rem); align-items: center; gap: var(--n-luecke); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-regel-name { min-width: 0; overflow-wrap: anywhere; font-size: var(--n-s-text); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-regel-wert { width: 100%; text-align: right; font-variant-numeric: tabular-nums; }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-regel-summe { margin: var(--n-2) 0 0; font-weight: var(--n-g-kraeftig); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-regel-summe.kas-regel-falsch { color: var(--n-rot, var(--red)); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-regel-ab { margin-top: var(--n-luecke); }
+
+
+html[data-design="neu"]:not(#_) .kas-blatt .kas-abr-gross-titel { margin: 0; font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-abr-gross { margin: var(--n-1) 0; font-size: 2rem; line-height: 1.15; font-weight: var(--n-g-kraeftig); font-variant-numeric: tabular-nums; color: var(--n-text-1); overflow-wrap: anywhere; }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-abr-gross-sub { margin: 0 0 var(--n-luecke); font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-auf-zeile { grid-template-columns: minmax(0, 1fr) minmax(6rem, 7.5rem) minmax(6.5rem, auto); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-auf-betrag { text-align: right; font-variant-numeric: tabular-nums; color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-auf-summe { margin: var(--n-2) 0 0; }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-auf-fehler { color: var(--n-gefahr-text); font-weight: var(--n-g-kraeftig); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-raum-mehr { margin: var(--n-luecke) 0 0; border-top: 1px solid var(--n-linie); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-raum-mehr > summary { display: flex; align-items: center; min-height: var(--n-tipp); cursor: pointer; font-size: var(--n-s-text); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-blatt .kas-raum-danach { margin: var(--n-luecke) 0 0; font-size: var(--n-s-neben); color: var(--n-text-2); }
+@media (max-width: 420px) {
+  html[data-design="neu"]:not(#_) .kas-blatt .kas-auf-zeile { grid-template-columns: minmax(0, 1fr) 6.5rem; }
+  html[data-design="neu"]:not(#_) .kas-blatt .kas-auf-betrag { grid-column: 2; }
+}
+
+
+html[data-design="neu"]:not(#_) .kas-seite, html[data-design="neu"]:not(#_) .kas-blatt { --kas-f1: #2fb37a; --kas-f2: #4f8ef7; --kas-f3: #e9a23b; --kas-f4: #a77cf0; --kas-f5: #e0646d; --kas-f6: #36b9c0; }
+html[data-design="neu"]:not(#_) .kas-balken { margin: 0 0 var(--n-luecke); }
+html[data-design="neu"]:not(#_) .kas-balken-titel { margin: 0 0 var(--n-1); font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-balken-leiste { display: flex; gap: 2px; height: 14px; border-radius: var(--n-pille); overflow: hidden; background: var(--n-linie); }
+html[data-design="neu"]:not(#_) .kas-balken-klein { margin: var(--n-1) 0 0; }
+html[data-design="neu"]:not(#_) .kas-balken-klein .kas-balken-leiste { height: 6px; }
+html[data-design="neu"]:not(#_) .kas-balken-teil { flex: 0 1 0; min-width: 3px; }
+html[data-design="neu"]:not(#_) .kas-balken-legende { display: grid; gap: var(--n-1); margin: var(--n-2) 0 0; padding: 0; list-style: none; }
+html[data-design="neu"]:not(#_) .kas-balken-eintrag { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: var(--n-2); font-size: var(--n-s-text); }
+html[data-design="neu"]:not(#_) .kas-balken-punkt { width: 12px; height: 12px; border-radius: 4px; }
+html[data-design="neu"]:not(#_) .kas-balken-name { min-width: 0; overflow-wrap: anywhere; color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-balken-wert { display: inline-flex; gap: var(--n-2); font-variant-numeric: tabular-nums; color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-balken-wert .kas-prozent { color: var(--n-text-2); min-width: 4.2em; text-align: right; }
+html[data-design="neu"]:not(#_) .kas-balken-eintrag.kas-balken-ich .kas-balken-name { font-weight: var(--n-g-kraeftig); }
+html[data-design="neu"]:not(#_) .kas-gesamt-kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--n-2); margin: 0 0 var(--n-abschnitt); }
+html[data-design="neu"]:not(#_) .kas-gesamt-kachel { padding: var(--n-innen); }
+html[data-design="neu"]:not(#_) .kas-gesamt-kachel-titel { margin: 0; font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-gesamt-kachel-wert { margin: var(--n-1) 0 0; font-size: 1.25rem; font-weight: var(--n-g-kraeftig); font-variant-numeric: tabular-nums; color: var(--n-text-1); overflow-wrap: anywhere; }
+html[data-design="neu"]:not(#_) .kas-gesamt-kachel-sub { margin: 2px 0 0; font-size: var(--n-s-fuss); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-gesamt-rechts-satz { display: block; font-size: var(--n-s-fuss); color: var(--n-text-2); text-align: right; }
+html[data-design="neu"]:not(#_) .kas-gesamt-mini { display: flex; height: 4px; margin: var(--n-1) 0 0; border-radius: var(--n-pille); overflow: hidden; background: var(--n-linie); }
+html[data-design="neu"]:not(#_) .kas-gesamt-mir-satz { margin: var(--n-luecke) 0 var(--n-1); font-size: var(--n-s-neben); color: var(--n-text-2); }
+
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritte-start { padding: var(--n-innen); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritte-start-titel { margin: 0 0 var(--n-2); font-weight: var(--n-g-kraeftig); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-seite :is(.kas-vorlagen, .kas-schritt-dazu) { display: flex; flex-wrap: wrap; gap: var(--n-2); margin: 0 0 var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritt-karte {
+  position: relative; padding: var(--n-innen); margin: 0 0 var(--n-luecke); border-radius: var(--n-rund-innen);
+  box-shadow: inset 3px 0 0 var(--n-linie-stark);
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritt-karte.kas-schritt-verteilen { box-shadow: inset 3px 0 0 var(--n-akzent); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritt-kopf { display: flex; align-items: center; gap: var(--n-2); margin: 0 0 var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritt-art { flex: 1 1 auto; min-width: 0; font-weight: var(--n-g-kraeftig); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritt-summe { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) :is(.kas-seite, .kas-blatt) .kas-sn {
+  display: inline-grid; place-items: center; min-width: 24px; height: 24px; border-radius: var(--n-pille);
+  background: var(--n-flaeche-2); color: var(--n-text-1); font-size: var(--n-s-fuss); font-weight: var(--n-g-kraeftig); font-variant-numeric: tabular-nums;
+}
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritt-felder { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--n-2) var(--n-3); }
+@media (min-width: 640px) { html[data-design="neu"]:not(#_) .kas-seite .kas-schritt-felder { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritt-feld { min-width: 0; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritt-feld :is(.kas-wahl, .kas-name-feld) { width: 100%; min-height: 44px; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-name-feld { margin-top: var(--n-1); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritt-wert .field-row { display: flex; align-items: center; gap: var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-einheit { flex: 0 0 auto; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-einheit .seg { min-width: 44px; min-height: 44px; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-anteil-zeile2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--n-1) var(--n-3); padding: var(--n-2) 0; border-top: 1px solid var(--n-linie); }
+@media (min-width: 640px) { html[data-design="neu"]:not(#_) .kas-seite .kas-anteil-zeile2 { grid-template-columns: minmax(0, 1fr) minmax(0, 18rem); } }
+html[data-design="neu"]:not(#_) .kas-seite .kas-schritt-satz { margin: 0 0 var(--n-1); font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-rechenweg-zeile .row-sub { overflow-wrap: anywhere; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-klein { min-width: 44px; min-height: 44px; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-design="neu"]:not(#_) .kas-seite .kas-schritt-karte { animation: kas-schritt-rein 0.22s ease-out both; }
+}
+html[data-bewegung="1"]:not(#_) .kas-seite .kas-schritt-karte { animation: none; }
+@keyframes kas-schritt-rein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+html[data-design="neu"]:not(#_) .kas-seite .kas-k-abzug { border-left: 3px solid var(--n-warn); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-k-nach { border-left-color: var(--n-info); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-k-teilen { border-left: 3px solid var(--n-akzent); }
+html[data-design="neu"]:not(#_) .kas-k-fuss { display: flex; align-items: center; justify-content: space-between; gap: var(--n-2); margin-top: var(--n-2); }
+html[data-design="neu"]:not(#_) .kas-k-rest { margin: 0 0 var(--n-2); font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-k-rest .kas-betrag { font-size: var(--n-s-titel-2); font-weight: var(--n-g-fett); color: var(--n-text-1); font-variant-numeric: tabular-nums; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-k-oben { margin-bottom: var(--n-3); }
+html[data-design="neu"]:not(#_) .kas-seite .kas-k-person .row-sub { white-space: normal; overflow-wrap: anywhere; }
+html[data-design="neu"]:not(#_) .kas-seite .kas-k-ende { font-weight: var(--n-g-fett); color: var(--n-text-1); }
+
+
+html[data-design="neu"]:not(#_) .kas-held { border: 1px solid var(--n-linie); border-radius: var(--n-rund); background: var(--n-flaeche-1); padding: var(--n-5) var(--n-innen); }
+html[data-design="neu"]:not(#_) .kas-held-titel { font-size: var(--n-s-fuss); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-held-zahl { color: var(--n-text-1); font-weight: var(--n-g-fett); }
+html[data-design="neu"]:not(#_) .kas-held-sub { font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-platz { border: 1px solid var(--n-linie); border-radius: var(--n-rund); background: var(--n-flaeche-1); margin: 0; }
+html[data-design="neu"]:not(#_) .kas-platz:hover { background: var(--n-flaeche-2, var(--n-flaeche-1)); }
+html[data-design="neu"]:not(#_) .kas-platz:focus-visible { outline: var(--n-fokus-breite) solid var(--n-fokus); outline-offset: var(--n-fokus-abstand); }
+html[data-design="neu"]:not(#_) .kas-platz-name { color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-platz-zahl { color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) .kas-platz-sub { color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .kas-platz-offen { color: var(--n-warn-text); }
+html[data-design="neu"]:not(#_) .kas-platz-frei { border-style: dashed; background: transparent; }
+html[data-design="neu"]:not(#_) .kas-platz-plus { color: var(--n-akzent-text); }
+
+html[data-design="neu"]:not(#_) #sheet-root .kn-a-wahl { padding: 0; overflow: hidden; }
+html[data-design="neu"]:not(#_) #sheet-root .kn-a-wahl .kn-a-zeile { width: 100%; min-height: 56px; margin: 0; padding: 10px var(--n-innen, 16px); gap: 12px; background: none; border: 0; border-top: 1px solid var(--n-linie); border-radius: 0; box-shadow: none; color: var(--n-text-1); text-align: left; justify-content: flex-start; }
+html[data-design="neu"]:not(#_) #sheet-root .kn-a-wahl .kn-a-zeile:first-child { border-top: 0; }
+html[data-design="neu"]:not(#_) #sheet-root .kn-a-wahl .kn-a-zeile .kas-zeile-text { flex: 1 1 auto; }
+html[data-design="neu"]:not(#_) #sheet-root .kn-a-wahl .kn-a-an { background: color-mix(in srgb, var(--n-akzent-text) 10%, transparent); }
+html[data-design="neu"]:not(#_) #sheet-root .kn-a-punkt { border-color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #sheet-root .kn-a-an .kn-a-punkt { border-color: var(--n-akzent-text); }
+html[data-design="neu"]:not(#_) #sheet-root .kn-a-weiter { color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #sheet-root .kn-a-wahl .kn-a-zeile:focus-visible { outline: var(--n-fokus-breite) solid var(--n-fokus); outline-offset: calc(var(--n-fokus-breite) * -1); }
+html[data-design="neu"]:not(#_) .kn-voll-hinweis { color: var(--n-warn-text); }

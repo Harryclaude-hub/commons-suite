@@ -1,0 +1,861 @@
+
+
+
+html[data-design="neu"]:not(#_) {
+  --n-kal-todo: var(--n-text-2);
+  --n-kal-termin: var(--n-reihe-3);
+  --n-kal-frist: var(--n-reihe-5);
+  --n-kal-sym-wdh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3l3 3-3 3'/%3E%3Cpath d='M4 12V9a3 3 0 0 1 3-3h13'/%3E%3Cpath d='M7 21l-3-3 3-3'/%3E%3Cpath d='M20 12v3a3 3 0 0 1-3 3H4'/%3E%3C/svg%3E");
+  --n-kal-sym-geteilt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.2'/%3E%3Cpath d='M3.5 19.5a5.5 5.5 0 0 1 11 0'/%3E%3Ccircle cx='17' cy='9' r='2.6'/%3E%3Cpath d='M16 14.4a4.6 4.6 0 0 1 5 4.6'/%3E%3C/svg%3E");
+}
+
+
+
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view > .kicker { display: none; }
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view > .page-head-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--n-3);
+  margin: var(--n-2) 0 var(--n-4);
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view > .page-head-row > .page-title {
+  flex: 1 1 auto; margin: 0; min-width: 0;
+}
+
+@media (max-width: 599px) {
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view > .page-head-row > .page-title { flex-basis: 100%; }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view > .page-head-row > :is(.btn, .btn-ghost) { flex: 1 1 auto; white-space: nowrap; }
+}
+
+
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .month-pill {
+  display: inline-flex; align-items: center; gap: var(--n-1); flex: none;
+  min-height: var(--n-tipp); margin: 0; padding: 0;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none; align-self: auto;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .month-pill > span {
+  min-width: 0; padding: 0 var(--n-1); text-align: left; white-space: nowrap;
+  font-size: var(--n-s-titel-2); line-height: var(--n-z-titel); font-weight: var(--n-g-fett); color: var(--n-text-1);
+  font-variant-numeric: tabular-nums;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .month-pill > button {
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: var(--n-tipp); height: var(--n-tipp); min-width: 0; min-height: 0; margin: 0; padding: 0;
+  border: 0; border-radius: var(--n-pille); background: transparent; box-shadow: none; color: var(--n-text-1);
+  font-size: 0; line-height: 0; cursor: pointer;
+  transition: background-color var(--n-dauer) var(--n-kurve), transform var(--n-dauer-druck) var(--n-kurve);
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .month-pill > button::before {
+  content: ""; width: 20px; height: 20px; background: currentColor;
+  -webkit-mask: var(--n-sym-weiter) center / contain no-repeat; mask: var(--n-sym-weiter) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .month-pill > button:first-child::before { transform: scaleX(-1); }
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .month-pill > button:hover { background: var(--n-flaeche-2); }
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .month-pill > button:active { transform: scale(0.97); }
+
+@media (max-width: 399px) {
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .month-pill > span { font-size: var(--n-s-text); }
+}
+
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .steuer {
+  display: block; margin: 0 0 var(--n-3); padding: 0; gap: 0;
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .monat-zeile {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--n-2) var(--n-3);
+}
+
+
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .cal-head {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; margin: 0 0 var(--n-1);
+  font-size: var(--n-s-fuss); line-height: var(--n-z-neben); font-weight: var(--n-g-kraeftig);
+  letter-spacing: 0; text-transform: none; text-align: center; color: var(--n-text-3);
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .cal-grid {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0;
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .cal-cell {
+  position: relative; box-sizing: border-box; min-width: 0; min-height: 56px; margin: 0;
+  padding: var(--n-1) 2px var(--n-2);
+  border: 0; border-top: 1px solid var(--n-linie); border-radius: 0;
+  background: transparent; box-shadow: none; transform: none; outline: none; color: var(--n-text-1); cursor: pointer;
+  transition: background-color var(--n-dauer) var(--n-kurve);
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .cal-cell.cal-empty { border-top-color: transparent; cursor: default; }
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .cal-cell:not(.cal-empty):hover {
+  background: var(--n-flaeche-2); border-color: var(--n-linie); transform: none;
+}
+
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .cal-cell:focus-visible {
+  outline: var(--n-fokus-breite) solid var(--n-fokus); outline-offset: calc(-1 * var(--n-fokus-breite));
+}
+
+@media (max-width: 359px) {
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view :is(.cal-head, .cal-grid) {
+    margin-left: calc(4px - var(--n-rand)); margin-right: calc(4px - var(--n-rand));
+  }
+}
+
+
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle {
+  display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-content: flex-start; align-items: center;
+  gap: 3px;
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .cal-num {
+  display: inline-grid; place-items: center; flex: none; box-sizing: border-box;
+  width: 1.85em; height: 1.85em; margin: 0 calc((100% - 1.85em) / 2 - 0.5px) 1px;
+  border-radius: 50%; font-size: var(--n-s-neben); line-height: 1; font-weight: var(--n-g-kraeftig);
+  color: var(--n-text-1); font-variant-numeric: tabular-nums;
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle.cal-today .cal-num {
+  background: var(--n-text-1); color: var(--n-flaeche-1); font-weight: var(--n-g-fett);
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .termin-punkte {
+  display: inline-flex; align-items: center; gap: 3px; flex: none; margin: 0;
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .termin-mehr {
+  position: static; flex: none; margin: 0;
+  font-size: var(--n-s-fuss); line-height: 1; font-weight: var(--n-g-kraeftig); color: var(--n-text-2);
+}
+
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .kal-titel { display: none; }
+
+
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .termin-punkt {
+  display: inline-block; flex: none; box-sizing: border-box; width: 8px; height: 8px; margin: 0; padding: 0;
+  border: 1.5px solid var(--n-kal-todo); border-radius: 50%; background: transparent; opacity: 1; box-shadow: none;
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .termin-punkt.art-termin {
+  border-color: var(--n-kal-termin); background: var(--n-kal-termin);
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .termin-punkt.art-frist {
+  width: 7px; height: 7px; margin: 0 1px; border: 0; border-radius: 0; background: var(--n-kal-frist); transform: rotate(45deg);
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .termin-punkt.fertig {
+  width: 10px; height: 10px; margin: 0; border: 0; border-radius: 0; transform: none; background: var(--n-text-3);
+  -webkit-mask: var(--n-sym-haken) center / contain no-repeat; mask: var(--n-sym-haken) center / contain no-repeat;
+}
+
+
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .aufg-zahl {
+  position: static; display: inline-flex; align-items: center; justify-content: center; gap: 2px; flex: none;
+  box-sizing: border-box; min-width: 1.5em; height: 1.5em; padding: 0 0.35em; margin: 0;
+  border: 0; border-radius: var(--n-pille); box-shadow: none;
+  background: color-mix(in srgb, var(--aufg-blau) 18%, var(--n-grund)); color: var(--aufg-blau-text);
+  font-size: var(--n-s-fuss); line-height: 1; font-weight: var(--n-g-fett); font-variant-numeric: tabular-nums;
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view :is(.tag-zelle, .kal-leg).aufg-ueber .aufg-zahl {
+  background: color-mix(in srgb, var(--aufg-rot) 10%, var(--n-grund)); color: color-mix(in srgb, var(--aufg-rot-text) 85%, var(--n-text-1));
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view :is(.tag-zelle, .kal-leg).aufg-ueber .aufg-zahl::before {
+  content: ""; width: 0.9em; height: 0.9em; flex: none; background: currentColor;
+  -webkit-mask: var(--n-sym-warn) center / contain no-repeat; mask: var(--n-sym-warn) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .aufg-haken {
+  position: static; display: inline-block; flex: none; width: 1.2em; height: 1.2em; margin: 0;
+  border: 0; transform: none; font-size: var(--n-s-fuss); background: var(--n-ok-text);
+  -webkit-mask: var(--n-sym-ok) center / contain no-repeat; mask: var(--n-sym-ok) center / contain no-repeat;
+}
+
+
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-legende {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--n-2) var(--n-4);
+  margin: var(--n-3) 0 0; font-size: var(--n-s-fuss); line-height: var(--n-z-neben); color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-leg { display: inline-flex; align-items: center; gap: var(--n-2); white-space: nowrap; }
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-hilfe { margin: var(--n-2) 0 0; }
+
+html[data-design="neu"]:not(#_) .kal-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+
+@media (min-width: 720px) {
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .cal-grid {
+    gap: 1px; padding: 1px; background: transparent; border: 0; border-radius: 0; overflow: visible;
+  }
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .cal-grid .cal-cell:not(.cal-empty):not(:focus-visible) {
+    outline: 1px solid var(--n-linie); outline-offset: 0;
+  }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .cal-cell {
+    min-height: calc(6.25rem * var(--n-schrift-faktor)); border-top: 0; background: var(--n-flaeche-1);
+  }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .cal-cell.cal-empty { background: transparent; }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-auto-rows: min-content;
+    align-content: start; align-items: center; justify-items: stretch; gap: 2px var(--n-1);
+    padding: var(--n-1) var(--n-2) var(--n-2) var(--n-1);
+  }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .cal-num { grid-column: 1; grid-row: 1; margin: 0; justify-self: start; }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle :is(.aufg-zahl, .aufg-haken) { grid-column: 3; grid-row: 1; justify-self: end; }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .termin-punkte { display: none; }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .termin-mehr { grid-column: 1 / -1; grid-row: 5; justify-self: start; padding-left: var(--n-1); }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .kal-titel {
+    grid-column: 1 / -1; display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    padding-left: var(--n-1); font-size: var(--n-s-fuss); line-height: 1.35; font-weight: var(--n-g-normal); color: var(--n-text-1);
+  }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .kal-titel::before {
+    content: ""; display: inline-block; vertical-align: 0.05em; box-sizing: border-box; width: 7px; height: 7px; margin-right: var(--n-1);
+    border: 1.5px solid var(--n-kal-todo); border-radius: 50%;
+  }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .kal-titel.art-termin::before { border-color: var(--n-kal-termin); background: var(--n-kal-termin); }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .kal-titel.art-frist::before {
+    width: 6px; height: 6px; margin: 0 5px 0 1px; border: 0; border-radius: 0; background: var(--n-kal-frist); transform: rotate(45deg);
+  }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .kal-titel.fertig { color: var(--n-text-3); text-decoration: line-through; }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .kal-titel.fertig::before {
+    width: 9px; height: 9px; margin-right: 3px; border: 0; border-radius: 0; transform: none; background: var(--n-text-3);
+    -webkit-mask: var(--n-sym-haken) center / contain no-repeat; mask: var(--n-sym-haken) center / contain no-repeat;
+  }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .kal-zeit { color: var(--n-text-2); font-variant-numeric: tabular-nums; }
+}
+
+
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-seite { display: block; }
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-monat { margin: 0 0 var(--n-abschnitt); min-width: 0; }
+@media (min-width: 720px) {
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-seite > .karte-liste { max-width: var(--n-spalte-lesen); }
+}
+@media (min-width: 1240px) {
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-seite:has(> .karte-liste) {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 20rem); gap: var(--n-6); align-items: start;
+  }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-monat { margin: 0; }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-seite > .karte-liste { max-width: none; margin: 0; }
+}
+
+
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-fehler { margin: 0 0 var(--n-abschnitt); max-width: var(--n-spalte-lesen); }
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-fehler > .btn-ghost { margin-top: var(--n-1); }
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-fehler > .n-zustand-details > summary {
+  display: flex; align-items: center; min-height: var(--n-tipp); cursor: pointer;
+}
+
+
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .karte-liste > .spalten-titel,
+html[data-design="neu"]:not(#_) #sheet-root .blatt-liste > .spalten-titel {
+  display: flex; align-items: center; gap: var(--n-1); margin: 0;
+  padding: var(--n-3) var(--n-innen) var(--n-1);
+  font-size: var(--n-s-neben); line-height: var(--n-z-neben); font-weight: var(--n-g-kraeftig);
+  letter-spacing: 0; text-transform: none; color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .karte-liste > .row + .spalten-titel {
+  margin-top: var(--n-2); border-top: 1px solid var(--n-linie); padding-top: var(--n-4);
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .karte-liste > .spalten-titel.kal-ueber-titel { color: var(--n-warn-text); }
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .karte-liste > .spalten-titel.kal-ueber-titel::before {
+  content: ""; width: 1.1em; height: 1.1em; flex: none; background: currentColor;
+  -webkit-mask: var(--n-sym-warn) center / contain no-repeat; mask: var(--n-sym-warn) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .karte-liste > p.sub { margin: 0; padding-bottom: var(--n-4); }
+
+
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .termin-zeile {
+  display: flex; align-items: center; gap: var(--n-3);
+}
+
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .karte-liste > .row + .row,
+html[data-design="neu"]:not(#_) #sheet-root .blatt-liste > .row + .row,
+html[data-design="neu"]:not(#_) #sheet-root #tl-liste .tl-zeile + .tl-zeile {
+  position: relative; background-image: none;
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .karte-liste > .row + .row::before,
+html[data-design="neu"]:not(#_) #sheet-root .blatt-liste > .row + .row::before,
+html[data-design="neu"]:not(#_) #sheet-root #tl-liste .tl-zeile + .tl-zeile::before {
+  content: ""; position: absolute; left: var(--n-innen); right: 0; top: 0; height: 1px; background: var(--n-linie); pointer-events: none;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row .row-main {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  flex: 1 1 auto; min-width: 0; align-self: stretch; min-height: var(--n-tipp);
+  margin: calc(-1 * var(--n-zeile)) 0; padding: var(--n-zeile) 0;
+  border-radius: var(--n-rund-innen); cursor: pointer;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row .row-main:focus-visible { outline-offset: 0; }
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row .row-kopf {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row .row-title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  white-space: normal; text-overflow: clip; max-width: 100%;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row .row-time {
+  margin: 0; font-size: var(--n-s-fuss); line-height: var(--n-z-neben); font-weight: var(--n-g-normal); color: var(--n-text-3); white-space: nowrap;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row .row-fuss {
+  display: flex; flex-wrap: wrap; gap: var(--n-1) var(--n-2); min-width: 0; font-size: var(--n-s-neben); color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row .row-sub {
+  display: block; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .termin-zeile.ueberfaellig .row-time,
+html[data-design="neu"]:not(#_) #sheet-root .blatt-liste .aufg-zeile.ueber .row-time {
+  display: inline-flex; align-items: center; gap: 3px; color: var(--n-warn-text); font-weight: var(--n-g-kraeftig);
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .termin-zeile.ueberfaellig .row-time::before,
+html[data-design="neu"]:not(#_) #sheet-root .blatt-liste .aufg-zeile.ueber .row-time::before {
+  content: ""; width: 1em; height: 1em; flex: none; background: currentColor;
+  -webkit-mask: var(--n-sym-warn) center / contain no-repeat; mask: var(--n-sym-warn) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row.erledigt .row-title {
+  text-decoration: line-through; color: var(--n-text-3);
+}
+
+
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row > .hakenfeld {
+  position: relative; flex: none; box-sizing: border-box; width: 26px; height: 26px; min-height: 0; margin: 0; padding: 0;
+  border: 2px solid var(--n-linie-bedien); border-radius: 50%; background: transparent; box-shadow: none; cursor: pointer;
+  transition: background-color var(--n-dauer) var(--n-kurve), border-color var(--n-dauer) var(--n-kurve);
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row > .hakenfeld::before {
+  content: ""; position: absolute; inset: -9px; border-radius: 50%; background: none;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row > .hakenfeld:hover { border-color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row > .hakenfeld.an {
+  background: var(--n-ok); border-color: var(--n-ok);
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row > .hakenfeld.an::after {
+  content: ""; position: absolute; left: 3px; top: 3px; right: 3px; bottom: 3px; width: auto; height: auto;
+  border: 0; transform: none; background: var(--n-flaeche-1);
+  -webkit-mask: var(--n-sym-haken) center / contain no-repeat; mask: var(--n-sym-haken) center / contain no-repeat;
+}
+
+
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .art-marke {
+  display: inline-flex; align-items: center; gap: var(--n-1); flex: none; align-self: center;
+  min-height: 24px; padding: 0 var(--n-2); margin: 0;
+  border: 1px solid var(--n-linie-stark); border-radius: var(--n-pille); background: transparent; color: var(--n-text-2);
+  font-size: var(--n-s-fuss); line-height: 1; font-weight: var(--n-g-kraeftig); letter-spacing: 0; text-transform: none;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .art-marke::before {
+  content: ""; box-sizing: border-box; width: 8px; height: 8px; flex: none;
+  border: 1.5px solid var(--n-kal-todo); border-radius: 50%; background: transparent;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .art-marke.art-termin::before {
+  border-color: var(--n-kal-termin); background: var(--n-kal-termin);
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .art-marke.art-frist::before {
+  width: 7px; height: 7px; margin: 0 1px; border: 0; border-radius: 0; background: var(--n-kal-frist); transform: rotate(45deg);
+}
+
+
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root) .tm-marke {
+  display: inline-block; vertical-align: -0.12em; width: 0.95em; height: 0.95em; margin: 0 0 0 var(--n-1);
+  overflow: hidden; color: transparent; opacity: 1; font-size: inherit; line-height: 1;
+  background: var(--n-text-3); -webkit-mask: var(--n-kal-sym-wdh) center / contain no-repeat; mask: var(--n-kal-sym-wdh) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root) .tm-marke.tm-geteilt {
+  -webkit-mask-image: var(--n-kal-sym-geteilt); mask-image: var(--n-kal-sym-geteilt);
+}
+
+
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-skelett {
+  display: block; flex: none; background: var(--n-flaeche-3); border-radius: var(--n-rund-innen);
+}
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-skelett-haken { width: 26px; height: 26px; border-radius: 50%; }
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-skelett-text { display: grid; gap: var(--n-1); flex: 1 1 auto; min-width: 0; }
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-skelett-titel { width: 62%; height: 1.05em; }
+html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .kal-skelett-zeit { width: 28%; height: 0.8em; }
+
+
+
+html[data-design="neu"]:not(#_) #sheet-root .blatt-liste {
+  max-height: none; overflow: hidden; margin: var(--n-2) 0 0; padding: 0;
+  background: var(--n-flaeche-2); border-radius: var(--n-rund);
+}
+html[data-design="neu"]:not(#_) #sheet-root .blatt-liste > .row {
+  display: flex; align-items: center; gap: var(--n-3);
+  min-height: var(--n-kontrolle); margin: 0; padding: var(--n-zeile) var(--n-innen);
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+html[data-design="neu"]:not(#_) #sheet-root .blatt-liste > .row + .spalten-titel { border-top: 1px solid var(--n-linie); }
+html[data-design="neu"]:not(#_) #sheet-root .blatt-liste > p.sub { margin: 0; padding: var(--n-4) var(--n-innen); }
+
+html[data-design="neu"]:not(#_) #sheet-root .blatt-liste .aufg-zeile .prj-rest {
+  font-size: var(--n-s-fuss); line-height: var(--n-z-neben); font-weight: var(--n-g-kraeftig); color: var(--n-warn-text); margin-left: auto;
+}
+
+html[data-design="neu"]:not(#_) #sheet-root .blatt-liste .art-marke { border-color: var(--n-linie-bedien); }
+
+
+html[data-design="neu"]:not(#_) #sheet-root .feld-paar {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--n-3); align-items: end;
+}
+html[data-design="neu"]:not(#_) #sheet-root .fld-block { display: block; min-width: 0; margin: 0; }
+html[data-design="neu"]:not(#_) #sheet-root .fld-block > .fld { margin-top: var(--n-4); }
+html[data-design="neu"]:not(#_) #sheet-root .fld-block > input { width: 100%; margin-bottom: 0; }
+html[data-design="neu"]:not(#_) #sheet-root :is(#tm-titel-fehler, #tm-tag-fehler):not(:empty) { margin-bottom: var(--n-1); }
+html[data-design="neu"]:not(#_) #sheet-root #tm-wdh-ende > input { margin-bottom: 0; }
+html[data-design="neu"]:not(#_) #sheet-root :is(#tm-wdh-bis-hilfe, #tm-fuer-hilfe) { margin: var(--n-1) 0 var(--n-2); }
+
+html[data-design="neu"]:not(#_) #sheet-root #tm-fehler { margin: var(--n-3) 0 0; scroll-margin-bottom: calc(var(--n-kontrolle-gross) + var(--n-10) + env(safe-area-inset-bottom)); }
+html[data-design="neu"]:not(#_) #sheet-root #tm-fehler:not(:empty) { display: flex; gap: var(--n-1); align-items: flex-start; }
+html[data-design="neu"]:not(#_) #sheet-root #tm-fehler:not(:empty):not([data-zustand])::before {
+  content: ""; width: 1.1em; height: 1.1em; flex: none; margin-top: 0.12em; background: currentColor;
+  -webkit-mask: var(--n-sym-gefahr) center / contain no-repeat; mask: var(--n-sym-gefahr) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) #sheet-root #tm-fehler[data-zustand="laeuft"] { color: var(--n-text-2); }
+
+html[data-design="neu"]:not(#_) #sheet-root .btn-row.kal-loeschen {
+  justify-content: flex-start; margin-top: var(--n-6); padding-top: var(--n-4); border-top: 1px solid var(--n-linie);
+}
+html[data-design="neu"]:not(#_) #sheet-root .btn-row.kal-loeschen > .btn-ghost { flex: 1 1 auto; min-width: fit-content; }
+
+
+html[data-design="neu"]:not(#_) #sheet-root .kal-anfrage { display: flex; gap: var(--n-2); align-items: stretch; }
+html[data-design="neu"]:not(#_) #sheet-root .kal-anfrage > input { flex: 1 1 auto; min-width: 0; margin: 0; }
+
+html[data-design="neu"]:not(#_) #sheet-root .kal-anfrage:has(> .n-feld-endung) { flex-wrap: wrap; }
+html[data-design="neu"]:not(#_) #sheet-root .kal-anfrage > .n-feld-endung { flex: 1 1 14em; min-width: 0; margin: 0; }
+html[data-design="neu"]:not(#_) #sheet-root .kal-anfrage > .btn { flex: none; }
+html[data-design="neu"]:not(#_) #sheet-root .kal-anfrage > .n-feld-endung + .btn { margin-left: auto; }
+html[data-design="neu"]:not(#_) #sheet-root #tl-meldung { min-height: 0; margin: var(--n-2) 0 0; color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #sheet-root #tl-meldung:empty { margin: 0; }
+html[data-design="neu"]:not(#_) #sheet-root #tl-meldung[data-zustand]:not(:empty) { display: flex; gap: var(--n-1); align-items: flex-start; }
+html[data-design="neu"]:not(#_) #sheet-root #tl-meldung[data-zustand="fehler"] { color: var(--n-gefahr-text); --n-sym: var(--n-sym-gefahr); }
+html[data-design="neu"]:not(#_) #sheet-root #tl-meldung[data-zustand="ok"] { color: var(--n-ok-text); --n-sym: var(--n-sym-ok); }
+html[data-design="neu"]:not(#_) #sheet-root #tl-meldung:is([data-zustand="fehler"], [data-zustand="ok"]):not(:empty)::before {
+  content: ""; width: 1.1em; height: 1.1em; flex: none; margin-top: 0.12em; background: currentColor;
+  -webkit-mask: var(--n-sym) center / contain no-repeat; mask: var(--n-sym) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) #sheet-root .sheet-card:has(#tl-liste) .erl-titel {
+  margin: var(--n-5) var(--n-innen) var(--n-2); font-size: var(--n-s-neben); line-height: var(--n-z-neben);
+  font-weight: var(--n-g-kraeftig); letter-spacing: 0; text-transform: none; color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) #sheet-root #tl-liste { margin: 0; background: var(--n-flaeche-2); border-radius: var(--n-rund); overflow: hidden; }
+html[data-design="neu"]:not(#_) #sheet-root #tl-liste > p.sub { margin: 0; padding: var(--n-4) var(--n-innen); }
+html[data-design="neu"]:not(#_) #sheet-root #tl-liste .tl-zeile {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--n-2) var(--n-3);
+  min-height: var(--n-kontrolle); margin: 0; padding: var(--n-zeile) var(--n-innen); border: 0;
+}
+html[data-design="neu"]:not(#_) #sheet-root #tl-liste .tl-zeile > .avatar { width: 32px; height: 32px; flex: none; font-size: var(--n-s-neben); }
+
+html[data-design="neu"]:not(#_) #sheet-root #tl-liste .tl-text { display: grid; gap: 2px; flex: 1 1 9rem; min-width: 0; }
+html[data-design="neu"]:not(#_) #sheet-root #tl-liste .tl-name {
+  font-size: var(--n-s-text); line-height: var(--n-z-neben); font-weight: var(--n-g-kraeftig); color: var(--n-text-1);
+  overflow-wrap: anywhere;
+}
+html[data-design="neu"]:not(#_) #sheet-root #tl-liste .tl-sub {
+  font-size: var(--n-s-fuss); line-height: var(--n-z-neben); color: var(--n-text-3); overflow-wrap: anywhere;
+}
+html[data-design="neu"]:not(#_) #sheet-root #tl-liste .tl-rechts {
+  display: flex; flex-wrap: wrap; gap: var(--n-2); flex: none; align-items: center; justify-content: flex-end;
+  margin-left: auto; width: auto;
+}
+
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-shell {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--n-4); align-items: start;
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-main { min-width: 0; }
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-rail {
+  display: flex; flex-direction: row; flex-wrap: nowrap; gap: var(--n-2); overflow-x: auto; scrollbar-width: none;
+  padding: var(--n-tipp-plus) 0; margin: calc(-1 * var(--n-tipp-plus)) 0;
+  background: none; border: 0; border-radius: 0; box-shadow: none; position: static;
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-rail::-webkit-scrollbar { display: none; }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item {
+  position: relative; display: inline-flex; align-items: center; gap: var(--n-2); flex: none; width: auto;
+  min-height: var(--n-kontrolle-klein); padding: 0 var(--n-3) 0 var(--n-1); margin: 0;
+  border: 1px solid var(--n-linie-stark); border-radius: var(--n-pille); background: var(--n-flaeche-2);
+  color: var(--n-text-1); font-size: var(--n-s-neben); font-weight: var(--n-g-normal); box-shadow: none; text-align: left;
+  white-space: nowrap; cursor: pointer;
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item::after { content: ""; position: absolute; inset: calc(-1 * var(--n-tipp-plus)) 0; }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item .proj-ic {
+  width: 28px; height: 28px; min-width: 28px; border-radius: 50%; overflow: hidden; box-shadow: none;
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item .proj-label { white-space: nowrap; font-weight: inherit; }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item:hover { border-color: var(--n-linie-bedien); }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item.active {
+  background: var(--n-flaeche-1); color: var(--n-text-1); border-color: var(--n-text-1);
+  box-shadow: inset 0 0 0 1px var(--n-text-1); font-weight: var(--n-g-kraeftig);
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item.active .proj-label::after {
+  content: ""; display: inline-block; width: 1em; height: 1em; margin-left: var(--n-1); vertical-align: -0.15em; background: currentColor;
+  -webkit-mask: var(--n-sym-haken) center / contain no-repeat; mask: var(--n-sym-haken) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item:focus-visible { outline-offset: calc(-1 * var(--n-fokus-breite)); }
+@media (min-width: 900px) {
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-shell { grid-template-columns: 13.5rem minmax(0, 1fr); gap: var(--n-6); }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-rail {
+    flex-direction: column; flex: none; gap: 0; padding: 0; margin: 0; overflow: hidden;
+    background: var(--n-flaeche-1); border: 1px solid var(--n-linie); border-radius: var(--n-rund);
+  }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item {
+    width: 100%; min-height: var(--n-kontrolle); padding: var(--n-1) var(--n-innen); border: 0; border-radius: 0; background: transparent;
+    background-image: linear-gradient(var(--n-linie), var(--n-linie)); background-size: calc(100% - var(--n-innen) - 28px - var(--n-2)) 1px;
+    background-position: right bottom; background-repeat: no-repeat;
+  }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item:last-child { background-image: none; }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item::after { content: none; }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item .proj-label { flex: 1 1 auto; white-space: normal; }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item:hover { background-color: var(--n-flaeche-2); }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item.active { background-color: var(--n-flaeche-2); border: 0; box-shadow: none; }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item.active .proj-label { display: flex; align-items: center; justify-content: space-between; gap: var(--n-2); }
+}
+
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .steuer {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--n-3); margin: 0 0 var(--n-3);
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-main > :is(.modus-leiste, .filter-leiste) { margin: 0 0 var(--n-3); }
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .steuer .modus-leiste:not(.ansicht-leiste),
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-main > .modus-leiste {
+  display: flex; width: auto; max-width: 100%; padding: 0; gap: 0; border-radius: var(--n-pille);
+  background: var(--n-flaeche-2); border: 1px solid var(--n-linie);
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-main > .modus-leiste { width: 100%; }
+
+@media (min-width: 900px) {
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-main > .modus-leiste { width: fit-content; }
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view :is(.steuer, .proj-main) .modus-leiste:not(.ansicht-leiste) .modus-knopf {
+  width: auto; min-width: max-content; padding: 0 var(--n-4); border-radius: var(--n-pille);
+}
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .steuer { align-items: stretch; }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .steuer .ansicht-leiste {
+  display: flex; align-items: stretch; gap: var(--n-6); width: 100%; max-width: none; padding: 0; margin: 0; overflow: visible; flex-wrap: nowrap;
+  background: none; border: 0; border-bottom: 1px solid var(--n-linie); border-radius: 0; box-shadow: none;
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .steuer .ansicht-leiste > .modus-knopf {
+  flex: none; width: auto; min-width: 0; min-height: var(--n-tipp); padding: 0; margin: 0 0 -1px;
+  background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; box-shadow: none;
+  color: var(--n-text-2); font-size: var(--n-s-text); font-weight: var(--n-g-normal);
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .steuer .ansicht-leiste > .modus-knopf.active {
+  background: none; box-shadow: none; color: var(--n-text-1); font-weight: var(--n-g-kraeftig); border-bottom-color: var(--n-text-1);
+}
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .steuer .ansicht-leiste > .info-reihe { position: relative; inset: auto; align-self: center; margin-left: auto; box-shadow: none; background: none; }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .filter-leiste {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--n-3);
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .filter-feld {
+  display: grid; gap: var(--n-1); flex: 1 1 12rem; min-width: 0; margin: 0;
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .filter-feld > span {
+  font-size: var(--n-s-neben); line-height: var(--n-z-neben); font-weight: var(--n-g-kraeftig); color: var(--n-text-2);
+  letter-spacing: 0; text-transform: none;
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .filter-feld > select { width: 100%; margin: 0; }
+
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .held.kal-kopf {
+  position: relative; margin: var(--n-2) 0 var(--n-3); padding: 0 var(--n-8) 0 0;
+  min-height: calc(min(var(--n-s-zahl), 10.5vw) * 1.05 + var(--n-1) + 3px + var(--n-3));
+  background: transparent; border: 0; box-shadow: none;
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .held.kal-kopf > p.sub { margin: var(--n-2) 0 0; }
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .held.kal-kopf:not(:has(.big-total)) > .info-ecke { display: none; }
+
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell {
+  position: relative; box-sizing: border-box; min-width: 0; min-height: 72px; margin: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px;
+  padding: var(--n-1) 1px var(--n-2);
+  border: 0; border-top: 1px solid var(--n-linie); border-radius: 0; outline: none;
+  background: transparent; box-shadow: none; transform: none; text-align: center; color: var(--n-text-1); cursor: pointer;
+  transition: background-color var(--n-dauer) var(--n-kurve);
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell.cal-empty { border-top-color: transparent; cursor: default; }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell::before { content: none; display: none; }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell:not(.cal-empty):hover { background: var(--n-flaeche-2); }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell.cal-pos { background: color-mix(in srgb, var(--plus) 7%, transparent); }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell.cal-neg { background: color-mix(in srgb, var(--minus) 7%, transparent); }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell:is(.cal-pos, .cal-neg):hover { background: var(--n-flaeche-2); }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell .cal-num {
+  display: inline-grid; place-items: center; align-self: flex-start; box-sizing: border-box;
+  min-width: 1.75em; height: 1.75em; padding: 0 2px; border-radius: 50%;
+  font-size: var(--n-s-fuss); line-height: 1; font-weight: var(--n-g-kraeftig); color: var(--n-text-2); font-variant-numeric: tabular-nums;
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell.cal-today .cal-num {
+  background: var(--n-text-1); color: var(--n-flaeche-1); font-weight: var(--n-g-fett);
+}
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell .cal-val {
+  max-width: none; overflow: visible; text-overflow: clip; white-space: nowrap;
+  font-size: min(var(--n-s-fuss), max(12px, 3.4vw)); line-height: 1.15; font-weight: var(--n-g-fett);
+  letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--n-text-1);
+}
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell.cal-pos .cal-val { color: color-mix(in srgb, var(--plus-text) 80%, var(--n-text-1)); }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell.cal-neg .cal-val { color: color-mix(in srgb, var(--minus-text) 80%, var(--n-text-1)); }
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell:is(.cal-pos, .cal-neg):not(.cal-fertig) .cal-val {
+  text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em;
+}
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell .cal-dot {
+  position: absolute; top: var(--n-2); right: var(--n-1); box-sizing: border-box; width: 7px; height: 7px;
+  border: 0; border-radius: 50%; background: var(--n-text-3); box-shadow: none;
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell .cal-dot.cal-dot-open {
+  width: 8px; height: 8px; background: transparent; border: 2px solid var(--n-warn);
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell .cal-dot.cal-dot-termin {
+  width: 6px; height: 6px; border-radius: 0; background: var(--n-reihe-3); transform: rotate(45deg);
+}
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-legende {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--n-2) var(--n-4); margin: var(--n-3) 0 0;
+  font-size: var(--n-s-fuss); line-height: var(--n-z-neben); color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-leg { display: inline-flex; align-items: center; gap: var(--n-2); }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-leg-zeichen {
+  display: inline-block; flex: none; box-sizing: border-box; width: 7px; height: 7px; border-radius: 50%; background: var(--n-text-3);
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-leg-zeichen.cal-leg-offen { width: 8px; height: 8px; background: transparent; border: 2px solid var(--n-warn); }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-leg-zeichen.cal-leg-termin { width: 6px; height: 6px; margin: 0 1px; border-radius: 0; background: var(--n-reihe-3); transform: rotate(45deg); }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-leg-vorlaeufig {
+  color: var(--n-text-1); font-weight: var(--n-g-kraeftig); font-variant-numeric: tabular-nums;
+  text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em;
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell .cal-fuss {
+  position: static; display: flex; flex-direction: column; align-items: center; gap: 1px; margin-top: auto;
+  font-size: min(var(--n-s-fuss), max(12px, 3.4vw)); line-height: 1.15; pointer-events: none; color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell .cal-offen { color: var(--n-warn-text); font-weight: var(--n-g-kraeftig); font-variant-numeric: tabular-nums; }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell .cal-zeit { margin: 0; color: var(--n-text-2); font-weight: var(--n-g-normal); font-variant-numeric: tabular-nums; }
+@media (min-width: 720px) {
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell {
+    min-height: calc(5.5rem * var(--n-schrift-faktor)); border-top: 0; padding: var(--n-1) var(--n-2) var(--n-2);
+    background: var(--n-flaeche-1);
+  }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell.cal-empty { background: transparent; }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell.cal-pos { background: color-mix(in srgb, var(--plus) 8%, var(--n-flaeche-1)); }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell.cal-neg { background: color-mix(in srgb, var(--minus) 8%, var(--n-flaeche-1)); }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell .cal-val { font-size: var(--n-s-neben); }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell .cal-fuss { font-size: var(--n-s-fuss); }
+  
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell .cal-fuss {
+    flex-direction: row; justify-content: space-between; align-self: stretch; gap: var(--n-1);
+  }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell .cal-zeit { margin-left: auto; }
+}
+
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .card.mit-info .pk-zeile {
+  display: grid; grid-template-columns: 3.75em minmax(0, 1fr); gap: var(--n-3); align-items: baseline; justify-content: start;
+  margin: 0; padding: var(--n-2) 0; border: 0; border-top: 1px solid var(--n-linie); text-align: left;
+  font-size: var(--n-s-neben); line-height: var(--n-z-neben); color: var(--n-text-1);
+}
+
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #sheet-root .tabelle-rahmen th { text-transform: none; letter-spacing: 0; }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .card.mit-info .pk-label {
+  color: var(--n-text-2); font-weight: var(--n-g-kraeftig); font-variant-numeric: tabular-nums;
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid ~ .card { margin-top: var(--n-4); }
+
+
+@media (min-width: 900px) {
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #sheet-root .sheet-card:has(.tabelle-rahmen) { width: min(48rem, 100%); }
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #sheet-root .sheet-card > .btn-row > .btn[data-action="close-sheet"] {
+  background: var(--n-flaeche-2); color: var(--n-text-1); border-color: var(--n-linie);
+}
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #sheet-root .sheet-card > .btn-row > .btn[data-action="close-sheet"]:hover { background: var(--n-flaeche-3); }
+html[data-design="neu"]:not(#_) body[data-route="verlauf"] #sheet-root .sheet-card > .tabelle-rahmen { margin-top: var(--n-2); }
+
+
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte h3 { display: flex; align-items: baseline; gap: var(--n-2); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .karte-zusatz {
+  margin: 0; font-size: var(--n-s-fuss); font-weight: var(--n-g-normal); letter-spacing: 0; text-transform: none; color: var(--n-text-3);
+  font-variant-numeric: tabular-nums;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte > .widget-sicht { margin: var(--n-3) 0; }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte > p.sub { margin: var(--n-2) 0; }
+
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .widget-geld {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--n-1) var(--n-3); padding: 0; margin: 0 0 var(--n-3);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .wg-wert {
+  font-size: var(--n-s-titel-2); line-height: var(--n-z-titel); font-weight: var(--n-g-fett); letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums; text-shadow: none;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .wg-wert.pos { color: var(--plus-text); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .wg-wert.neg { color: var(--minus-text); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .wg-wert.unfertig { color: var(--n-text-2); opacity: 1; }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .wg-l {
+  font-size: var(--n-s-fuss); font-weight: var(--n-g-normal); letter-spacing: 0; color: var(--n-text-3);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .widget-einzeln {
+  display: grid; gap: var(--n-1); padding: 0 0 var(--n-3); margin: 0 0 var(--n-3); border-bottom: 1px solid var(--n-linie);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .we {
+  display: flex; justify-content: space-between; gap: var(--n-3); font-size: var(--n-s-neben); line-height: var(--n-z-neben);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .we-n { color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .we-w { font-weight: var(--n-g-kraeftig); font-variant-numeric: tabular-nums; }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .we-w.pos { color: var(--plus-text); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .we-w.neg { color: var(--minus-text); }
+
+
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .monats-gitter { margin: 0 0 var(--n-3); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-name {
+  margin: 0 0 var(--n-2); text-align: left; font-size: var(--n-s-neben); line-height: var(--n-z-neben);
+  font-weight: var(--n-g-kraeftig); letter-spacing: 0; text-transform: none; color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte :is(.mg-woche, .mg-tage) {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px 0;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-kopf {
+  padding: 0 0 var(--n-1); text-align: center; font-size: var(--n-s-fuss); line-height: var(--n-z-neben);
+  font-weight: var(--n-g-kraeftig); color: var(--n-text-3);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-leer { aspect-ratio: auto; min-height: var(--n-tipp); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  aspect-ratio: auto; min-width: 0; min-height: var(--n-tipp); margin: 0; padding: 0;
+  border: 0; border-radius: var(--n-rund-innen); background: transparent; box-shadow: none; opacity: 1;
+  color: var(--n-text-1); font-size: var(--n-s-neben); font-weight: var(--n-g-kraeftig); font-variant-numeric: tabular-nums;
+  cursor: pointer; transition: background-color var(--n-dauer) var(--n-kurve);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag:hover { background: var(--n-flaeche-2); border: 0; }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag:focus-visible { outline-offset: calc(-1 * var(--n-fokus-breite)); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag.vorbei { color: var(--n-text-3); opacity: 1; background: transparent; }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag .mg-zahl {
+  display: inline-grid; place-items: center; width: 1.85em; height: 1.85em; border-radius: 50%; line-height: 1;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag.heute .mg-zahl {
+  background: var(--n-text-1); color: var(--n-flaeche-1); font-weight: var(--n-g-fett);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-punkte { display: flex; gap: 2px; height: 5px; align-items: center; }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-punkte i {
+  display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--n-text-2);
+}
+
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag:is(.aufg-offen, .aufg-fertig) {
+  background: transparent; border: 0; color: var(--n-text-1);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag.aufg-offen { box-shadow: inset 0 0 0 2px var(--aufg-blau); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag.aufg-ueber { box-shadow: inset 0 0 0 2px var(--aufg-rot-text); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag.heute:is(.aufg-offen, .aufg-ueber) { background: transparent; color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag:is(.heute, .aufg-offen) .mg-punkte i { background: var(--n-text-2); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag:is(.aufg-ueber, .aufg-fertig)::after {
+  content: ""; position: absolute; top: 2px; right: 2px; left: auto; width: 12px; height: 12px; border: 0; transform: none;
+  background: var(--n-ok-text); -webkit-mask: var(--n-sym-ok) center / contain no-repeat; mask: var(--n-sym-ok) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag.aufg-ueber::after {
+  background: var(--aufg-rot-text); -webkit-mask-image: var(--n-sym-warn); mask-image: var(--n-sym-warn);
+}
+
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-legende {
+  display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--n-1) var(--n-4); margin: var(--n-2) 0 0;
+  font-size: var(--n-s-fuss); line-height: var(--n-z-neben); color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-legende span { display: inline-flex; align-items: center; gap: var(--n-2); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-legende i {
+  display: inline-block; box-sizing: border-box; width: 6px; height: 6px; margin: 0; border: 0; border-radius: 50%; transform: none; background: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-legende i.leg-aufg {
+  width: 12px; height: 12px; background: transparent; border: 2px solid var(--aufg-blau); border-radius: var(--n-rund-innen);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-legende i.leg-haken {
+  width: 12px; height: 12px; border: 0; border-radius: 0; background: var(--n-ok-text);
+  -webkit-mask: var(--n-sym-ok) center / contain no-repeat; mask: var(--n-sym-ok) center / contain no-repeat;
+}
+
+
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte > .spalten-titel {
+  margin: var(--n-4) 0 var(--n-1); padding: 0; font-size: var(--n-s-neben); line-height: var(--n-z-neben);
+  font-weight: var(--n-g-kraeftig); letter-spacing: 0; text-transform: none; color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte > .termin-zeile {
+  position: relative; display: flex; align-items: center; gap: var(--n-3);
+  min-height: var(--n-kontrolle); margin: 0; padding: var(--n-zeile) 0; border: 0; border-radius: 0; background: transparent;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte > .termin-zeile + .termin-zeile::before {
+  content: ""; position: absolute; left: calc(26px + var(--n-3)); right: 0; top: 0; height: 1px; background: var(--n-linie); pointer-events: none;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile .row-main {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px; flex: 1 1 auto; min-width: 0; align-self: stretch;
+  min-height: var(--n-tipp); margin: calc(-1 * var(--n-zeile)) 0; padding: var(--n-zeile) 0; border-radius: var(--n-rund-innen); cursor: pointer;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile .row-main:focus-visible { outline-offset: 0; }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile .row-kopf { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile .row-title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; max-width: 100%;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile .row-time {
+  font-size: var(--n-s-fuss); line-height: var(--n-z-neben); font-weight: var(--n-g-normal); color: var(--n-text-3); white-space: nowrap;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile.ueberfaellig .row-time { color: var(--n-warn-text); font-weight: var(--n-g-kraeftig); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile .row-fuss { display: flex; flex-wrap: wrap; gap: var(--n-1) var(--n-2); min-width: 0; font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile .row-sub { display: block; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile > .hakenfeld {
+  position: relative; flex: none; box-sizing: border-box; width: 26px; height: 26px; min-height: 0; margin: 0; padding: 0;
+  border: 2px solid var(--n-linie-bedien); border-radius: 50%; background: transparent; box-shadow: none; cursor: pointer;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile > .hakenfeld::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; background: none; }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile > .hakenfeld:hover { border-color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile .art-marke {
+  display: inline-flex; align-items: center; gap: var(--n-1); flex: none; align-self: center; min-height: 24px; padding: 0 var(--n-2); margin: 0;
+  border: 1px solid var(--n-linie-stark); border-radius: var(--n-pille); background: transparent; color: var(--n-text-2);
+  font-size: var(--n-s-fuss); line-height: 1; font-weight: var(--n-g-kraeftig); letter-spacing: 0; text-transform: none;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile .art-marke::before {
+  content: ""; box-sizing: border-box; width: 8px; height: 8px; flex: none; border: 1.5px solid var(--n-kal-todo); border-radius: 50%; background: transparent;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile .art-marke.art-termin::before { border-color: var(--n-kal-termin); background: var(--n-kal-termin); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile .art-marke.art-frist::before {
+  width: 7px; height: 7px; margin: 0 1px; border: 0; border-radius: 0; background: var(--n-kal-frist); transform: rotate(45deg);
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .tm-marke {
+  display: inline-block; vertical-align: -0.12em; width: 0.95em; height: 0.95em; margin: 0 0 0 var(--n-1);
+  overflow: hidden; color: transparent; opacity: 1; font-size: inherit; line-height: 1;
+  background: var(--n-text-3); -webkit-mask: var(--n-kal-sym-wdh) center / contain no-repeat; mask: var(--n-kal-sym-wdh) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .tm-marke.tm-geteilt { -webkit-mask-image: var(--n-kal-sym-geteilt); mask-image: var(--n-kal-sym-geteilt); }
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte > .btn-row { margin-top: var(--n-4); }
+
+html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .notice .n-zustand-details > summary {
+  display: flex; align-items: center; min-height: var(--n-tipp); cursor: pointer; color: var(--n-text-2);
+}
+
+
+@media (forced-colors: active) {
+  
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .termin-punkt,
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .kal-titel::before,
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .art-marke::before,
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view :is(.cal-grid .cal-cell .cal-dot.cal-dot-open, .cal-leg-zeichen.cal-leg-offen) {
+    forced-color-adjust: none; border-color: CanvasText;
+  }
+  
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view :is(.termin-punkt.art-termin, .termin-punkt.art-frist, .termin-punkt.fertig, .aufg-haken),
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .tag-zelle .kal-titel:is(.art-termin, .art-frist, .fertig)::before,
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .art-marke:is(.art-termin, .art-frist)::before,
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-grid .cal-cell .cal-dot:not(.cal-dot-open),
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .cal-leg-zeichen:not(.cal-leg-offen),
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .month-pill > button::before,
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .karte-liste > .spalten-titel.kal-ueber-titel::before,
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view :is(.tag-zelle, .kal-leg).aufg-ueber .aufg-zahl::before,
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root) .tm-marke,
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .termin-zeile.ueberfaellig .row-time::before,
+  html[data-design="neu"]:not(#_) #sheet-root .blatt-liste .aufg-zeile.ueber .row-time::before,
+  html[data-design="neu"]:not(#_) #sheet-root #tm-fehler::before,
+  html[data-design="neu"]:not(#_) #sheet-root #tl-meldung::before,
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row > .hakenfeld.an::after {
+    forced-color-adjust: none; background: CanvasText; border-color: CanvasText;
+  }
+  html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag:is(.aufg-ueber, .aufg-fertig)::after,
+  html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .termin-zeile .art-marke:is(.art-termin, .art-frist)::before,
+  html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte :is(.mg-legende i, .tm-marke, .mg-punkte i) {
+    forced-color-adjust: none; background: CanvasText; border-color: CanvasText;
+  }
+  html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag:is(.aufg-offen, .aufg-ueber) { outline: 2px solid CanvasText; outline-offset: -2px; }
+  html[data-design="neu"]:not(#_) body[data-route="start"] .widget-karte .mg-tag.heute .mg-zahl { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .cal-today .cal-num {
+    forced-color-adjust: none; background: Highlight; color: HighlightText;
+  }
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row > .hakenfeld.an {
+    forced-color-adjust: none; background: Highlight; border-color: Highlight;
+  }
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"] #view, #sheet-root .blatt-liste) .row > .hakenfeld.an::after { background: HighlightText; }
+  html[data-design="neu"]:not(#_) body[data-route="kalender"] #view .aufg-zahl { border: 1px solid CanvasText; }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view :is(.proj-item.active, .steuer .ansicht-leiste > .modus-knopf.active) { outline: 2px solid Highlight; outline-offset: -2px; }
+  html[data-design="neu"]:not(#_) body[data-route="verlauf"] #view .proj-item.active .proj-label::after { forced-color-adjust: none; background: CanvasText; }
+  html[data-design="neu"]:not(#_) :is(body[data-route="kalender"], body[data-route="verlauf"]) #view .cal-cell:focus-visible { outline-color: Highlight; }
+}

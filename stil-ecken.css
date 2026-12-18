@@ -1,0 +1,22 @@
+
+
+html:not([data-design="neu"]):not(#_) .topbar .icon-btn { border-radius: 7px; }
+html:not([data-design="neu"]):not(#_) .card :is(.btn-ghost, .mini-btn:not(.pill), .prj-kachel, .pv-zeile, .mp-zeile, .stp-start-knopf, .aw-such-text) { border-radius: 6px; }
+html:not([data-design="neu"]):not(#_) .modus-leiste .modus-knopf { border-radius: 9px; }
+html:not([data-design="neu"]):not(#_) .month-pill button { border-radius: 19px; }
+
+@supports (corner-shape: superellipse(1.5)) {
+  html:not([data-ecken="eckig"]):not(.ohne-g2):not(#_) :is(.card, .sheet-card, .topbar, .kas-platz, .kas-held, .tile,
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea) {
+    corner-shape: superellipse(1.5);
+  }
+  
+  html[data-design="neu"][data-ecken="normal"]:not(.ohne-g2):not(#_):not(#__) :is(.card, .topbar, .kas-platz, .kas-held) { border-radius: calc(var(--n-rund, 14px) * 1.35); }
+  html[data-design="neu"][data-ecken="normal"]:not(.ohne-g2):not(#_):not(#__) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea) { border-radius: calc(var(--n-rund-innen, 8px) * 1.35); }
+  html:not([data-design="neu"])[data-ecken="normal"]:not(.ohne-g2):not(#_) :is(.card, .kas-platz) { border-radius: calc(var(--rund, 22px) * 1.35); }
+  html:not([data-design="neu"])[data-ecken="normal"]:not(.ohne-g2):not(#_) .topbar { border-radius: 27px; }
+  html:not([data-design="neu"])[data-ecken="normal"]:not(.ohne-g2):not(#_) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea) { border-radius: 16px; }
+  
+  html:not([data-design="neu"])[data-ecken="normal"]:not(.ohne-g2):not(#_) .topbar .icon-btn { border-radius: 9px; corner-shape: superellipse(1.5); }
+  html:not([data-design="neu"])[data-ecken="normal"]:not(.ohne-g2):not(#_) .card :is(.btn-ghost, .mini-btn:not(.pill), .prj-kachel, .pv-zeile, .mp-zeile, .stp-start-knopf, .aw-such-text) { border-radius: 8px; corner-shape: superellipse(1.5); }
+}

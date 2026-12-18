@@ -1,0 +1,506 @@
+
+
+
+html[data-design="neu"]:not(#_) body[data-route="admin"] .view > .page-head-row { margin-bottom: var(--n-4); }
+html[data-design="neu"]:not(#_) #admin-box { display: grid; gap: var(--n-abschnitt); }
+html[data-design="neu"]:not(#_) #admin-box > * { margin: 0; }
+
+@media (min-width: 900px) {
+  html[data-design="neu"]:not(#_) #admin-box {
+    --n-adm-hoehe: calc(100dvh - var(--kopf, 52px) - 100px);
+  }
+  html[data-design="neu"]:not(#_) #admin-box .admin-raster {
+    display: grid; grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr); gap: var(--n-5); align-items: start; margin: 0;
+  }
+  
+  html[data-design="neu"]:not(#_) #admin-box .admin-links {
+    position: sticky; top: calc(var(--kopf, 52px) + var(--n-6)); max-height: var(--n-adm-hoehe);
+    overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--n-1) var(--n-2) 0; scrollbar-gutter: stable;
+  }
+}
+@media (min-width: 1080px) {
+  html[data-design="neu"]:not(#_) #admin-box { --n-adm-hoehe: calc(100dvh - var(--kopf, 52px) - 64px); }
+  html[data-design="neu"]:not(#_) #admin-box .admin-raster { grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr); }
+}
+@media (max-width: 899px) {
+  html[data-design="neu"]:not(#_) #admin-box .admin-raster { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--n-abschnitt); margin: 0; }
+  html[data-design="neu"]:not(#_) #admin-box .admin-rechts { scroll-margin-top: calc(var(--kopf, 52px) + var(--n-6)); }
+}
+html[data-design="neu"]:not(#_) #admin-box .admin-rechts { display: grid; gap: var(--n-abschnitt); min-width: 0; align-content: start; }
+html[data-design="neu"]:not(#_) #admin-box .admin-rechts > .card { margin: 0; }
+
+html[data-design="neu"]:not(#_) #admin-box .admin-rechts :is(p.sub, .notice) { max-width: 44rem; }
+
+
+html[data-design="neu"]:not(#_) #admin-box .adm-braucht {
+  padding: 0; overflow: hidden; border: 1px solid var(--n-linie); border-left-width: 1px; background: var(--n-flaeche-1); box-shadow: none;
+}
+html[data-design="neu"]:not(#_) #admin-box .adm-titel {
+  margin: 0; padding: var(--n-3) var(--n-innen) var(--n-2);
+  font-size: var(--n-s-text); line-height: var(--n-z-neben); font-weight: var(--n-g-kraeftig); letter-spacing: 0; text-transform: none; color: var(--n-text-1);
+}
+html[data-design="neu"]:not(#_) #admin-box .adm-braucht > .sub { margin: 0; padding: 0 var(--n-innen) var(--n-3); }
+html[data-design="neu"]:not(#_) #admin-box .adm-braucht > .sub::before {
+  content: ""; display: inline-block; width: 1em; height: 1em; margin-right: var(--n-1); vertical-align: -0.15em; background: var(--n-ok-text);
+  -webkit-mask: var(--n-sym-ok) center / contain no-repeat; mask: var(--n-sym-ok) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) #admin-box .adm-hinweise { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--n-linie); }
+html[data-design="neu"]:not(#_) #admin-box .adm-hinweis {
+  display: flex; align-items: center; gap: var(--n-3); width: 100%; min-height: calc(var(--n-kontrolle) + var(--n-2));
+  margin: 0; padding: var(--n-2) var(--n-innen); border: 0; border-radius: 0; background-color: transparent; box-shadow: none;
+  color: var(--n-text-1); text-align: left; cursor: pointer; font-size: var(--n-s-neben); line-height: var(--n-z-neben); font-weight: var(--n-g-normal);
+}
+html[data-design="neu"]:not(#_) #admin-box .adm-hinweis + .adm-hinweis {
+  background-image: linear-gradient(var(--n-linie), var(--n-linie));
+  background-size: calc(100% - var(--n-innen) - 1.2em - var(--n-3)) 1px; background-position: right top; background-repeat: no-repeat;
+}
+html[data-design="neu"]:not(#_) #admin-box .adm-hinweis:hover { background-color: var(--n-flaeche-2); border-color: transparent; }
+html[data-design="neu"]:not(#_) #admin-box .adm-hinweis:focus-visible { outline: var(--n-fokus-breite) solid var(--n-fokus); outline-offset: calc(-1 * var(--n-fokus-breite)); }
+html[data-design="neu"]:not(#_) #admin-box .adm-hinweis > span:not(.adm-hinweis-punkt) { flex: 1 1 auto; min-width: 0; }
+html[data-design="neu"]:not(#_) #admin-box .adm-hinweis::after {
+  content: ""; width: 16px; height: 16px; flex: none; background: var(--n-text-3);
+  -webkit-mask: var(--n-sym-weiter) center / contain no-repeat; mask: var(--n-sym-weiter) center / contain no-repeat;
+}
+
+html[data-design="neu"]:not(#_) #admin-box .adm-hinweis-punkt,
+html[data-design="neu"]:not(#_) #admin-box .adm-hinweis.adm-warn .adm-hinweis-punkt {
+  width: 1.2em; height: 1.2em; flex: none; border-radius: 0; box-shadow: none;
+  background: var(--n-warn-text); -webkit-mask: var(--n-sym-warn) center / contain no-repeat; mask: var(--n-sym-warn) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) #admin-box .adm-hinweis.adm-info .adm-hinweis-punkt {
+  background: var(--n-info-text); -webkit-mask-image: var(--n-sym-info); mask-image: var(--n-sym-info);
+}
+html[data-design="neu"]:not(#_) #admin-box .adm-hinweis-text {
+  margin: 0; padding: var(--n-2) var(--n-innen) var(--n-3); border-top: 1px solid var(--n-linie);
+  font-size: var(--n-s-fuss); line-height: var(--n-z-neben); color: var(--n-text-2);
+}
+
+
+html[data-design="neu"]:not(#_) #admin-box .admin-kennzahlen {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 0; overflow: hidden;
+  background: var(--n-flaeche-2); border: 1px solid var(--n-linie); border-radius: var(--n-rund);
+}
+@media (min-width: 600px) {
+  html[data-design="neu"]:not(#_) #admin-box .admin-kennzahlen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+html[data-design="neu"]:not(#_) #admin-box .kz {
+  display: grid; align-content: center; justify-items: start; gap: 0; min-height: calc(var(--n-kontrolle) + var(--n-5));
+  margin: 0; padding: var(--n-2) var(--n-innen); border: 0; border-radius: var(--n-rund); background: transparent; box-shadow: none;
+  color: var(--n-text-2); text-align: left; cursor: pointer; transform: none;
+  transition: background-color var(--n-dauer) var(--n-kurve), color var(--n-dauer) var(--n-kurve);
+}
+html[data-design="neu"]:not(#_) #admin-box .kz:hover { background: var(--n-flaeche-3); border-color: transparent; transform: none; }
+html[data-design="neu"]:not(#_) #admin-box .kz:active { transform: scale(0.97); }
+html[data-design="neu"]:not(#_) #admin-box :is(.kz.active, .kz[aria-pressed="true"]) {
+  background: var(--n-flaeche-1); color: var(--n-text-1);
+  box-shadow: inset 0 0 0 3px var(--n-flaeche-2), inset 0 0 0 4px var(--n-linie-bedien);
+}
+html[data-design="neu"]:not(#_) #admin-box .kz:focus-visible { outline: var(--n-fokus-breite) solid var(--n-fokus); outline-offset: calc(-1 * var(--n-fokus-breite)); }
+html[data-design="neu"]:not(#_) #admin-box .kz-zahl {
+  font-size: var(--n-s-titel-2); line-height: var(--n-z-titel); font-weight: var(--n-g-fett); letter-spacing: 0;
+  color: var(--n-text-1); font-variant-numeric: tabular-nums;
+}
+html[data-design="neu"]:not(#_) #admin-box .kz-text { margin: 0; font-size: var(--n-s-fuss); line-height: var(--n-z-neben); color: inherit; }
+html[data-design="neu"]:not(#_) #admin-box :is(.kz.active, .kz[aria-pressed="true"]) .kz-text { font-weight: var(--n-g-kraeftig); }
+
+
+html[data-design="neu"]:not(#_) #admin-box .adm-bereich { margin: 0; }
+html[data-design="neu"]:not(#_) #admin-box .adm-bereich + .adm-bereich { margin-top: var(--n-abschnitt); }
+html[data-design="neu"]:not(#_) #admin-box .adm-bereich-titel {
+  display: flex; align-items: center; gap: var(--n-2); margin: 0 var(--n-innen) var(--n-2); padding: 0;
+  font-size: var(--n-s-neben); line-height: var(--n-z-neben); font-weight: var(--n-g-kraeftig); letter-spacing: 0; text-transform: none; color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) #admin-box .adm-zahl {
+  display: inline-flex; align-items: center; min-height: 20px; padding: 0 var(--n-2); border-radius: var(--n-pille);
+  background: var(--n-flaeche-3); color: var(--n-text-1); border: 0;
+  font-size: var(--n-s-fuss); font-weight: var(--n-g-kraeftig); letter-spacing: 0; text-transform: none; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+html[data-design="neu"]:not(#_) #admin-box :is(.adm-liste-karte, .ah-admin-karte) {
+  margin: 0; padding: 0; overflow: hidden; background: var(--n-flaeche-1); border: 1px solid var(--n-linie); border-radius: var(--n-rund); box-shadow: none;
+}
+html[data-design="neu"]:not(#_) #admin-box .a-liste { display: grid; gap: 0; }
+html[data-design="neu"]:not(#_) #admin-box .a-zeile {
+  position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: var(--n-1) var(--n-3); width: 100%;
+  min-height: calc(var(--n-kontrolle) + var(--n-4)); margin: 0; padding: var(--n-zeile) var(--n-innen);
+  border: 0; border-radius: 0; background-color: transparent; box-shadow: none; color: var(--n-text-1);
+  font-size: var(--n-s-text); text-align: left; cursor: pointer;
+}
+
+html[data-design="neu"]:not(#_) #admin-box .a-zeile + .a-zeile::before {
+  content: ""; position: absolute; top: 0; right: 0; left: var(--n-innen); height: 1px;
+  background: var(--n-linie); pointer-events: none;
+}
+html[data-design="neu"]:not(#_) #admin-box .a-zeile:hover { background-color: var(--n-flaeche-2); border-color: transparent; }
+html[data-design="neu"]:not(#_) #admin-box .a-zeile:focus-visible { outline: var(--n-fokus-breite) solid var(--n-fokus); outline-offset: calc(-1 * var(--n-fokus-breite)); }
+
+html[data-design="neu"]:not(#_) #admin-box .a-zeile.active { background-color: var(--n-flaeche-3); box-shadow: inset 3px 0 0 var(--n-text-1); }
+
+html[data-design="neu"]:not(#_) #admin-box .a-zeile .avatar { width: 32px; height: 32px; min-width: 32px; flex: none; font-size: var(--n-s-neben); }
+html[data-design="neu"]:not(#_) #admin-box .a-zeile-mitte { display: grid; gap: 2px; flex: 1 1 8rem; min-width: 0; }
+html[data-design="neu"]:not(#_) #admin-box .a-zeile-name {
+  display: block; font-size: var(--n-s-text); line-height: var(--n-z-neben); font-weight: var(--n-g-kraeftig); color: var(--n-text-1);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html[data-design="neu"]:not(#_) #admin-box .a-zeile-sub {
+  display: block; font-size: var(--n-s-fuss); line-height: var(--n-z-neben); color: var(--n-text-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html[data-design="neu"]:not(#_) #admin-box .a-zeile.active .a-zeile-sub { color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #admin-box .adm-leer-satz { margin: 0; padding: var(--n-4) var(--n-innen); font-size: var(--n-s-neben); color: var(--n-text-2); }
+
+html[data-design="neu"]:not(#_) #admin-box .a-punkt {
+  width: 10px; height: 10px; flex: none; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.5px var(--n-linie-bedien);
+}
+html[data-design="neu"]:not(#_) #admin-box .a-punkt.aktiv { background: var(--n-ok); box-shadow: none; }
+
+html[data-design="neu"]:not(#_) #admin-box .a-ampeln {
+  display: flex; flex-wrap: wrap; gap: var(--n-2); flex-basis: 100%; padding-left: calc(10px + 32px + 2 * var(--n-3));
+}
+html[data-design="neu"]:not(#_) #admin-box .a-ampel {
+  position: relative; width: 24px; height: 24px; border: 0; border-radius: var(--n-rund-innen); overflow: visible; box-shadow: none; opacity: 1; filter: none;
+  font-size: var(--n-s-fuss); line-height: 1;
+}
+html[data-design="neu"]:not(#_) #admin-box .a-ampel img { border-radius: var(--n-rund-innen); }
+html[data-design="neu"]:not(#_) #admin-box .a-ampel.frei::after {
+  content: ""; position: absolute; inset: auto -4px -4px auto; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--n-ok-text); box-shadow: 0 0 0 2px var(--n-flaeche-1);
+  -webkit-mask: none; mask: none;
+}
+html[data-design="neu"]:not(#_) #admin-box .a-ampel.frei::before {
+  content: ""; position: absolute; inset: auto -2px -2px auto; width: 8px; height: 8px; z-index: 1; background: var(--n-flaeche-1);
+  -webkit-mask: var(--n-sym-haken) center / contain no-repeat; mask: var(--n-sym-haken) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) #admin-box .a-ampel.zu { filter: grayscale(1); opacity: 0.55; }
+html[data-design="neu"]:not(#_) #admin-box .a-ampel.zu::after {
+  content: ""; position: absolute; inset: 50% -3px auto; height: 2px; margin-top: -1px; border-radius: var(--n-pille);
+  background: var(--n-text-1); transform: rotate(-45deg); box-shadow: 0 0 0 1px var(--n-flaeche-1);
+}
+
+html[data-design="neu"]:not(#_) #admin-box .adm-chips { display: flex; flex-wrap: wrap; gap: var(--n-1); margin: var(--n-1) 0 0; padding: 0; }
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) .adm-chip {
+  display: inline-flex; align-items: center; gap: var(--n-1); min-height: 24px; padding: 0 var(--n-2); border: 0; border-radius: var(--n-pille);
+  background: var(--n-flaeche-2); color: var(--n-text-2); font-size: var(--n-s-fuss); font-weight: var(--n-g-kraeftig);
+  letter-spacing: 0; text-transform: none; white-space: nowrap; box-shadow: none;
+}
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) .adm-chip.adm-ok { background: var(--n-ok-flaeche); color: var(--n-ok-text); }
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) .adm-chip.adm-warn { background: var(--n-warn-flaeche); color: var(--n-warn-text); }
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) .adm-chip.adm-aus { background: var(--n-flaeche-3); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) .adm-chip.adm-info { background: var(--n-info-flaeche); color: var(--n-info-text); }
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) .adm-chip:is(.adm-ok, .adm-warn)::before {
+  content: ""; width: 1em; height: 1em; flex: none; background: currentColor;
+  -webkit-mask: var(--n-sym) center / contain no-repeat; mask: var(--n-sym) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) #admin-box .adm-prog .adm-chips .adm-chip.adm-ok { background: transparent; padding: 0 var(--n-1) 0 0; }
+
+html[data-design="neu"]:not(#_) #admin-box .adm-prog.active .adm-chips .adm-chip.adm-ok { color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) #admin-box .adm-zeile > .adm-chip { margin-left: auto; }
+
+html[data-design="neu"]:not(#_) #admin-box .adm-prog { align-items: flex-start; flex-wrap: nowrap; }
+html[data-design="neu"]:not(#_) #admin-box .adm-prog:hover { border-radius: 0; }
+html[data-design="neu"]:not(#_) #admin-box .adm-prog .prog-ic.adm-prog-logo,
+html[data-design="neu"]:not(#_) #admin-box :is(.adm-ring, .a-detail-kopf .prog-ic, .a-prog-zeile .prog-ic) {
+  width: 40px; height: 40px; min-width: 40px; flex: none; border-radius: var(--n-rund-innen); box-shadow: none; font-size: var(--n-s-neben);
+}
+html[data-design="neu"]:not(#_) #admin-box .a-prog-zeile .prog-ic { width: 32px; height: 32px; min-width: 32px; }
+html[data-design="neu"]:not(#_) #admin-box .adm-ring { display: inline-grid; place-items: center; background: var(--n-avatar-grund); color: var(--n-avatar-schrift); border: 0; font-weight: var(--n-g-kraeftig); }
+html[data-design="neu"]:not(#_) #admin-box .admin-links .adm-prog .a-zeile-sub.mono.adm-url,
+html[data-design="neu"]:not(#_) #admin-box .adm-url { font-family: var(--n-familie-mono); font-size: var(--n-s-fuss); color: var(--n-text-2); letter-spacing: 0; }
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) .a-fest {
+  display: inline-flex; align-items: center; gap: var(--n-1); min-height: 20px; margin-left: var(--n-1); padding: 0 var(--n-2); vertical-align: 0.1em;
+  border: 0; border-radius: var(--n-pille); background: var(--n-flaeche-3); color: var(--n-text-1);
+  font-size: var(--n-s-fuss); font-weight: var(--n-g-kraeftig); letter-spacing: 0; text-transform: none;
+}
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) .a-fest::before {
+  content: ""; width: 0.9em; height: 0.9em; flex: none; background: currentColor;
+  -webkit-mask: var(--n-adm-schloss) center / contain no-repeat; mask: var(--n-adm-schloss) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) {
+  --n-adm-schloss: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+}
+
+
+html[data-design="neu"]:not(#_) #admin-box .ah-admin-karte { display: grid; gap: 0; }
+html[data-design="neu"]:not(#_) #admin-box .ah-admin-karte > .sub { margin: 0; padding: var(--n-4) var(--n-innen); font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #admin-box .ah-zeile {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--n-2) var(--n-3); min-height: calc(var(--n-kontrolle) + var(--n-4));
+  margin: 0; padding: var(--n-zeile) var(--n-innen); border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+html[data-design="neu"]:not(#_) #admin-box .ah-admin-karte > .ah-zeile + .ah-zeile,
+html[data-design="neu"]:not(#_) #admin-box .ah-erledigt > .ah-zeile,
+html[data-design="neu"]:not(#_) #admin-box .ah-warten > .ah-zeile + .ah-zeile { border-top: 1px solid var(--n-linie); }
+html[data-design="neu"]:not(#_) #admin-box .ah-zeile > span:not(.ah-stand) { flex: 1 1 12rem; display: grid; gap: 2px; min-width: 0; }
+html[data-design="neu"]:not(#_) #admin-box .ah-zeile > span:not(.ah-stand) > b { font-size: var(--n-s-neben); font-weight: var(--n-g-kraeftig); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) #admin-box .ah-zeile > span:not(.ah-stand) > small { font-size: var(--n-s-fuss); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #admin-box .ah-zeile .mini-btn { flex: none; min-height: var(--n-kontrolle-klein); }
+
+html[data-design="neu"]:not(#_) #admin-box .ah-stand {
+  display: inline-flex; align-items: center; gap: var(--n-1); flex: none; min-height: 24px; padding: 0 var(--n-2); border: 0; border-radius: var(--n-pille);
+  background: var(--n-flaeche-3); color: var(--n-text-1); font-size: var(--n-s-fuss); font-weight: var(--n-g-kraeftig);
+}
+html[data-design="neu"]:not(#_) #admin-box .ah-stand-ausgefuehrt { background: var(--n-ok-flaeche); color: var(--n-ok-text); --n-sym: var(--n-sym-ok); }
+html[data-design="neu"]:not(#_) #admin-box .ah-stand-abgelehnt { background: var(--n-gefahr-flaeche); color: var(--n-gefahr-text); --n-sym: var(--n-sym-gefahr); }
+html[data-design="neu"]:not(#_) #admin-box :is(.ah-stand-ausgefuehrt, .ah-stand-abgelehnt)::before {
+  content: ""; width: 1em; height: 1em; flex: none; background: currentColor;
+  -webkit-mask: var(--n-sym) center / contain no-repeat; mask: var(--n-sym) center / contain no-repeat;
+}
+
+html[data-design="neu"]:not(#_) #admin-box .ah-erledigt { border-top: 1px solid var(--n-linie); }
+html[data-design="neu"]:not(#_) #admin-box .ah-erledigt[open] { display: block; }
+html[data-design="neu"]:not(#_) #admin-box .ah-erledigt > summary {
+  display: flex; align-items: center; gap: var(--n-2); min-height: var(--n-kontrolle); padding: 0 var(--n-innen);
+  font-size: var(--n-s-neben); font-weight: var(--n-g-kraeftig); color: var(--n-text-1); list-style: none; cursor: pointer;
+}
+html[data-design="neu"]:not(#_) #admin-box .ah-erledigt > summary::-webkit-details-marker { display: none; }
+html[data-design="neu"]:not(#_) #admin-box .ah-erledigt > summary::before {
+  content: ""; width: 14px; height: 14px; flex: none; background: var(--n-text-2); transition: transform var(--n-dauer) var(--n-kurve);
+  -webkit-mask: var(--n-sym-weiter) center / contain no-repeat; mask: var(--n-sym-weiter) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) #admin-box .ah-erledigt[open] > summary::before { transform: rotate(90deg); }
+html[data-design="neu"]:not(#_) #admin-box .ah-erledigt > summary:focus-visible { outline-offset: calc(-1 * var(--n-fokus-breite)); }
+html[data-design="neu"]:not(#_) #admin-box .ah-warten { display: grid; gap: 0; margin: var(--n-3) 0; overflow: hidden; background: var(--n-flaeche-2); border-radius: var(--n-rund-innen); }
+html[data-design="neu"]:not(#_) #admin-box .ah-warten .ah-zeile { padding-inline: var(--n-3); }
+
+
+html[data-design="neu"]:not(#_) #admin-box .admin-rechts .card { padding: var(--n-innen); background: var(--n-flaeche-1); border: 1px solid var(--n-linie); border-radius: var(--n-rund); box-shadow: none; }
+html[data-design="neu"]:not(#_) #admin-box .admin-rechts .card > h3 {
+  margin: 0 0 var(--n-2); font-size: var(--n-s-text); line-height: var(--n-z-neben); font-weight: var(--n-g-kraeftig);
+  letter-spacing: 0; text-transform: none; color: var(--n-text-1);
+}
+html[data-design="neu"]:not(#_) #admin-box .admin-rechts .card > p.sub,
+html[data-design="neu"]:not(#_) #admin-box .admin-rechts .card > .sub { margin: 0 0 var(--n-2); font-size: var(--n-s-neben); line-height: var(--n-z-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #admin-box .admin-rechts .card :is(p, .sub) b { color: var(--n-text-1); font-weight: var(--n-g-kraeftig); }
+
+html[data-design="neu"]:not(#_) #admin-box .a-detail-kopf { display: flex; align-items: flex-start; gap: var(--n-3); margin: 0 0 var(--n-3); }
+html[data-design="neu"]:not(#_) #admin-box .a-detail-kopf > .avatar { width: 56px; height: 56px; min-width: 56px; flex: none; font-size: var(--n-s-titel-2); }
+html[data-design="neu"]:not(#_) #admin-box .a-detail-kopf > div { min-width: 0; display: grid; gap: var(--n-1); }
+html[data-design="neu"]:not(#_) #admin-box .a-detail-titel {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--n-1) var(--n-2);
+  font-family: var(--n-familie-titel); font-size: var(--n-s-titel-2); line-height: var(--n-z-titel); font-weight: var(--n-g-fett);
+  letter-spacing: -0.005em; color: var(--n-text-1); overflow-wrap: anywhere;
+}
+html[data-design="neu"]:not(#_)[data-schriftart="klassisch"] #admin-box .a-detail-titel { font-family: var(--n-familie-serif); letter-spacing: 0; }
+html[data-design="neu"]:not(#_) #admin-box .a-detail-titel:focus { outline: none; }
+html[data-design="neu"]:not(#_) #admin-box .a-detail-titel:focus-visible { outline: var(--n-fokus-breite) solid var(--n-fokus); outline-offset: var(--n-fokus-abstand); }
+html[data-design="neu"]:not(#_) #admin-box .a-detail-sub { font-size: var(--n-s-neben); line-height: var(--n-z-neben); color: var(--n-text-2); overflow-wrap: anywhere; }
+html[data-design="neu"]:not(#_) #admin-box .a-detail-kopf .adm-chips { margin-top: var(--n-1); }
+html[data-design="neu"]:not(#_) #admin-box .erl-ring {
+  display: inline-grid; place-items: center; width: 56px; height: 56px; min-width: 56px; flex: none; border: 0; border-radius: var(--n-rund);
+  background: var(--n-avatar-grund); color: var(--n-avatar-schrift); font-size: var(--n-s-titel-2); font-weight: var(--n-g-kraeftig); box-shadow: none;
+}
+
+html[data-design="neu"]:not(#_) #admin-box .rechte-zeile {
+  display: flex; align-items: flex-start; flex-wrap: wrap; gap: var(--n-2) var(--n-4);
+  margin: 0; padding: var(--n-3) 0; border: 0; border-top: 1px solid var(--n-linie); opacity: 1;
+}
+html[data-design="neu"]:not(#_) #admin-box .rechte-zeile:first-of-type { border-top: 0; }
+html[data-design="neu"]:not(#_) #admin-box .rechte-text { flex: 1 1 16rem; min-width: 0; display: grid; gap: 2px; }
+html[data-design="neu"]:not(#_) #admin-box .rechte-titel { margin: 0; font-size: var(--n-s-text); font-weight: var(--n-g-kraeftig); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) #admin-box .rechte-hilfe,
+html[data-design="neu"]:not(#_) #admin-box .rechte-aus .rechte-zeile .rechte-hilfe { font-size: var(--n-s-neben); line-height: var(--n-z-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #admin-box .rechte-hilfe b { color: var(--n-text-1); font-weight: var(--n-g-kraeftig); }
+html[data-design="neu"]:not(#_) #admin-box .rechte-hilfe b.warn { color: var(--n-warn-text); }
+html[data-design="neu"]:not(#_) #admin-box .rechte-rechts { display: flex; align-items: center; gap: var(--n-3); flex: none; margin-left: auto; padding: 0; }
+
+html[data-design="neu"]:not(#_) #admin-box :is(.rechte-stand, .a-prog-stand) {
+  display: inline-flex; align-items: center; gap: var(--n-1); min-width: 0; min-height: 24px; padding: 0 var(--n-2); border-radius: var(--n-pille);
+  font-size: var(--n-s-fuss); font-weight: var(--n-g-kraeftig); letter-spacing: 0; text-transform: none; text-align: left; white-space: nowrap; opacity: 1;
+}
+html[data-design="neu"]:not(#_) #admin-box :is(.rechte-stand, .a-prog-stand).frei { background: var(--n-ok-flaeche); color: var(--n-ok-text); --n-sym: var(--n-sym-ok); }
+html[data-design="neu"]:not(#_) #admin-box :is(.rechte-stand, .a-prog-stand).zu { background: var(--n-gefahr-flaeche); color: var(--n-gefahr-text); --n-sym: var(--n-adm-schloss); }
+html[data-design="neu"]:not(#_) #admin-box :is(.rechte-stand, .a-prog-stand)::before {
+  content: ""; width: 1em; height: 1em; flex: none; background: currentColor;
+  -webkit-mask: var(--n-sym) center / contain no-repeat; mask: var(--n-sym) center / contain no-repeat;
+}
+
+html[data-design="neu"]:not(#_) #admin-box .rechte-aus .rechte-zeile { opacity: 1; }
+html[data-design="neu"]:not(#_) #admin-box .rechte-aus .rechte-stand.frei { background: var(--n-flaeche-3); color: var(--n-text-1); --n-sym: var(--n-sym-info); }
+html[data-design="neu"]:not(#_) #admin-box .card > p.sub.warn {
+  position: relative; margin: 0 0 var(--n-3); padding: var(--n-3) var(--n-innen) var(--n-3) calc(var(--n-innen) + 1.25em + var(--n-3));
+  border-radius: var(--n-rund-innen); background: var(--n-warn-flaeche); color: var(--n-text-1);
+}
+html[data-design="neu"]:not(#_) #admin-box .card > p.sub.warn::before {
+  content: ""; position: absolute; left: var(--n-innen); top: calc(var(--n-3) + 0.05em); width: 1.25em; height: 1.25em; background: var(--n-warn-text);
+  -webkit-mask: var(--n-sym-warn) center / contain no-repeat; mask: var(--n-sym-warn) center / contain no-repeat;
+}
+
+html[data-design="neu"]:not(#_) #admin-box input.rechte-zahl[type="number"] {
+  width: 5.5em; min-height: var(--n-kontrolle); margin: 0; padding: var(--n-1) var(--n-2);
+  font-size: max(16px, var(--n-s-text)); text-align: center; font-variant-numeric: tabular-nums;
+}
+html[data-design="neu"]:not(#_) #admin-box .rechte-rechts .mini-btn { min-height: var(--n-kontrolle-klein); }
+@media (max-width: 559px) {
+  html[data-design="neu"]:not(#_) #admin-box .rechte-zeile { flex-direction: column; align-items: stretch; }
+  html[data-design="neu"]:not(#_) #admin-box .rechte-text { flex: 0 0 auto; }
+  html[data-design="neu"]:not(#_) #admin-box .rechte-rechts { justify-content: space-between; margin-left: 0; }
+}
+
+html[data-design="neu"]:not(#_) #admin-box .a-prog-zeile {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--n-2) var(--n-3); min-height: calc(var(--n-kontrolle) + var(--n-3));
+  margin: 0; padding: var(--n-2) 0; border: 0; border-top: 1px solid var(--n-linie);
+}
+html[data-design="neu"]:not(#_) #admin-box .a-prog-zeile:first-of-type { border-top: 0; }
+html[data-design="neu"]:not(#_) #admin-box .adm-freischaltungen > .sub + .a-prog-zeile { border-top: 0; }
+html[data-design="neu"]:not(#_) #admin-box .a-prog-name {
+  flex: 1 1 7rem; min-width: 0; font-size: var(--n-s-text); font-weight: var(--n-g-kraeftig); color: var(--n-text-1); overflow-wrap: anywhere;
+}
+html[data-design="neu"]:not(#_) #admin-box .a-prog-zeile .mini-btn { flex: none; margin-left: auto; }
+
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) .a-adresse {
+  margin: 0 0 var(--n-2); padding: var(--n-2) var(--n-3); border: 0; border-radius: var(--n-rund-innen);
+  background: var(--n-flaeche-2); color: var(--n-text-1); font-family: var(--n-familie-mono); font-size: var(--n-s-neben); line-height: var(--n-z-neben);
+  overflow-wrap: anywhere; word-break: normal;
+}
+html[data-design="neu"]:not(#_) #admin-box .erl-titel {
+  margin: var(--n-4) 0 var(--n-1); font-size: var(--n-s-neben); line-height: var(--n-z-neben); font-weight: var(--n-g-kraeftig);
+  letter-spacing: 0; text-transform: none; color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) #admin-box .admin-rechts .card > .erl-titel:first-child { margin-top: 0; }
+html[data-design="neu"]:not(#_) #admin-box .admin-rechts .card > input[type="text"] { margin: 0; }
+html[data-design="neu"]:not(#_) #admin-box .admin-rechts .card > .btn-row { margin-top: var(--n-3); }
+@media (min-width: 600px) {
+  html[data-design="neu"]:not(#_) #admin-box .admin-rechts .btn-row > :is(.btn, .btn-ghost) { flex: 0 0 auto; }
+}
+
+html[data-design="neu"]:not(#_) #admin-box [id^="schluessel-"]:not(:empty) { margin-top: var(--n-3); }
+html[data-design="neu"]:not(#_) #admin-box [id^="schluessel-"] > p.sub[data-laeuft] { color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #admin-box [id^="schluessel-"] > .err-text {
+  display: flex; gap: var(--n-1); align-items: flex-start; margin: 0 0 var(--n-2); font-size: var(--n-s-neben); color: var(--n-gefahr-text);
+}
+html[data-design="neu"]:not(#_) #admin-box [id^="schluessel-"] > .err-text::before {
+  content: ""; width: 1.1em; height: 1.1em; flex: none; margin-top: 0.12em; background: currentColor;
+  -webkit-mask: var(--n-sym-gefahr) center / contain no-repeat; mask: var(--n-sym-gefahr) center / contain no-repeat;
+}
+
+html[data-design="neu"]:not(#_) #admin-box .adm-schluessel {
+  margin: var(--n-3) 0 0; padding: var(--n-3) var(--n-innen); border: 0; border-radius: var(--n-rund-innen);
+  background: var(--n-flaeche-2); box-shadow: none;
+}
+html[data-design="neu"]:not(#_) #admin-box .adm-schluessel.adm-wartet { box-shadow: inset 0 0 0 1px var(--n-warn); }
+html[data-design="neu"]:not(#_) #admin-box .adm-schluessel-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: var(--n-1) var(--n-2); }
+html[data-design="neu"]:not(#_) #admin-box .adm-schluessel-art {
+  flex-basis: 100%; font-size: var(--n-s-fuss); font-weight: var(--n-g-kraeftig); letter-spacing: 0; text-transform: none; color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) #admin-box .adm-schluessel-name { font-size: var(--n-s-text); font-weight: var(--n-g-fett); color: var(--n-text-1); overflow-wrap: anywhere; }
+html[data-design="neu"]:not(#_) #admin-box .adm-schluessel .adm-rolle { margin: var(--n-1) 0 var(--n-2); font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #admin-box .adm-schluessel .btn-row { margin-top: var(--n-3); }
+
+html[data-design="neu"]:not(#_) #admin-box .adm-schluessel .btn:not(.btn-ghost):not(.btn-danger) {
+  background: var(--n-flaeche-1); color: var(--n-text-1); border-color: var(--n-linie-bedien);
+}
+html[data-design="neu"]:not(#_) #admin-box .adm-schluessel .btn:not(.btn-ghost):not(.btn-danger):hover { background: var(--n-flaeche-3); }
+
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) .pk-zeile {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--n-1) var(--n-3);
+  margin: 0; padding: var(--n-2) 0; border: 0; border-top: 1px solid var(--n-linie); font-size: var(--n-s-neben); color: var(--n-text-1);
+}
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) .pk-label { flex: 0 1 auto; font-size: var(--n-s-neben); color: var(--n-text-2); font-weight: var(--n-g-normal); }
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) .pk-zeile > :last-child:not(.pk-label) { text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+html[data-design="neu"]:not(#_) #admin-box .mono { font-family: var(--n-familie-mono); }
+html[data-design="neu"]:not(#_) #admin-box :is(p, li, small) > .mono { font-size: inherit; }
+html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) .pk-zeile .mono { font-family: var(--n-familie-mono); font-size: var(--n-s-fuss); word-break: break-all; }
+
+html[data-design="neu"]:not(#_) #admin-box #admin-rett-karte { border-color: var(--n-linie); }
+html[data-design="neu"]:not(#_) #admin-box #admin-rett-karte h3 { color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) #admin-box .zf-wahl.admin-erkannt {
+  display: flex; align-items: flex-start; gap: var(--n-3); min-height: var(--n-kontrolle); margin: var(--n-3) 0 0; padding: var(--n-3) var(--n-innen);
+  border: 1px solid var(--n-linie-bedien); border-radius: var(--n-rund-innen); background: var(--n-flaeche-2); color: var(--n-text-1);
+  font-size: var(--n-s-neben); cursor: pointer;
+}
+html[data-design="neu"]:not(#_) #admin-box .zf-wahl.admin-erkannt:focus-within { border-color: var(--n-fokus); box-shadow: 0 0 0 1px var(--n-fokus); }
+html[data-design="neu"]:not(#_) #admin-box .zf-wahl.admin-erkannt input[type="checkbox"] { margin-top: 1px; accent-color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) #admin-box .zf-wahl.admin-erkannt > span { display: grid; gap: 2px; min-width: 0; }
+html[data-design="neu"]:not(#_) #admin-box .zf-wahl.admin-erkannt b { font-weight: var(--n-g-kraeftig); }
+html[data-design="neu"]:not(#_) #admin-box .zf-wahl.admin-erkannt small { font-size: var(--n-s-fuss); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #admin-box .zf-wahl.admin-erkannt:has(input[aria-invalid="true"]) { border-color: var(--n-gefahr); }
+html[data-design="neu"]:not(#_) #admin-box #admin-rett-msg:not(:empty) {
+  display: flex; gap: var(--n-1); align-items: flex-start; margin: var(--n-3) 0 0; font-size: var(--n-s-neben); line-height: var(--n-z-neben); color: var(--n-text-1);
+}
+html[data-design="neu"]:not(#_) #admin-box #admin-rett-msg[data-ton="fehler"] { color: var(--n-gefahr-text); }
+html[data-design="neu"]:not(#_) #admin-box #admin-rett-msg[data-ton]::before {
+  content: ""; width: 1.1em; height: 1.1em; flex: none; margin-top: 0.12em; background: currentColor;
+  -webkit-mask: var(--n-sym, var(--n-sym-info)) center / contain no-repeat; mask: var(--n-sym, var(--n-sym-info)) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) #admin-box #admin-rett-msg[data-ton="fehler"] { --n-sym: var(--n-sym-gefahr); }
+html[data-design="neu"]:not(#_) #admin-box #admin-rett-msg[data-ton="ok"] { --n-sym: var(--n-sym-ok); }
+html[data-design="neu"]:not(#_) #admin-box #admin-rett-msg[data-ton="ok"]::before { background: var(--n-ok-text); }
+
+html[data-design="neu"]:not(#_) #admin-box .gefahr-karte { border-color: var(--n-gefahr); background-image: none; background-color: var(--n-flaeche-1); }
+html[data-design="neu"]:not(#_) #admin-box .gefahr-karte h3 { color: var(--n-gefahr-text); }
+html[data-design="neu"]:not(#_) #admin-box .gefahr-karte .btn-row { margin-top: var(--n-3); }
+
+html[data-design="neu"]:not(#_) #admin-box .a-leer {
+  display: block; min-height: 0; padding: var(--n-5) var(--n-innen); border: 1px solid var(--n-linie); border-radius: var(--n-rund);
+  background: var(--n-flaeche-1); color: var(--n-text-2); font-size: var(--n-s-neben); line-height: var(--n-z-neben); text-align: left;
+}
+html[data-design="neu"]:not(#_) #admin-box .a-leer > div { max-width: 30rem; }
+
+
+html[data-design="neu"]:not(#_) #admin-box > .empty { padding: var(--n-5) var(--n-innen); color: var(--n-text-2); font-size: var(--n-s-neben); }
+html[data-design="neu"]:not(#_) #admin-box .n-adm-laedt { display: grid; gap: var(--n-abschnitt); }
+html[data-design="neu"]:not(#_) #admin-box .n-adm-laedt > i { display: block; border-radius: var(--n-rund); background: var(--n-flaeche-3); }
+html[data-design="neu"]:not(#_) #admin-box .n-adm-laedt > i:nth-child(1) { height: 7.5rem; }
+html[data-design="neu"]:not(#_) #admin-box .n-adm-laedt > i:nth-child(2) { height: 4.5rem; }
+html[data-design="neu"]:not(#_) #admin-box .n-adm-laedt > i:nth-child(3) { height: 18rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-design="neu"]:not(#_)[data-bewegung="3"] #admin-box .n-adm-laedt > i { animation: n-atmen 1.6s ease-in-out 3; }
+}
+html[data-design="neu"]:not(#_) #admin-box > .n-zustand { max-width: 36rem; }
+
+html[data-design="neu"]:not(#_) #admin-box :is(.auftritt, .auftritt.da) { opacity: 1; transform: none; transition: none; animation: none; }
+
+
+
+html[data-design="neu"]:not(#_) #sheet-root .code-box.ah-code-gross {
+  margin: var(--n-3) 0; padding: var(--n-4) var(--n-3); border: 1px solid var(--n-linie-bedien); border-radius: var(--n-rund-innen);
+  background: var(--n-flaeche-2); color: var(--n-text-1); text-align: center;
+  font-family: var(--n-familie-mono); font-size: var(--n-s-titel-2); font-weight: var(--n-g-fett); letter-spacing: 0.06em; line-height: var(--n-z-titel);
+  overflow-wrap: anywhere;
+}
+html[data-design="neu"]:not(#_) #sheet-root .ah-gilt-ab { margin: 0 0 var(--n-2); font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #sheet-root .ah-gilt-ab b { color: var(--n-text-1); }
+
+html[data-design="neu"]:not(#_) #sheet-root .pk-zeile .mono.geheim {
+  flex: 1 1 100%; display: block; margin-top: var(--n-1); padding: var(--n-2) var(--n-3); border-radius: var(--n-rund-innen);
+  background: var(--n-flaeche-2); color: var(--n-text-1); text-align: left; font-size: var(--n-s-neben); user-select: all;
+}
+
+html[data-design="neu"]:not(#_) #sheet-root #loesch-hinweis:not(:empty) {
+  display: flex; gap: var(--n-1); align-items: flex-start; margin: var(--n-1) 0 0; min-height: 0;
+  font-size: var(--n-s-neben); line-height: var(--n-z-neben); color: var(--n-gefahr-text);
+}
+html[data-design="neu"]:not(#_) #sheet-root #loesch-hinweis:not(:empty)::before {
+  content: ""; width: 1.1em; height: 1.1em; flex: none; margin-top: 0.12em; background: currentColor;
+  -webkit-mask: var(--n-sym-gefahr) center / contain no-repeat; mask: var(--n-sym-gefahr) center / contain no-repeat;
+}
+html[data-design="neu"]:not(#_) #sheet-root #loesch-knoepfe { flex-wrap: wrap; }
+html[data-design="neu"]:not(#_) #sheet-root #loesch-knoepfe > p { flex: 1 1 100%; margin: 0; text-align: left; font-size: var(--n-s-neben); line-height: var(--n-z-neben); color: var(--n-text-1); }
+html[data-design="neu"]:not(#_) #sheet-root #loesch-knoepfe > p.n-adm-warnung {
+  position: relative; padding: var(--n-3) var(--n-innen) var(--n-3) calc(var(--n-innen) + 1.25em + var(--n-3));
+  border-radius: var(--n-rund-innen); background: var(--n-warn-flaeche);
+}
+html[data-design="neu"]:not(#_) #sheet-root #loesch-knoepfe > p.n-adm-warnung::before {
+  content: ""; position: absolute; left: var(--n-innen); top: calc(var(--n-3) + 0.05em); width: 1.25em; height: 1.25em; background: var(--n-warn-text);
+  -webkit-mask: var(--n-sym-warn) center / contain no-repeat; mask: var(--n-sym-warn) center / contain no-repeat;
+}
+
+html[data-design="neu"]:not(#_) #sheet-root #loesch-knoepfe > :is(.btn, .btn-ghost) { flex: 1 1 10rem; }
+html[data-design="neu"]:not(#_) #sheet-root .sheet-card > .sub + .pk-zeile { border-top: 0; }
+html[data-design="neu"]:not(#_) #sheet-root .sheet-card > .pk-zeile:last-of-type { border-bottom: 1px solid var(--n-linie); }
+html[data-design="neu"]:not(#_) #sheet-root #loesch-bestaetigung { margin: 0; }
+
+
+@media (forced-colors: active) {
+  html[data-design="neu"]:not(#_) #admin-box :is(.kz.active, .kz[aria-pressed="true"], .a-zeile.active) { outline: 2px solid Highlight; outline-offset: -2px; }
+  html[data-design="neu"]:not(#_) #admin-box .a-zeile + .a-zeile::before { background: GrayText; }
+  html[data-design="neu"]:not(#_) #admin-box .a-punkt { forced-color-adjust: none; box-shadow: inset 0 0 0 1.5px CanvasText; }
+  html[data-design="neu"]:not(#_) #admin-box .a-punkt.aktiv { background: CanvasText; }
+  html[data-design="neu"]:not(#_) #admin-box .adm-hinweis-punkt,
+  html[data-design="neu"]:not(#_) #admin-box .adm-hinweis::after,
+  html[data-design="neu"]:not(#_) #admin-box .ah-erledigt > summary::before,
+  html[data-design="neu"]:not(#_) #admin-box .adm-braucht > .sub::before,
+  html[data-design="neu"]:not(#_) :is(#admin-box, #sheet-root) :is(.a-fest, .rechte-stand, .a-prog-stand, .adm-chip, .ah-stand)::before { forced-color-adjust: none; background: CanvasText; }
+  html[data-design="neu"]:not(#_) #admin-box .a-ampel.zu::after { forced-color-adjust: none; background: CanvasText; }
+  html[data-design="neu"]:not(#_) #admin-box .a-ampel.frei::after { forced-color-adjust: none; background: CanvasText; }
+  html[data-design="neu"]:not(#_) #sheet-root :is(#loesch-hinweis, #loesch-knoepfe > p.n-adm-warnung)::before { forced-color-adjust: none; background: CanvasText; }
+}

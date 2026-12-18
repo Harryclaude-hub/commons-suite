@@ -1,0 +1,18 @@
+{
+  "name": "commons-suite",
+  "version": "1.0.0",
+  
+  "license": "MIT",
+  "description": "Team workspace: mail, chat, calendar, projects, cash books and time clock. Runs entirely in the browser as a demo.",
+  "scripts": {
+    "schema": "node tools/schema-from-sql.mjs",
+    "build": "node tools/build-demo.mjs",
+    "serve": "python tools/serve.py 8124"
+  },
+  "devDependencies": {
+    "@noble/curves": "^1.9.2",
+    "@noble/hashes": "^1.8.0",
+    "esbuild": "^0.28.0",
+    "micro-eth-signer": "^0.14.0"
+  }
+}

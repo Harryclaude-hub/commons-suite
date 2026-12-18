@@ -1,0 +1,186 @@
+
+
+
+@media (max-width: 899px) {
+  html[data-design="neu"]:not(#_) .sheet-card:has(> #anr) { height: calc(100dvh - env(safe-area-inset-top) - 16px); }
+}
+@media (min-width: 900px) {
+  html[data-design="neu"]:not(#_) .sheet-card:has(> #anr) { width: min(48rem, 100%); }
+}
+
+html[data-design="neu"]:not(#_) .anr-inhalt { display: grid; gap: var(--n-luecke); }
+html[data-design="neu"]:not(#_) #anr .sheet-title { margin-bottom: 0; }
+html[data-design="neu"]:not(#_) #anr :is(.anr-satz, .anr-hinweis, .anr-laedt, .anr-stand) {
+  margin: 0; font-size: var(--n-s-neben); line-height: var(--n-z-neben); color: var(--n-text-2);
+}
+html[data-design="neu"]:not(#_) #anr .anr-fassung { justify-self: stretch; margin: 0; }
+
+html[data-design="neu"]:not(#_) #anr :is(button, h3) {
+  scroll-margin-top: var(--n-4); scroll-margin-bottom: calc(var(--n-kontrolle-gross) + var(--n-8));
+}
+
+
+
+html[data-design="neu"]:not(#_) .anr-vorschau { display: grid; gap: var(--n-2); margin: 0; }
+html[data-design="neu"]:not(#_) #anr .anr-v-titel {
+  display: list-item; min-height: var(--n-tipp); margin: 0; padding: var(--n-3) var(--n-innen); box-sizing: border-box;
+  border-radius: var(--n-rund-innen); cursor: pointer; color: var(--n-text-1);
+}
+html[data-design="neu"]:not(#_) #anr .anr-v-titel::marker { color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #anr .anr-v-titel:hover { background: var(--n-flaeche-2); }
+html[data-design="neu"]:not(#_) #anr .anr-v-titel .anr-zahl::before { content: "· "; }
+html[data-design="neu"]:not(#_) .anr-vorschau[open] > .anr-geraet { margin-bottom: var(--n-2); }
+html[data-design="neu"]:not(#_) .anr-geraet {
+  justify-self: center; width: min(100%, 16rem); display: grid; gap: var(--n-1);
+  padding: var(--n-2); border: 1px solid var(--n-linie-stark); border-radius: var(--n-rund-aussen);
+  background: var(--n-grund);
+}
+html[data-design="neu"]:not(#_) .anr-geraet[data-fassung="rechner"] { width: min(100%, 34rem); border-radius: var(--n-rund); }
+html[data-design="neu"]:not(#_) .anr-v-reihen { display: grid; gap: var(--n-1); }
+html[data-design="neu"]:not(#_) .anr-v-spalten { display: grid; gap: var(--n-1); align-items: start; }
+html[data-design="neu"]:not(#_) .anr-geraet[data-fassung="rechner"] .anr-spalten-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-design="neu"]:not(#_) .anr-geraet[data-fassung="rechner"] .anr-spalten-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html[data-design="neu"]:not(#_) .anr-geraet[data-fassung="rechner"] .anr-spalten-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+html[data-design="neu"]:not(#_) .anr-v-platz {
+  display: flex; flex-direction: column; align-items: stretch; gap: 2px; min-width: 0; min-height: var(--n-tipp);
+  margin: 0; padding: var(--n-1); border: 1px solid var(--n-linie); border-radius: var(--n-rund-innen);
+  background: var(--n-flaeche-1); color: var(--n-text-1); text-align: left; cursor: pointer;
+  font-size: var(--n-s-fuss); font-weight: var(--n-g-normal); line-height: 1.25;
+}
+html[data-design="neu"]:not(#_) .anr-v-platz:hover { background: var(--n-flaeche-2); }
+html[data-design="neu"]:not(#_) .anr-v-reihen .anr-v-platz { flex-flow: row wrap; align-items: center; }
+html[data-design="neu"]:not(#_) .anr-v-name { padding: 0 2px; font-weight: var(--n-g-kraeftig); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .anr-v-reihen .anr-v-name { flex-basis: 100%; }
+html[data-design="neu"]:not(#_) .anr-v-block {
+  display: block; min-width: 0; padding: 1px var(--n-1); border-radius: var(--n-rund-innen);
+  background: var(--n-flaeche-2); color: var(--n-text-1);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html[data-design="neu"]:not(#_) .anr-v-reihen .anr-v-block { max-width: 9rem; }
+html[data-design="neu"]:not(#_) :is(.anr-v-leer, .anr-v-mehr) { padding: 0 2px; color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) #anr .anr-v-satz { margin: 0; text-align: center; font-size: var(--n-s-fuss); color: var(--n-text-2); }
+
+
+html[data-design="neu"]:not(#_) .anr-gruppe { display: grid; gap: var(--n-2); margin: var(--n-2) 0 var(--n-2); }
+html[data-design="neu"]:not(#_) #anr .anr-gruppe-kopf {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--n-3);
+  margin: 0 var(--n-innen);
+}
+html[data-design="neu"]:not(#_) #anr .anr-gruppe-kopf:focus { outline: none; }
+html[data-design="neu"]:not(#_) #anr .anr-gruppe-kopf:focus-visible {
+  outline: var(--n-fokus-breite) solid var(--n-fokus); outline-offset: var(--n-fokus-abstand); border-radius: var(--n-rund-innen);
+}
+html[data-design="neu"]:not(#_) .anr-zahl { font-size: var(--n-s-fuss); font-weight: var(--n-g-normal); color: var(--n-text-2); font-variant-numeric: tabular-nums; }
+html[data-design="neu"]:not(#_) #anr .anr-gruppe-hinweis { margin: 0 var(--n-innen); font-size: var(--n-s-fuss); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .anr-liste {
+  list-style: none; margin: 0; padding: 0;
+  background: var(--n-flaeche-1); border: 1px solid var(--n-linie); border-radius: var(--n-rund); overflow: hidden;
+}
+html[data-design="neu"]:not(#_) .anr-leer { padding: var(--n-3) var(--n-innen); font-size: var(--n-s-neben); color: var(--n-text-2); }
+html[data-design="neu"]:not(#_) .anr-zeile {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(5.5rem, auto);
+  grid-template-areas: "griff name pfeile schalter"; align-items: center; gap: var(--n-2);
+  min-height: var(--n-kontrolle); padding: var(--n-1) var(--n-innen) var(--n-1) var(--n-1);
+  background: var(--n-flaeche-1);
+}
+html[data-design="neu"]:not(#_) :is(.anr-griff, .anr-griff-platz) { grid-area: griff; }
+html[data-design="neu"]:not(#_) .anr-name { grid-area: name; }
+html[data-design="neu"]:not(#_) .anr-pfeile { grid-area: pfeile; }
+html[data-design="neu"]:not(#_) .anr-zeile > :is([role="switch"], .anr-marke, .anr-weg, .anr-dazu) { grid-area: schalter; justify-self: end; }
+html[data-design="neu"]:not(#_) .anr-zeile + .anr-zeile {
+  background-image: linear-gradient(var(--n-linie), var(--n-linie));
+  background-size: calc(100% - var(--n-tipp)) 1px; background-position: right top; background-repeat: no-repeat;
+}
+html[data-design="neu"]:not(#_) .anr-name {
+  min-width: 0; padding: var(--n-1) 0; font-size: var(--n-s-text); line-height: var(--n-z-neben); color: var(--n-text-1);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;   
+}
+html[data-design="neu"]:not(#_) .anr-name small {
+  display: block; font-size: var(--n-s-fuss); color: var(--n-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html[data-design="neu"]:not(#_) .anr-zeile.anr-aus .anr-name { color: var(--n-text-3); }
+html[data-design="neu"]:not(#_) .anr-aus-wort { font-size: var(--n-s-fuss); }
+
+html[data-design="neu"]:not(#_) :is(.anr-griff, .anr-griff-platz) { width: var(--n-tipp); height: var(--n-tipp); }
+html[data-design="neu"]:not(#_) .anr-griff {
+  display: grid; place-items: center; padding: 0; border: 0; background: transparent;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; color: var(--n-text-3);
+}
+html[data-design="neu"]:not(#_) .anr-griff svg { width: 20px; height: 20px; }
+
+html[data-design="neu"]:not(#_) .anr-pfeile { display: inline-flex; gap: 0; }
+html[data-design="neu"]:not(#_) :is(.anr-hoch, .anr-runter) {
+  width: var(--n-tipp); height: var(--n-tipp); margin: 0; padding: 0; border: 0; border-radius: var(--n-pille);
+  background: transparent; color: var(--n-text-1); display: grid; place-items: center; cursor: pointer;
+}
+html[data-design="neu"]:not(#_) :is(.anr-hoch, .anr-runter) svg { width: 18px; height: 18px; }
+html[data-design="neu"]:not(#_) :is(.anr-hoch, .anr-runter):hover:not(:disabled) { background: var(--n-flaeche-2); }
+html[data-design="neu"]:not(#_) :is(.anr-hoch, .anr-runter):disabled { color: var(--n-text-aus); background: transparent; cursor: default; }
+
+html[data-design="neu"]:not(#_) #anr .anr-marke { min-height: 24px; }
+html[data-design="neu"]:not(#_) #anr :is(.anr-weg, .anr-dazu) { padding: 0 var(--n-3); }
+
+html[data-design="neu"]:not(#_) .anr-zeile.anr-zieht {
+  z-index: 2; box-shadow: var(--n-schatten-1); background-color: var(--n-flaeche-2); cursor: grabbing;
+}
+html[data-design="neu"]:not(#_).anr-zieht-gerade :is(body, #sheet-root *) { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+html[data-design="neu"]:not(#_) :is(.anr-zeile.anr-ziel, .anr-zeile.anr-ziel-ende)::before {
+  content: ""; position: absolute; left: var(--n-tipp); right: var(--n-innen); top: -1px; height: 2px;
+  border-radius: var(--n-pille); background: var(--n-text-1); z-index: 3;
+}
+html[data-design="neu"]:not(#_) .anr-zeile.anr-ziel-ende::before { top: auto; bottom: -1px; }
+html[data-design="neu"]:not(#_) .anr-liste.anr-ziel-leer { box-shadow: inset 0 0 0 2px var(--n-text-1); }
+
+html[data-design="neu"]:not(#_) #anr .anr-fehler { margin: 0; }
+html[data-design="neu"]:not(#_) .anr-mehr { display: grid; gap: var(--n-3); margin: var(--n-2) 0 var(--n-1); }
+html[data-design="neu"]:not(#_) .anr-alle { display: grid; justify-items: start; gap: 2px; }
+html[data-design="neu"]:not(#_) #anr .anr-schlicht { margin-left: calc(-1 * var(--n-2)); }
+html[data-design="neu"]:not(#_) #anr .anr-alle-satz { margin: 0; font-size: var(--n-s-fuss); color: var(--n-text-2); }
+
+html[data-design="neu"]:not(#_) .anr-ansage {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+html[data-design="neu"]:not(#_) #anr .anr-fuss {
+  position: sticky; bottom: calc(-1 * (var(--n-innen) + env(safe-area-inset-bottom))); z-index: 4;
+  display: flex; flex-wrap: wrap; gap: var(--n-3); justify-content: flex-end;
+  margin: var(--n-2) calc(-1 * var(--n-innen)) calc(-1 * (var(--n-innen) + env(safe-area-inset-bottom)));
+  padding: var(--n-3) var(--n-innen) calc(var(--n-innen) + env(safe-area-inset-bottom));
+  background: var(--n-flaeche-1); border-top: 1px solid var(--n-linie);
+}
+html[data-design="neu"]:not(#_) #anr .anr-fuss > .btn { flex: 0 1 auto; min-width: 8rem; }
+
+
+@media (max-width: 479px) {
+  html[data-design="neu"]:not(#_) .anr-zeile {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "name name name name" "griff pfeile . schalter";
+    row-gap: 0; padding-top: var(--n-2);
+  }
+  html[data-design="neu"]:not(#_) .anr-name { padding-left: var(--n-3); }
+  html[data-design="neu"]:not(#_) .anr-zeile.anr-dazu-zeile { grid-template-areas: "name name name name" "griff . . schalter"; }
+  html[data-design="neu"]:not(#_) .anr-zeile + .anr-zeile { background-size: calc(100% - var(--n-3)) 1px; }
+  html[data-design="neu"]:not(#_) #anr .anr-fuss > .btn { flex: 1 1 auto; }
+}
+@media (min-width: 900px) {
+  html[data-design="neu"]:not(#_) #anr .anr-fuss {
+    bottom: calc(-1 * var(--n-6)); margin: var(--n-4) calc(-1 * var(--n-6)) calc(-1 * var(--n-6));
+    padding: var(--n-4) var(--n-6) var(--n-6);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  html[data-design="neu"]:not(#_) .anr-zeile { min-height: 40px; }
+  html[data-design="neu"]:not(#_) :is(.anr-hoch, .anr-runter) { width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-design="neu"]:not(#_):not([data-bewegung="1"]) .anr-zeile:not(.anr-zieht) { transition: box-shadow var(--n-dauer) var(--n-kurve); }
+}
+@media (forced-colors: active) {
+  html[data-design="neu"]:not(#_) :is(.anr-griff, .anr-hoch, .anr-runter) { color: ButtonText; }
+  html[data-design="neu"]:not(#_) :is(.anr-hoch, .anr-runter):disabled { color: GrayText; }
+  html[data-design="neu"]:not(#_) :is(.anr-zeile.anr-ziel, .anr-zeile.anr-ziel-ende)::before { forced-color-adjust: none; background: Highlight; }
+  html[data-design="neu"]:not(#_) .anr-liste.anr-ziel-leer { outline: 2px solid Highlight; }
+  html[data-design="neu"]:not(#_) .anr-zeile.anr-zieht { outline: 2px solid Highlight; }
+  html[data-design="neu"]:not(#_) :is(.anr-geraet, .anr-v-platz, .anr-v-block) { border: 1px solid CanvasText; }
+}

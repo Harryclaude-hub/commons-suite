@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://demo-project.supabase.co wss://demo-project.supabase.co https://api.coingecko.com https://mempool.space https://ethereum-rpc.publicnode.com https://base-rpc.publicnode.com https://arbitrum-one-rpc.publicnode.com https://polygon-bor-rpc.publicnode.com https://bsc-rpc.publicnode.com https://ethereum-sepolia-rpc.publicnode.com https://aggregator-api.kyberswap.com https://api.paraswap.io https://api.relay.link; worker-src 'self'; manifest-src 'self'; frame-src 'none'; child-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>COMMONS</title>
+  
+  <meta name="theme-color" content="#05070a">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <meta name="apple-mobile-web-app-title" content="COMMONS">
+  
+  <link rel="preconnect" href="https://demo-project.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://demo-project.supabase.co">
+  <link rel="stylesheet" href="styles.css" integrity="sha384-m5477b7An5llbmVakW2kRYtCuzW1WDRD4fidfpoIf5pcbVMaLy2rmdM0MuHTjk8E">
+  <link rel="stylesheet" href="stil-laden.css" integrity="sha384-AnANsiIIZJ5VB5c/2050f+U7GW0lPJntTZNHsOjwPTe44wDqM9IEbq8VZ7porOh6">
+  
+  <link rel="stylesheet" href="stil-weite.css" integrity="sha384-DnPEymndXtGekx1QUO74kKXsmJKMgJpDcB8Tgr/L85aixBsN6BXxpqBe7KPqHyLk">
+  
+  <link rel="stylesheet" href="stil-commons.css" integrity="sha384-xsb+36jhW9QxPLcVnV7RLKnVgY/EUropVteEhgk3JuY80LyohPKDqJVoGmqNjryJ">
+  
+  <link rel="stylesheet" href="stil-wallet.css" integrity="sha384-Eowd5ppO75rD/e08NUKZ2GaL5c6bW8YT+3wAcsPUsQBlnThFkx9AKZ6CTXmZBJyo">
+  
+  <link rel="stylesheet" href="stil-projekte.css" integrity="sha384-of3bladuiHfoGAulNVxqJnH7KRLHgSfW9HMeEAHLvH5AVZ/j2JB+AV02unt0ZhUF">
+  
+  <link rel="stylesheet" href="stil-feinschliff.css" integrity="sha384-SmTUEkWpDgta6u7XDSMOD1f71R8MzJdScnnJRWf4YJxXfe0vKKnWQ4pXWcp4cYVX">
+  
+  
+  
+  <link rel="stylesheet" href="stil-durchsicht.css" integrity="sha384-Bx//nN5tqlqq8bZl3ehto71lNJpVwrxd3YsMMqoFRTAiq26GMJEk9laUwY05rgPB">
+  
+  <link rel="stylesheet" href="stil-start.css" integrity="sha384-4SU3vlrtcOJezqhrQf8wdWDaY18HK5XZ5AS7ROgIjaxv64/NfKeOlVPctPXL2mTF">
+  
+  <link rel="stylesheet" href="stil-admin.css" integrity="sha384-k1Ervh/vjoqKTDw/PIN7L6a5dUBfJ0xVDEjFAjGsHEVXpckckZ+PUtO99BHaej87">
+  
+  <link rel="stylesheet" href="stil-themen.css" integrity="sha384-AYHRWVannHDEyzCFk5AAmL07gEuwU9jmjK9HQmCPheXxDQhY+4OOy9e4vEaERTJb">
+  
+  <link rel="stylesheet" href="stil-logos.css" integrity="sha384-5CLeqAm2viWA1CXg1SrXKAwGGIYwt/CZ8oZC8HIsxCsl5L13g6juZkSVcT3cy+pm">
+  <link rel="stylesheet" href="stil-profil.css" integrity="sha384-sXxGHfna+tByV6MkwpRbtY9v7Hopv8kOyMu2BxtoXewnoaP5ggD4/DYvpT5r65+Q">
+  
+  <link rel="stylesheet" href="stil-anordnen-grund.css" integrity="sha384-bGO8H1X0LONkD2wWWkaD+NVxgqRrwXbTrO1s2+b9xE+2lr28uq/bLAQl42/YHh9s">
+  
+  <link rel="stylesheet" href="stil-neu-grund.css" integrity="sha384-LOxj4LgDOOtxCQfs2bXco/XhpWfzDrRh47zHzURm3YY7s1tRk4TFd1nq3cPOWpL/">
+  <link rel="stylesheet" href="stil-neu.css" integrity="sha384-9kWAqo8bDbolRk2HBWK9qAi0y16D+aQUl+0UMRBd/wUG7WhBFvFtmCiwF09wBQ2p">
+  
+  <link rel="stylesheet" href="stil-himmel.css" integrity="sha384-BHERkro3/iClS82dCsElffA5QjYneU/uitG/eXx17Zy+Jzhgd96vbfA8tND6x4W3">
+  <link rel="stylesheet" href="stil-ecken.css" integrity="sha384-IGOMDm38QKNv/duBM1LutF3GFmPzXcEN1+oX7E7rdh//ZvdddcpUY68OU+YM4zy8">
+  <link rel="stylesheet" href="stil-durchgang.css" integrity="sha384-xpUuNErlcoGka8X77mt8Uhc8BjwvQSJWvTeJo+gTnXwzWPV/op9YD34NTUiY+uzn">
+  
+  <link rel="preload" as="script" href="js/darstellung.js" integrity="sha384-Mstv8YHQdlXrZm9vqG4UYgDDb0OFp6h4Og+CrM1tY25lgKRMXeOkFh1lZY04tUKC">
+  <link rel="preload" as="script" href="js/logos.js" integrity="sha384-7nQ2SWFa50MKg6KKTt4XQSfFrZU297ml8xZim1AzW1B2WL+xfnF0zP9ykseN/oA0">
+  <link rel="preload" as="script" href="js/rahmen.js" integrity="sha384-LdCvo+mQLDC/Wb7YH5glBnFjcjGVY+o/WirXpEAT2HSCUrxjFZC3FjtCbbx9HQxv">
+  <link rel="preload" as="script" href="js/config.js" integrity="sha384-s/yiEu6QHU8bAnh7MDd3GIqsG0gda7Et2+Wi0e+LYE1xLDSrH0QSNQneyt0gq9md" fetchpriority="low">
+  <link rel="preload" as="script" href="js/store.js" integrity="sha384-phgBvi5W7X7Gk3bQLqCnGpDGRt48pqfhH/kT5bfxJ0ReBRhBegUd8EYyajrdlnOS" fetchpriority="low">
+  <link rel="preload" as="script" href="js/charts.js" integrity="sha384-Y9cGd73xrK2YVEHEao4mmAjrzuO45xtNbC8D4X+IbDA7IO9GdWJftsSg3T+8+Kla" fetchpriority="low">
+  <link rel="preload" as="script" href="js/ui.js" integrity="sha384-8+fZpYi0+jtAlNYY68FRIi7W9mbqfioUnOEHWm2Acyxaf9kMM4oYYV6M/ErMHLe5" fetchpriority="low">
+  <link rel="preload" as="script" href="js/api.js" integrity="sha384-EsIxFovPhR0/+JTc50cyEA0WbYlchHAFUYKAj1bavb7KGByVeVRtpjJF3Ncmooot" fetchpriority="low">
+  <link rel="preload" as="script" href="js/rtc.js" integrity="sha384-UH8JVopeK6ZCNBYpYwrb/tYHWFm4K3azBEVHK/f8Q5/rVb7Ce//0yRHzdWLTLqk0" fetchpriority="low">
+  <link rel="preload" as="script" href="js/views-social.js" integrity="sha384-u68OTaHkJQeYdKT2CxMqH5LKJ7oftKbD2yIae2gwYJctpIi57i+mMgia6gdsHpvh" fetchpriority="low">
+  <link rel="preload" as="script" href="js/pdfbericht.js" integrity="sha384-AlN7qEuKpkgngOF42hI8FHxSAH7lusTplYqUKL0EuK3Z7xIvI4oa52LMVeZFOEvu" fetchpriority="low">
+  <link rel="preload" as="script" href="js/live.js" integrity="sha384-s/qO9i07XWPNOQ0/4Z04vSySIZYUX2AmObUHvBW06Kn7Nwp6oSFJriv3jurBHf7P" fetchpriority="low">
+  <link rel="preload" as="script" href="js/projekte.js" integrity="sha384-9bDr881tuPl0Cbpl5olAk4kzPGMA7xVve/qAFfT4YIS1+up/LcN8OTNootcr68o7" fetchpriority="low">
+  <link rel="preload" as="script" href="js/kalender.js" integrity="sha384-ehqkzBjep4ojCBgKSboOSd5cTfSy7WJz6CCaM4Ylfpu6r0WkwgWzlJvGElv0FEVS" fetchpriority="low">
+  <link rel="preload" as="script" href="js/aufgaben.js" integrity="sha384-+oBx33DES0pqT8A7laQUxVPJC0HsCqXt5cYRonlaKV5yAa9/UY21gjXWmzqFZzIy" fetchpriority="low">
+  <link rel="preload" as="script" href="js/anordnen.js" integrity="sha384-1w8G1Yv2vVCwDSLohY2oyyziOjPEdvdhT31OAlN+5qgmUPRbc5YqfmmNI/bCD9Hl" fetchpriority="low">
+  <link rel="preload" as="script" href="js/raumabrechnung.js" integrity="sha384-fowlJk543eNDPijUiVKcp81f8He0DrLV1DZ2POrHme7Jhg2Q6HkEpeBXWgY/wzXc" fetchpriority="low">
+  <link rel="preload" as="script" href="js/kassa-einfach.js" integrity="sha384-VZGwJkrA0taD0gfp8PwM1lnl5RM9Y0+Hs7PwbQsnZnoWJj7IuzrhMMCGvSJlAGNf" fetchpriority="low">
+  <link rel="preload" as="script" href="js/kassa.js" integrity="sha384-0pY00RYhNxoKKp9x4drLrt8DeUasySRMFNQNt8kPqV682To+pk1ajJtxT6A1k3XY" fetchpriority="low">
+  <link rel="preload" as="script" href="js/stempel.js" integrity="sha384-O2rjBj95nzuXHJd/iDL69A0jyPF9mOEEtbTaTNdymj8cFGqc1qOK7YWSD+d3iZrm" fetchpriority="low">
+  <link rel="preload" as="script" href="js/app.js" integrity="sha384-DzV7j1AqvRibZ9HzGEAbFcpPSrIGnp65FwGDsjGPQ1ilGvI4cnOmSXtYfyHFvb+3" fetchpriority="low">
+  <link rel="preload" as="script" href="js/buehne.js" integrity="sha384-UYBaqDZkLvSiRmpUd/ghgqMi+BkbI5joj76SYaPrMdqnVPNofEGQt26IGdLb+WNG" fetchpriority="low">
+  <link rel="preload" as="script" href="js/durchsicht.js" integrity="sha384-1vmhRibX++uLB6JonVGdMW5giglcpKyjm6HhnhauL8wx0KD8ZW4DyDpj1wAbpkCX" fetchpriority="low">
+  
+  <script src="demo/server.bundle.js"></script>
+  <script src="demo/runtime.js"></script>
+  <script src="js/darstellung.js" integrity="sha384-Mstv8YHQdlXrZm9vqG4UYgDDb0OFp6h4Og+CrM1tY25lgKRMXeOkFh1lZY04tUKC"></script>
+  
+  <script src="js/logos.js" integrity="sha384-7nQ2SWFa50MKg6KKTt4XQSfFrZU297ml8xZim1AzW1B2WL+xfnF0zP9ykseN/oA0"></script>
+</head>
+<body>
+  
+  <div id="laden" role="status" aria-label="COMMONS wird geöffnet">
+    <div class="laden-kegel" aria-hidden="true"></div>
+    <div class="laden-mitte">
+      <div class="laden-logo" id="laden-logo"><img src="icons/icon.svg" alt="" class="laden-zeichen"></div>
+      <div class="laden-wort" aria-hidden="true"><span style="font:700 26px system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.32em;color:currentColor">COMMONS</span></div>
+      <div class="laden-band" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="" class="brand-icon">
+        
+        <span class="brand-name" role="img" aria-label="COMMONS">
+          <svg class="wortmarke" viewBox="0 0 574 180" aria-hidden="true" focusable="false"><text x="287" y="122" text-anchor="middle" font-size="104" font-weight="700" letter-spacing="6" fill="currentColor" font-family="system-ui, -apple-system, Segoe UI, sans-serif">COMMONS</text></svg>
+        </span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-install" class="btn btn-small hidden" type="button">App installieren</button>
+        <button id="btn-admin-header" class="icon-btn hidden" type="button" title="Admin" aria-label="Admin-Bereich">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 9.7 4-1.3 7-5.1 7-9.7V6Z"/><path d="m9 11.5 2 2 4-4"/></svg>
+        </button>
+        
+        <button id="btn-projekte-header" class="icon-btn has-badge hidden" type="button" title="Projekte" aria-label="Projekte und Aufgaben">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.6 6.6 1.7 1.7 3.2-3.2"/><path d="M11.6 6.8h8.8"/><path d="m3.6 12.4 1.7 1.7 3.2-3.2"/><path d="M11.6 12.6h8.8"/><path d="M4.2 18.4h3.6M11.6 18.4h8.8"/></svg>
+          <span class="tab-badge" id="badge-projekte"></span>
+        </button>
+        <button id="btn-post-header" class="icon-btn has-badge" type="button" title="Post" aria-label="Post">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          <span class="tab-badge" id="badge-post"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="view" class="view"></main>
+
+    
+    <nav class="tabbar" id="tabbar" aria-label="Hauptnavigation">
+      <button type="button" data-route="start">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg>
+        <span>Start</span>
+      </button>
+      <button type="button" data-route="wallet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="3.5"/><path d="M3 10.5h18"/><circle cx="16.8" cy="14.6" r="1.35"/></svg>
+        <span>Wallet</span>
+      </button>
+      <button type="button" data-route="chat" class="has-badge tab-haupt">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5h8A3.5 3.5 0 0 1 19.5 8v4.5A3.5 3.5 0 0 1 16 16h-2.4L12 19.5 10.4 16H8a3.5 3.5 0 0 1-3.5-3.5V8A3.5 3.5 0 0 1 8 4.5Z"/></svg>
+        <span>Chat</span>
+        <span class="tab-badge" id="badge-chat"></span>
+      </button>
+      <button type="button" data-route="statistik">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/></svg>
+        <span>Statistik</span>
+      </button>
+      <button type="button" data-route="profil">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.4 4.1-5 7.5-5s6.1 1.6 7.5 5"/></svg>
+        <span>Profil</span>
+      </button>
+    </nav>
+
+    
+    <button type="button" id="leiste-schalter" class="leiste-schalter"
+            data-action="leiste-schalten" title="Leiste einklappen" aria-label="Leiste einklappen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+    </button>
+  </div>
+
+  <div id="sheet-root"></div>
+  <div id="call-overlay"></div>
+  <div id="toast" role="status"></div>
+  <audio id="remote-audio" autoplay playsinline></audio>
+
+  <noscript><p style="padding:24px;color:#eee">COMMONS braucht JavaScript.</p></noscript>
+
+  
+  <script src="js/rahmen.js" integrity="sha384-LdCvo+mQLDC/Wb7YH5glBnFjcjGVY+o/WirXpEAT2HSCUrxjFZC3FjtCbbx9HQxv"></script>
+  <script src="js/config.js" integrity="sha384-s/yiEu6QHU8bAnh7MDd3GIqsG0gda7Et2+Wi0e+LYE1xLDSrH0QSNQneyt0gq9md" defer></script>
+  <script src="js/store.js" integrity="sha384-phgBvi5W7X7Gk3bQLqCnGpDGRt48pqfhH/kT5bfxJ0ReBRhBegUd8EYyajrdlnOS" defer></script>
+  <script src="js/charts.js" integrity="sha384-Y9cGd73xrK2YVEHEao4mmAjrzuO45xtNbC8D4X+IbDA7IO9GdWJftsSg3T+8+Kla" defer></script>
+  <script src="js/ui.js" integrity="sha384-8+fZpYi0+jtAlNYY68FRIi7W9mbqfioUnOEHWm2Acyxaf9kMM4oYYV6M/ErMHLe5" defer></script>
+  <script src="js/api.js" integrity="sha384-EsIxFovPhR0/+JTc50cyEA0WbYlchHAFUYKAj1bavb7KGByVeVRtpjJF3Ncmooot" defer></script>
+  <script src="js/rtc.js" integrity="sha384-UH8JVopeK6ZCNBYpYwrb/tYHWFm4K3azBEVHK/f8Q5/rVb7Ce//0yRHzdWLTLqk0" defer></script>
+  <script src="js/views-social.js" integrity="sha384-u68OTaHkJQeYdKT2CxMqH5LKJ7oftKbD2yIae2gwYJctpIi57i+mMgia6gdsHpvh" defer></script>
+  
+  <script src="js/pdfbericht.js" integrity="sha384-AlN7qEuKpkgngOF42hI8FHxSAH7lusTplYqUKL0EuK3Z7xIvI4oa52LMVeZFOEvu" defer></script>
+  <script src="js/live.js" integrity="sha384-s/qO9i07XWPNOQ0/4Z04vSySIZYUX2AmObUHvBW06Kn7Nwp6oSFJriv3jurBHf7P" defer></script>
+  <script src="js/projekte.js" integrity="sha384-9bDr881tuPl0Cbpl5olAk4kzPGMA7xVve/qAFfT4YIS1+up/LcN8OTNootcr68o7" defer></script>
+  <script src="js/kalender.js" integrity="sha384-ehqkzBjep4ojCBgKSboOSd5cTfSy7WJz6CCaM4Ylfpu6r0WkwgWzlJvGElv0FEVS" defer></script>
+  <script src="js/aufgaben.js" integrity="sha384-+oBx33DES0pqT8A7laQUxVPJC0HsCqXt5cYRonlaKV5yAa9/UY21gjXWmzqFZzIy" defer></script>
+  
+  
+  
+  
+  <script src="js/anordnen.js" integrity="sha384-1w8G1Yv2vVCwDSLohY2oyyziOjPEdvdhT31OAlN+5qgmUPRbc5YqfmmNI/bCD9Hl" defer></script>
+  
+  <script src="js/raumabrechnung.js" integrity="sha384-fowlJk543eNDPijUiVKcp81f8He0DrLV1DZ2POrHme7Jhg2Q6HkEpeBXWgY/wzXc" defer></script>
+  
+  
+  <script src="js/kassa-einfach.js" integrity="sha384-VZGwJkrA0taD0gfp8PwM1lnl5RM9Y0+Hs7PwbQsnZnoWJj7IuzrhMMCGvSJlAGNf" defer></script>
+  <script src="js/kassa.js" integrity="sha384-0pY00RYhNxoKKp9x4drLrt8DeUasySRMFNQNt8kPqV682To+pk1ajJtxT6A1k3XY" defer></script>
+  
+  <script src="js/stempel.js" integrity="sha384-O2rjBj95nzuXHJd/iDL69A0jyPF9mOEEtbTaTNdymj8cFGqc1qOK7YWSD+d3iZrm" defer></script>
+  <script src="js/app.js" integrity="sha384-DzV7j1AqvRibZ9HzGEAbFcpPSrIGnp65FwGDsjGPQ1ilGvI4cnOmSXtYfyHFvb+3" defer></script>
+  
+  <script src="js/buehne.js" integrity="sha384-UYBaqDZkLvSiRmpUd/ghgqMi+BkbI5joj76SYaPrMdqnVPNofEGQt26IGdLb+WNG" defer></script>
+  
+  <script src="js/durchsicht.js" integrity="sha384-1vmhRibX++uLB6JonVGdMW5giglcpKyjm6HhnhauL8wx0KD8ZW4DyDpj1wAbpkCX" defer></script>
+</body>
+</html>
