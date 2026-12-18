@@ -1,4 +1,4 @@
-
+
 
 create table if not exists public.commons_profiles (
   id uuid primary key default gen_random_uuid(),

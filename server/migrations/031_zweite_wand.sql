@@ -1,4 +1,4 @@
-
+
 
 do $$
 declare
@@ -29,7 +29,7 @@ begin
     execute format('revoke all on public.%I from anon, authenticated', r.relname);
   end loop;
 end
-$$;
+$$;
 
 do $$
 declare
@@ -62,7 +62,7 @@ begin
                    f.proname, f.args);
   end loop;
 end
-$$;
+$$;
 
 do $$
 begin
@@ -73,13 +73,13 @@ begin
     execute 'alter function public.commons_wallet_tresor_geaendert() set search_path = public';
   end if;
 end
-$$;
+$$;
 
 update public.commons_calls
    set secret = ''
  where secret <> ''
    and (status not in ('ringing', 'accepted')
-        or created_at < now() - interval '1 day');
+        or created_at < now() - interval '1 day');
 
 select 'tabelle' as art, c.relname::text as objekt, r.rolname::text as rolle
 from pg_class c

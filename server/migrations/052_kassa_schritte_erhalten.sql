@@ -1,4 +1,4 @@
-
+
 create or replace function public.commons_kassa_rechenweg_pruefen(p_weg jsonb, p_teile jsonb)
 returns jsonb
 language plpgsql
@@ -167,7 +167,7 @@ begin
   return p_weg;
 end $$;
 
-revoke all on function public.commons_kassa_rechenweg_pruefen(jsonb, jsonb) from public, anon, authenticated;
+revoke all on function public.commons_kassa_rechenweg_pruefen(jsonb, jsonb) from public, anon, authenticated;
 create or replace function public.commons_kassa_fassung_neu(
   p_abrechnung uuid, p_von uuid, p_erwartet integer, p_inhalt jsonb, p_freigeben boolean, p_grund text default ''
 ) returns jsonb
@@ -316,7 +316,7 @@ begin
   return jsonb_build_object('nr', v_nr, 'pruefsumme', v_summe, 'status', v_status, 'neu', v_neu);
 end $$;
 
-revoke all on function public.commons_kassa_fassung_neu(uuid, uuid, integer, jsonb, boolean, text) from public, anon, authenticated;
+revoke all on function public.commons_kassa_fassung_neu(uuid, uuid, integer, jsonb, boolean, text) from public, anon, authenticated;
 create table if not exists public.commons_kassa_erhalten (
   abrechnung  uuid not null,
   fassung     integer not null,
@@ -347,7 +347,7 @@ alter table public.commons_kassa_verlauf add constraint commons_kassa_verlauf_ar
   check (art in ('angelegt', 'geaendert', 'eingeladen', 'beigetreten', 'abgelehnt',
                  'rolle', 'entfernt', 'ausgetreten', 'nachfolge', 'uebergeben', 'archiviert', 'wiederhergestellt',
                  'abrechnung', 'fassung', 'freigegeben', 'zurueckgezogen', 'unterschrieben', 'abgeschlossen',
-                 'geoeffnet', 'verworfen', 'einwand', 'erhalten'));
+                 'geoeffnet', 'verworfen', 'einwand', 'erhalten'));
 create or replace function public.commons_kassa_unterschreiben(
   p_abrechnung uuid, p_person uuid, p_fassung integer, p_pruefsumme text, p_erklaerung text, p_sitzung uuid
 ) returns jsonb
@@ -446,7 +446,7 @@ begin
   return jsonb_build_object('status', v_status, 'fehlen', v_fehlen);
 end $$;
 
-revoke all on function public.commons_kassa_unterschreiben(uuid, uuid, integer, text, text, uuid) from public, anon, authenticated;
+revoke all on function public.commons_kassa_unterschreiben(uuid, uuid, integer, text, text, uuid) from public, anon, authenticated;
 create or replace function public.commons_kassa_erhalten_bestaetigen(
   p_abrechnung uuid, p_person uuid, p_fassung integer, p_pruefsumme text, p_sitzung uuid
 ) returns jsonb
@@ -511,7 +511,7 @@ begin
   return jsonb_build_object('cent', v_cent, 'fehlen', v_fehlen);
 end $$;
 
-revoke all on function public.commons_kassa_erhalten_bestaetigen(uuid, uuid, integer, text, uuid) from public, anon, authenticated;
+revoke all on function public.commons_kassa_erhalten_bestaetigen(uuid, uuid, integer, text, uuid) from public, anon, authenticated;
 create or replace function public.commons_kassa_regel_ok(r jsonb, p_programm text)
 returns boolean
 language plpgsql

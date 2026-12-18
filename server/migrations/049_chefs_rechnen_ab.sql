@@ -1,4 +1,4 @@
-
+
 
 create or replace function public.commons_kassa_raum_regeln()
 returns trigger
@@ -74,7 +74,7 @@ begin
   if not found or k.programm is null then
     perform public.commons_kassa_halt('commons_raum_kein_raum',
       'Mit Programm-Daten rechnen nur die Raeume eines Programms.', 'Eine Abrechnung mit eigener Einnahme anlegen.');
-  end if;
+  end if;
   if new.erstellt_von is null or not exists (select 1 from public.commons_kassa_mitglieder m
        where m.kassa = new.kassa and m.person = new.erstellt_von and m.rolle in ('inhaber', 'chef') and m.stand = 'dabei') then
     perform public.commons_kassa_halt('commons_raum_nur_inhaber',

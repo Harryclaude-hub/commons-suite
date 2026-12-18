@@ -1,4 +1,4 @@
-
+
 create or replace function public.commons_adresse_kern(h text)
 returns text
 language sql
@@ -8,13 +8,13 @@ as $$
 $$;
 
 create unique index if not exists commons_profiles_adresse_einmalig
-  on public.commons_profiles (public.commons_adresse_kern(handle));
+  on public.commons_profiles (public.commons_adresse_kern(handle));
 alter table public.commons_profiles
   drop constraint if exists commons_handle_form;
 alter table public.commons_profiles
   add constraint commons_handle_form check (
     handle ~ '^[a-z0-9][a-z0-9._-]{1,28}[a-z0-9]$' and handle !~ '\.\.'
-  );
+  );
 create table if not exists public.commons_zugang (
   commons_user      uuid not null references public.commons_profiles(id) on delete cascade,
   program          text not null references public.commons_programs(id) on delete cascade,

@@ -1,4 +1,4 @@
-
+
 create table if not exists public.commons_schnelllisten (
   id            uuid primary key default gen_random_uuid(),
   projekt       uuid not null references public.commons_projekte(id) on delete cascade,
@@ -13,7 +13,7 @@ create table if not exists public.commons_schnellliste_leute (
   liste   uuid not null references public.commons_schnelllisten(id) on delete cascade,
   person  uuid not null references public.commons_profiles(id) on delete cascade,
   primary key (liste, person)
-);
+);
 create table if not exists public.commons_schnell_punkte (
   id            uuid primary key default gen_random_uuid(),
   liste         uuid not null references public.commons_schnelllisten(id) on delete cascade,

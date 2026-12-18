@@ -1,4 +1,4 @@
-
+
 
 create table if not exists public.commons_wallet_tresor (
   
@@ -21,7 +21,7 @@ create table if not exists public.commons_wallet_tresor (
   
   constraint commons_wallet_tresor_groesse check (length(tresor) between 40 and 8192),
   constraint commons_wallet_tresor_kdf     check (kdf in ('scrypt', 'pbkdf2'))
-);
+);
 
 alter table public.commons_wallet_tresor enable row level security;
 
@@ -39,4 +39,4 @@ drop trigger if exists commons_wallet_tresor_geaendert_setzen on public.commons_
 
 create trigger commons_wallet_tresor_geaendert_setzen
   before update on public.commons_wallet_tresor
-  for each row execute function public.commons_wallet_tresor_geaendert();
+  for each row execute function public.commons_wallet_tresor_geaendert();

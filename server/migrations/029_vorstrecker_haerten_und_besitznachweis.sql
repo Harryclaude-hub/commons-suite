@@ -1,4 +1,4 @@
-
+
 create table if not exists public.commons_gas_angebot (
   id            uuid primary key default gen_random_uuid(),
   commons_user   uuid not null references public.commons_profiles(id) on delete cascade,
@@ -29,8 +29,8 @@ create unique index if not exists commons_gas_angebot_nonce
 create index if not exists commons_gas_angebot_mensch
   on public.commons_gas_angebot (commons_user, kette, frei, erstellt_am desc);
 create index if not exists commons_gas_angebot_ablauf
-  on public.commons_gas_angebot (gueltig_bis);
-alter table public.commons_gas_tanken add column if not exists kosten_wei text;
+  on public.commons_gas_angebot (gueltig_bis);
+alter table public.commons_gas_tanken add column if not exists kosten_wei text;
 alter table public.commons_gas_tanken add column if not exists gas_am timestamptz;
 
 alter table public.commons_gas_tanken drop constraint if exists commons_gas_stand_wahl;
@@ -38,7 +38,7 @@ alter table public.commons_gas_tanken add constraint commons_gas_stand_wahl
   check (stand in ('offen', 'bezahlt', 'fertig', 'fehler', 'haengt'));
 create index if not exists commons_gas_offen
   on public.commons_gas_tanken (commons_user, kette, erstellt_am)
-  where stand in ('offen', 'haengt', 'bezahlt');
+  where stand in ('offen', 'haengt', 'bezahlt');
 create or replace function public.commons_gas_vormerken(
   p_user uuid, p_kette text, p_echt boolean, p_nonce text,
   p_gas_wei text, p_gebuehr text, p_kosten_wei text,
@@ -85,7 +85,7 @@ begin
 end $$;
 
 revoke all on function public.commons_gas_vormerken(uuid, text, boolean, text, text, text, text, integer, text)
-  from public, anon, authenticated;
+  from public, anon, authenticated;
 create table if not exists public.commons_relayer_sperre (
   kette     text primary key,
   inhaber   uuid,
@@ -95,7 +95,7 @@ create table if not exists public.commons_relayer_sperre (
 );
 
 alter table public.commons_relayer_sperre enable row level security;
-revoke all on table public.commons_relayer_sperre from anon, authenticated;
+revoke all on table public.commons_relayer_sperre from anon, authenticated;
 create or replace function public.commons_relayer_sperre_nehmen(
   p_kette text, p_inhaber uuid, p_sekunden integer, p_trotz_aus boolean default false
 ) returns bigint
@@ -120,7 +120,7 @@ begin
          bis = now() + make_interval(secs => least(greatest(coalesce(p_sekunden, 60), 10), 120))
    where kette = p_kette;
   return coalesce(v.naechste, -1);
-end $$;
+end $$;
 create or replace function public.commons_relayer_nonce_merken(
   p_kette text, p_inhaber uuid, p_nonce bigint, p_genau boolean default false
 ) returns boolean
@@ -155,7 +155,7 @@ revoke all on function public.commons_relayer_sperre_nehmen(text, uuid, integer,
 revoke all on function public.commons_relayer_nonce_merken(text, uuid, bigint, boolean)
   from public, anon, authenticated;
 revoke all on function public.commons_relayer_sperre_lassen(text, uuid)
-  from public, anon, authenticated;
+  from public, anon, authenticated;
 alter table public.commons_wallet_adresse add column if not exists nachweis text;
 alter table public.commons_wallet_adresse add column if not exists nachweis_zeit bigint;
 
@@ -163,4 +163,4 @@ alter table public.commons_wallet_adresse drop constraint if exists commons_wadr
 alter table public.commons_wallet_adresse add constraint commons_wadr_nachweis_form check (
   (nachweis is null and nachweis_zeit is null)
   or (nachweis ~ '^0x[0-9a-f]{128}(1b|1c)$' and nachweis_zeit > 0)
-);
+);

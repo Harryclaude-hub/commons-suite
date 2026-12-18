@@ -1,4 +1,4 @@
-
+
 
 create table if not exists public.commons_links (
   id uuid primary key default gen_random_uuid(),

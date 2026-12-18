@@ -1,4 +1,4 @@
-
+
 
 do $$
 declare
@@ -21,7 +21,7 @@ begin
         || 'from public.commons_projekt_mitglieder where rolle = ''inhaber'' and stand = ''dabei'' order by projekt, antwort_am;';
   end if;
 end
-$$;
+$$;
 
 create or replace function public.commons_kassa_halt(p_kennwert text, p_warum text, p_tun text)
 returns void
@@ -32,7 +32,7 @@ begin
   raise exception using message = p_kennwert, detail = 'Warum: ' || p_warum, hint = 'Was tun: ' || p_tun;
 end $$;
 
-revoke all on function public.commons_kassa_halt(text, text, text) from public, anon, authenticated;
+revoke all on function public.commons_kassa_halt(text, text, text) from public, anon, authenticated;
 create table if not exists public.commons_kassen (
   id             uuid primary key default gen_random_uuid(),
   name           text not null check (char_length(name) between 1 and 80
@@ -45,7 +45,7 @@ create table if not exists public.commons_kassen (
   erstellt_am    timestamptz not null default now(),
   geaendert_am   timestamptz not null default now(),
   archiviert_am  timestamptz
-);
+);
 create table if not exists public.commons_kassa_mitglieder (
   kassa           uuid not null references public.commons_kassen(id) on delete restrict,
   person          uuid not null references public.commons_profiles(id) on delete cascade,
@@ -58,7 +58,7 @@ create table if not exists public.commons_kassa_mitglieder (
   primary key (kassa, person),
   constraint commons_kassa_mitglieder_dabei_seit check (stand <> 'dabei' or dabei_seit is not null),
   constraint commons_kassa_mitglieder_inhaber_dabei check (rolle <> 'inhaber' or stand = 'dabei')
-);
+);
 create table if not exists public.commons_kassa_abrechnungen (
   id                uuid primary key default gen_random_uuid(),
   kassa             uuid not null references public.commons_kassen(id) on delete restrict,
@@ -74,7 +74,7 @@ create table if not exists public.commons_kassa_abrechnungen (
   abgeschlossen_am  timestamptz,
   constraint commons_kassa_abrechnungen_abschluss check ((status = 'abgeschlossen') = (abgeschlossen_am is not null)),
   constraint commons_kassa_abrechnungen_mit_fassung check (status in ('entwurf', 'verworfen') or fassung >= 1)
-);
+);
 create table if not exists public.commons_kassa_fassungen (
   abrechnung      uuid not null references public.commons_kassa_abrechnungen(id) on delete restrict,
   nr              integer not null check (nr >= 1),
@@ -94,7 +94,7 @@ create table if not exists public.commons_kassa_fassungen (
     and (inhalt->>'fassung') is not distinct from nr::text
     and (inhalt->>'einnahmen') is not distinct from einnahmen_cent::text
     and (inhalt->>'offen') is not distinct from offen_cent::text)
-);
+);
 create table if not exists public.commons_kassa_unterschriften (
   abrechnung  uuid not null,
   fassung     integer not null,
@@ -106,7 +106,7 @@ create table if not exists public.commons_kassa_unterschriften (
   primary key (abrechnung, fassung, person),
   constraint commons_kassa_unterschriften_fassung_fkey foreign key (abrechnung, fassung, pruefsumme)
     references public.commons_kassa_fassungen (abrechnung, nr, pruefsumme) on delete restrict
-);
+);
 create table if not exists public.commons_kassa_verlauf (
   id           uuid primary key default gen_random_uuid(),
   kassa        uuid not null references public.commons_kassen(id) on delete restrict,
@@ -130,7 +130,7 @@ create table if not exists public.commons_kassa_erinnerung (
   primary key (abrechnung, fassung, person),
   constraint commons_kassa_erinnerung_fassung_fkey foreign key (abrechnung, fassung)
     references public.commons_kassa_fassungen (abrechnung, nr) on delete restrict
-);
+);
 
 create unique index if not exists commons_kassa_ein_inhaber
   on public.commons_kassa_mitglieder (kassa) where rolle = 'inhaber' and stand = 'dabei';
@@ -143,7 +143,7 @@ create index if not exists commons_kassa_unterschriften_fassung_idx
   on public.commons_kassa_unterschriften (abrechnung, fassung, pruefsumme);
 create index if not exists commons_kassa_unterschriften_person_idx on public.commons_kassa_unterschriften (person);
 create index if not exists commons_kassa_verlauf_kassa_idx on public.commons_kassa_verlauf (kassa, am desc);
-create index if not exists commons_kassa_verlauf_abrechnung_idx on public.commons_kassa_verlauf (abrechnung);
+create index if not exists commons_kassa_verlauf_abrechnung_idx on public.commons_kassa_verlauf (abrechnung);
 create index if not exists commons_kassa_verlauf_offen_idx on public.commons_kassa_verlauf (am)
   where gemeldet_am is null and art in ('nachfolge', 'archiviert');
 create index if not exists commons_kassa_verlauf_einwand_von on public.commons_kassa_verlauf (von) where art = 'einwand';
@@ -162,7 +162,7 @@ revoke all on table public.commons_kassa_abrechnungen from anon, authenticated;
 revoke all on table public.commons_kassa_fassungen from anon, authenticated;
 revoke all on table public.commons_kassa_unterschriften from anon, authenticated;
 revoke all on table public.commons_kassa_verlauf from anon, authenticated;
-revoke all on table public.commons_kassa_erinnerung from anon, authenticated;
+revoke all on table public.commons_kassa_erinnerung from anon, authenticated;
 create or replace function public.commons_kassa_unveraenderlich()
 returns trigger
 language plpgsql
@@ -215,7 +215,7 @@ begin
      and new.details is not distinct from old.details and new.am = old.am
      and old.gemeldet_am is null then
     return new;
-  end if;
+  end if;
   if tg_op = 'UPDATE' and old.art = 'einwand'
      and coalesce(current_setting('commons.kassa_weg', true), '') = 'konto:' || old.von::text
      and new.id = old.id and new.kassa = old.kassa and new.abrechnung is not distinct from old.abrechnung
@@ -239,7 +239,7 @@ create trigger commons_kassa_verlauf_fest
 drop trigger if exists commons_kassa_verlauf_nie_leeren on public.commons_kassa_verlauf;
 create trigger commons_kassa_verlauf_nie_leeren
   before truncate on public.commons_kassa_verlauf
-  for each statement execute function public.commons_kassa_verlauf_schutz();
+  for each statement execute function public.commons_kassa_verlauf_schutz();
 create or replace function public.commons_kassa_abrechnung_regeln()
 returns trigger
 language plpgsql
@@ -302,7 +302,7 @@ create trigger commons_kassa_abrechnung_regeln
 drop trigger if exists commons_kassa_abrechnung_nie_leeren on public.commons_kassa_abrechnungen;
 create trigger commons_kassa_abrechnung_nie_leeren
   before truncate on public.commons_kassa_abrechnungen
-  for each statement execute function public.commons_kassa_abrechnung_regeln();
+  for each statement execute function public.commons_kassa_abrechnung_regeln();
 create or replace function public.commons_kassa_regeln()
 returns trigger
 language plpgsql
@@ -337,7 +337,7 @@ create trigger commons_kassa_regeln
 drop trigger if exists commons_kassa_nie_leeren on public.commons_kassen;
 create trigger commons_kassa_nie_leeren
   before truncate on public.commons_kassen
-  for each statement execute function public.commons_kassa_regeln();
+  for each statement execute function public.commons_kassa_regeln();
 create or replace function public.commons_kassa_mitglied_regeln()
 returns trigger
 language plpgsql
@@ -393,7 +393,7 @@ revoke all on function public.commons_kassa_mitglied_regeln() from public, anon,
 drop trigger if exists commons_kassa_mitglied_regeln on public.commons_kassa_mitglieder;
 create trigger commons_kassa_mitglied_regeln
   before insert or update of kassa, person, rolle, stand, dabei_seit on public.commons_kassa_mitglieder
-  for each row execute function public.commons_kassa_mitglied_regeln();
+  for each row execute function public.commons_kassa_mitglied_regeln();
 create or replace function public.commons_projekt_mitglied_regeln()
 returns trigger
 language plpgsql
@@ -426,7 +426,7 @@ revoke all on function public.commons_projekt_mitglied_regeln() from public, ano
 drop trigger if exists commons_projekt_mitglied_regeln on public.commons_projekt_mitglieder;
 create trigger commons_projekt_mitglied_regeln
   before insert or update of rolle, stand on public.commons_projekt_mitglieder
-  for each row execute function public.commons_projekt_mitglied_regeln();
+  for each row execute function public.commons_projekt_mitglied_regeln();
 
 create or replace function public.commons_kassa_inhalt_pruefen(p_kassa uuid, p_inhalt jsonb)
 returns jsonb
@@ -675,7 +675,7 @@ begin
     'offen', v_offen);
 end $$;
 
-revoke all on function public.commons_kassa_inhalt_pruefen(uuid, jsonb) from public, anon, authenticated;
+revoke all on function public.commons_kassa_inhalt_pruefen(uuid, jsonb) from public, anon, authenticated;
 create or replace function public.commons_kassa_fassung_neu(
   p_abrechnung uuid, p_von uuid, p_erwartet integer, p_inhalt jsonb, p_freigeben boolean, p_grund text default ''
 ) returns jsonb
@@ -793,7 +793,7 @@ begin
   return jsonb_build_object('nr', v_nr, 'pruefsumme', v_summe, 'status', v_status, 'neu', v_neu);
 end $$;
 
-revoke all on function public.commons_kassa_fassung_neu(uuid, uuid, integer, jsonb, boolean, text) from public, anon, authenticated;
+revoke all on function public.commons_kassa_fassung_neu(uuid, uuid, integer, jsonb, boolean, text) from public, anon, authenticated;
 create or replace function public.commons_kassa_unterschreiben(
   p_abrechnung uuid, p_person uuid, p_fassung integer, p_pruefsumme text, p_erklaerung text, p_sitzung uuid
 ) returns jsonb
@@ -883,7 +883,7 @@ begin
   return jsonb_build_object('status', v_status, 'fehlen', v_fehlen);
 end $$;
 
-revoke all on function public.commons_kassa_unterschreiben(uuid, uuid, integer, text, text, uuid) from public, anon, authenticated;
+revoke all on function public.commons_kassa_unterschreiben(uuid, uuid, integer, text, text, uuid) from public, anon, authenticated;
 create or replace function public.commons_kassa_wieder_oeffnen(p_abrechnung uuid, p_von uuid, p_grund text)
 returns jsonb
 language plpgsql
@@ -953,7 +953,7 @@ begin
   return jsonb_build_object('nr', v_nr, 'pruefsumme', v_summe);
 end $$;
 
-revoke all on function public.commons_kassa_wieder_oeffnen(uuid, uuid, text) from public, anon, authenticated;
+revoke all on function public.commons_kassa_wieder_oeffnen(uuid, uuid, text) from public, anon, authenticated;
 
 create or replace function public.commons_nachfolge(p_art text, p_id uuid, p_ohne uuid)
 returns uuid
@@ -1024,7 +1024,7 @@ begin
         if found then v_neu := v_kandidat; exit; end if;
       end loop;
     end if;
-    if v_neu is not null then
+    if v_neu is not null then
       update public.commons_projekte set inhaber = v_neu, nachfolge_am = now(), nachfolge_gemeldet_am = null
        where id = p_id;
     elsif v_geloescht is null then
@@ -1043,7 +1043,7 @@ begin
   return null;
 end $$;
 
-revoke all on function public.commons_nachfolge(text, uuid, uuid) from public, anon, authenticated;
+revoke all on function public.commons_nachfolge(text, uuid, uuid) from public, anon, authenticated;
 create or replace function public.commons_inhaber_uebergeben(p_art text, p_id uuid, p_von uuid, p_an uuid)
 returns uuid
 language plpgsql
@@ -1122,7 +1122,7 @@ begin
   return p_an;
 end $$;
 
-revoke all on function public.commons_inhaber_uebergeben(text, uuid, uuid, uuid) from public, anon, authenticated;
+revoke all on function public.commons_inhaber_uebergeben(text, uuid, uuid, uuid) from public, anon, authenticated;
 create or replace function public.commons_kassa_austritt()
 returns trigger
 language plpgsql
@@ -1161,7 +1161,7 @@ create trigger commons_projekt_austritt
   after update of stand on public.commons_projekt_mitglieder
   for each row
   when (old.rolle = 'inhaber' and old.stand = 'dabei' and new.stand <> 'dabei')
-  execute function public.commons_projekt_austritt();
+  execute function public.commons_projekt_austritt();
 create or replace function public.commons_profil_weg_nachfolge()
 returns trigger
 language plpgsql
@@ -1171,7 +1171,7 @@ as $$
 declare
   r record;
   v_marke text;
-begin
+begin
   if to_regclass('public.commons_kassa_verlauf') is not null then
     v_marke := coalesce(current_setting('commons.kassa_weg', true), '');
     perform set_config('commons.kassa_weg', 'konto:' || old.id::text, true);
@@ -1198,7 +1198,7 @@ revoke all on function public.commons_profil_weg_nachfolge() from public, anon, 
 drop trigger if exists commons_profil_weg_nachfolge on public.commons_profiles;
 create trigger commons_profil_weg_nachfolge
   before delete on public.commons_profiles
-  for each row execute function public.commons_profil_weg_nachfolge();
+  for each row execute function public.commons_profil_weg_nachfolge();
 
 alter table public.commons_projekte alter column inhaber drop not null;
 alter table public.commons_projekte add column if not exists archiviert_am timestamptz;
@@ -1230,12 +1230,12 @@ end
 $$;
 
 create unique index if not exists commons_projekt_ein_inhaber
-  on public.commons_projekt_mitglieder (projekt) where rolle = 'inhaber' and stand = 'dabei';
+  on public.commons_projekt_mitglieder (projekt) where rolle = 'inhaber' and stand = 'dabei';
 alter table public.commons_projekte add column if not exists nachfolge_am timestamptz;
 alter table public.commons_projekte add column if not exists nachfolge_gemeldet_am timestamptz;
 
 create index if not exists commons_projekt_nachfolge_offen
-  on public.commons_projekte (nachfolge_am) where nachfolge_gemeldet_am is null and nachfolge_am is not null;
+  on public.commons_projekte (nachfolge_am) where nachfolge_gemeldet_am is null and nachfolge_am is not null;
 
 create or replace function public.commons_aufgaben_stand(p_ich uuid, p_jetzt timestamptz, p_max integer)
 returns jsonb
@@ -1317,4 +1317,4 @@ as $$
   )
 $$;
 
-revoke all on function public.commons_aufgaben_stand(uuid, timestamptz, integer) from public, anon, authenticated;
+revoke all on function public.commons_aufgaben_stand(uuid, timestamptz, integer) from public, anon, authenticated;

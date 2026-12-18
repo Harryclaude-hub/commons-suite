@@ -1,4 +1,4 @@
-
+
 
 alter table public.commons_device_tokens
   add column if not exists id uuid default gen_random_uuid();
@@ -33,7 +33,7 @@ alter table public.commons_device_tokens
     (ip_kurz is null or length(ip_kurz) <= 60)
   );
 create index if not exists commons_device_tokens_konto
-  on public.commons_device_tokens (user_id);
+  on public.commons_device_tokens (user_id);
 
 create table if not exists public.commons_zweitfaktor (
   commons_user     uuid primary key,
@@ -59,7 +59,7 @@ alter table public.commons_zweitfaktor drop constraint if exists commons_zweitfa
 alter table public.commons_zweitfaktor
   add constraint commons_zweitfaktor_commons_user_fkey
   foreign key (commons_user) references public.commons_profiles(id);
-alter table public.commons_zweitfaktor enable row level security;
+alter table public.commons_zweitfaktor enable row level security;
 
 create table if not exists public.commons_zweitfaktor_reserve (
   commons_user uuid not null,
@@ -72,7 +72,7 @@ alter table public.commons_zweitfaktor_reserve drop constraint if exists commons
 alter table public.commons_zweitfaktor_reserve
   add constraint commons_zweitfaktor_reserve_commons_user_fkey
   foreign key (commons_user) references public.commons_profiles(id);
-alter table public.commons_zweitfaktor_reserve enable row level security;
+alter table public.commons_zweitfaktor_reserve enable row level security;
 
 create table if not exists public.commons_anmeldung_offen (
   vorgang_hash text primary key,
@@ -94,7 +94,7 @@ create index if not exists commons_anmeldung_offen_ablauf
   on public.commons_anmeldung_offen (laeuft_ab_am);
 create index if not exists commons_anmeldung_offen_konto
   on public.commons_anmeldung_offen (commons_user);
-alter table public.commons_anmeldung_offen enable row level security;
+alter table public.commons_anmeldung_offen enable row level security;
 
 create table if not exists public.commons_protokoll (
   id          bigserial primary key,
@@ -110,12 +110,12 @@ create index if not exists commons_protokoll_konto_zeit
   on public.commons_protokoll (commons_user, zeit desc);
 create index if not exists commons_protokoll_zeit
   on public.commons_protokoll (zeit);
-alter table public.commons_protokoll enable row level security;
+alter table public.commons_protokoll enable row level security;
 revoke all on table public.commons_zweitfaktor from anon, authenticated;
 revoke all on table public.commons_zweitfaktor_reserve from anon, authenticated;
 revoke all on table public.commons_anmeldung_offen from anon, authenticated;
 revoke all on table public.commons_protokoll from anon, authenticated;
-revoke all on sequence public.commons_protokoll_id_seq from anon, authenticated;
+revoke all on sequence public.commons_protokoll_id_seq from anon, authenticated;
 
 create or replace function public.commons_kein_neuer_admin()
 returns trigger
@@ -134,7 +134,7 @@ revoke all on function public.commons_kein_neuer_admin() from public, anon, auth
 drop trigger if exists commons_kein_neuer_admin on public.commons_profiles;
 create trigger commons_kein_neuer_admin
   before insert on public.commons_profiles
-  for each row execute function public.commons_kein_neuer_admin();
+  for each row execute function public.commons_kein_neuer_admin();
 
 create or replace function public.commons_profil_weg_zweitfaktor()
 returns trigger
@@ -153,7 +153,7 @@ revoke all on function public.commons_profil_weg_zweitfaktor() from public, anon
 drop trigger if exists commons_profil_weg_zweitfaktor on public.commons_profiles;
 create trigger commons_profil_weg_zweitfaktor
   before delete on public.commons_profiles
-  for each row execute function public.commons_profil_weg_zweitfaktor();
+  for each row execute function public.commons_profil_weg_zweitfaktor();
 
 create or replace function public.commons_bremse_zurueck(p_schluessel text, p_sekunden integer)
 returns void
@@ -170,4 +170,4 @@ begin
    where schluessel = left(p_schluessel, 200) and fenster = v_fenster;
 end $$;
 
-revoke all on function public.commons_bremse_zurueck(text, integer) from public, anon, authenticated;
+revoke all on function public.commons_bremse_zurueck(text, integer) from public, anon, authenticated;

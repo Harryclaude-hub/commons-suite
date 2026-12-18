@@ -1,4 +1,4 @@
-
-revoke execute on function public.kt_email_fuer_username(text) from anon, authenticated, public;
+
+revoke execute on function public.kt_email_fuer_username(text) from anon, authenticated, public;
 alter function public.commons_adresse_kern(text) set search_path = public;
-alter function public.commons_nur_programm_konten() set search_path = public;
+alter function public.commons_nur_programm_konten() set search_path = public;

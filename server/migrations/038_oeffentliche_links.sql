@@ -1,4 +1,4 @@
-
+
 
 create table if not exists public.commons_oeffentlich (
   id           uuid primary key default gen_random_uuid(),
@@ -40,7 +40,7 @@ create unique index if not exists commons_oeffentlich_schluessel on public.commo
 create index if not exists commons_oeffentlich_konto on public.commons_oeffentlich (besitzer, program);
 
 alter table public.commons_oeffentlich enable row level security;
-revoke all on table public.commons_oeffentlich from anon, authenticated;
+revoke all on table public.commons_oeffentlich from anon, authenticated;
 
 create or replace function public.commons_oeffentlich_hoechstens_zwei()
 returns trigger
@@ -66,4 +66,4 @@ revoke all on function public.commons_oeffentlich_hoechstens_zwei() from public,
 drop trigger if exists commons_oeffentlich_hoechstens_zwei on public.commons_oeffentlich;
 create trigger commons_oeffentlich_hoechstens_zwei
   before insert or update of geloescht_am, besitzer, program on public.commons_oeffentlich
-  for each row execute function public.commons_oeffentlich_hoechstens_zwei();
+  for each row execute function public.commons_oeffentlich_hoechstens_zwei();
